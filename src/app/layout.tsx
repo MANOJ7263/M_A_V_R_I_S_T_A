@@ -3,7 +3,7 @@ import { Space_Grotesk, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import Script from "next/script";
+
 import { buildOrganizationSchema } from "@/lib/schema";
 
 const spaceGrotesk = Space_Grotesk({
@@ -29,11 +29,11 @@ const ibmPlexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.mavrrix.com"), // TODO: replace with live domain
   title: {
-    default: "Mavrrix — Free 30-Day Tech Internships with Verified Certificates",
+    default: "Mavrrix — Free Tech Internships with Verified Certificates",
     template: "%s | Mavrrix",
   },
   description:
-    "Free 30-day internship programs for undergraduate students across AI/ML, Python, Data Science, Backend Development, and more. Earn a verified certificate from an MSME Registered & Startup India recognized organization.",
+    "Free internship programs (1, 2, or 3 months) for undergraduate students across AI/ML, Python, Data Science, Backend Development, and more. Earn a verified certificate from an MSME Registered & Startup India recognized organization.",
   keywords: [
     "free internship",
     "internship certificate",
@@ -48,15 +48,15 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "Mavrrix",
-    title: "Mavrrix — Free 30-Day Tech Internships with Verified Certificates",
+    title: "Mavrrix — Free Tech Internships with Verified Certificates",
     description:
-      "Free 30-day internship programs for UG students. Real tasks, real mentors, verified certificates starting at ₹99.",
+      "Free internship programs (1–3 months) for UG students. Real tasks, real mentors, verified certificates.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mavrrix — Free 30-Day Tech Internships",
+    title: "Mavrrix — Free Tech Internships",
     description:
-      "Free enrollment, weekly hands-on tasks, verified completion certificate. Join the next cohort today.",
+      "Free enrollment, hands-on tasks, verified completion certificate. Join the next cohort today.",
   },
   robots: {
     index: true,
@@ -79,11 +79,9 @@ export default function RootLayout({
     >
       <body className="antialiased min-h-screen flex flex-col">
         {/* Organization JSON-LD */}
-        <Script
-          id="org-schema"
+        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
-          strategy="beforeInteractive"
         />
 
         <Navbar />

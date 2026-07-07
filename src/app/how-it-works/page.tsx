@@ -12,9 +12,9 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "How It Works — 30-Day Internship Program Structure",
+  title: "How It Works — Internship Program Structure",
   description:
-    "Understand the Mavrrix 30-day internship structure: Week 1 foundations, Week 2-3 hands-on tasks, Week 4 final project. Plus a 3-day grace period for all students.",
+    "Understand the Mavrrix internship structure: foundations, hands-on tasks, and a final project with peer review. Available in 1-month, 2-month, and 3-month tracks. Plus a 5-day grace period for all students.",
   alternates: { canonical: "/how-it-works" },
 };
 
@@ -31,11 +31,11 @@ export default function HowItWorksPage() {
             className="text-4xl sm:text-5xl font-bold mb-4"
             style={{ fontFamily: "var(--font-heading)" }}
           >
-            How the 30-day program works
+            How the internship program works
           </h1>
           <p className="text-slate-300 max-w-2xl text-lg">
-            Four weeks. Four milestones. A clear rubric for every deliverable.
-            No ambiguity about what success looks like.
+            Structured weekly milestones. A clear rubric for every deliverable.
+            Available in 1, 2, and 3-month tracks. No ambiguity about what success looks like.
           </p>
         </div>
       </div>
@@ -46,7 +46,7 @@ export default function HowItWorksPage() {
             {/* Timeline */}
             <div>
               <h2 className="text-2xl font-bold text-navy-900 mb-8">
-                Week-by-week breakdown
+                Program breakdown
               </h2>
               <Timeline />
             </div>
@@ -107,8 +107,8 @@ export default function HowItWorksPage() {
               </div>
 
               {/* Grace period — explicit policy */}
-              <DisclaimerBox variant="info" title="3-Day Grace Period — Stated Policy">
-                All students are entitled to a 3-day grace window after Day 30 to submit their
+              <DisclaimerBox variant="info" title="5-Day Grace Period — Stated Policy">
+                All students are entitled to a 5-day grace window after the final day of their program to submit their
                 final project. This is not a special exception — it is a written policy available
                 to every enrolled student, with no grade penalty. Late submissions are evaluated
                 on the same rubric as on-time submissions.
@@ -117,11 +117,11 @@ export default function HowItWorksPage() {
               {/* What happens after */}
               <div className="bg-white border border-slate-200 rounded-2xl p-6">
                 <h2 className="text-lg font-bold text-navy-900 mb-3">
-                  After the 30 days
+                  After the program ends
                 </h2>
                 {/* TODO: Audit mentor grading turnaround time SLA post-program completion */}
                 <ol className="space-y-3 text-sm text-slate-600 list-decimal list-inside">
-                  <li>Peer review is completed (Days 30–33, within grace window).</li>
+                  <li>Peer review is completed (within the 5-day grace window after your final day).</li>
                   <li>Mentor finalizes overall assessment and task grades.</li>
                   <li>You receive a completion notification inside your student dashboard.</li>
                   <li>Certificate tier options and pricing are disclosed inside the dashboard — not on the public site.</li>

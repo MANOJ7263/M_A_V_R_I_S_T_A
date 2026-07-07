@@ -2,10 +2,10 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { MavrrixLogo } from "@/components/ui/MavrrixLogo";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -54,9 +54,16 @@ export function Navbar() {
           className="flex items-center"
           aria-label="Mavrrix Technologies — Home"
         >
-          <MavrrixLogo
-            height={34}
-            light={!scrolled}
+          <Image
+            src="/logo-3d-tagline-transparent.png"
+            alt="Mavrrix Technologies"
+            width={160}
+            height={48}
+            className={cn(
+              "h-11 w-auto object-contain transition-all duration-300",
+              !scrolled && "brightness-0 invert"
+            )}
+            priority
           />
         </Link>
 
@@ -89,7 +96,7 @@ export function Navbar() {
 
         {/* Desktop CTA */}
         <div className="hidden md:flex items-center gap-3">
-          <Link href="/apply">
+          <a href="https://forms.gle/4buSD8scSn65SjnG9" target="_blank" rel="noopener noreferrer">
             <span
               id="nav-apply-cta"
               className={cn(
@@ -101,7 +108,7 @@ export function Navbar() {
               Apply Free
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </span>
-          </Link>
+          </a>
         </div>
 
         {/* Mobile menu toggle */}
@@ -155,7 +162,7 @@ export function Navbar() {
             );
           })}
           <div className="pt-2">
-            <Link href="/apply" className="block">
+            <a href="https://forms.gle/4buSD8scSn65SjnG9" target="_blank" rel="noopener noreferrer" className="block">
               <span
                 className="flex items-center justify-center gap-2 w-full px-4 py-3 bg-teal-600 hover:bg-teal-700 text-white rounded-lg text-sm font-semibold transition-colors"
                 id="mobile-apply-cta"
@@ -163,7 +170,7 @@ export function Navbar() {
                 Apply Free
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </span>
-            </Link>
+            </a>
           </div>
         </div>
       </div>

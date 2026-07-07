@@ -82,7 +82,7 @@ export const COURSES: Course[] = [
     category: "Programming Languages",
     description:
       "Statistical computing with R: data manipulation using tidyverse, ggplot2 visualisations, and statistical modelling with real datasets.",
-    status: "coming-soon",
+    status: "available",
     weeklyTasks: 4,
     duration: "30 days",
     skills: ["R", "tidyverse", "ggplot2", "Statistics", "R Markdown"],
@@ -228,8 +228,8 @@ export const COURSES: Course[] = [
     slug: "fullstack-java",
     category: "Development & Engineering",
     description:
-      "Spring Boot backend with React frontend. RESTful API design, JPA/Hibernate, and deployment pipelines. Content in preparation.",
-    status: "coming-soon",
+      "Master Spring Boot backend and React frontend. Build, test, and deploy full stack enterprise applications with relational databases.",
+    status: "available",
     weeklyTasks: 4,
     duration: "30 days",
     skills: ["Spring Boot", "React", "JPA", "MySQL", "Maven"],
@@ -254,8 +254,8 @@ export const COURSES: Course[] = [
     slug: "backend-java",
     category: "Development & Engineering",
     description:
-      "Enterprise REST APIs with Spring Boot, Spring Security, and JPA. Task-based curriculum covering microservice patterns. Content in preparation.",
-    status: "coming-soon",
+      "Build secure, enterprise-grade backend APIs with Spring Boot, Spring Security, and JPA. Covers relational databases and microservice principles.",
+    status: "available",
     weeklyTasks: 4,
     duration: "30 days",
     skills: ["Spring Boot", "Spring Security", "JPA", "REST APIs", "Swagger"],
@@ -268,7 +268,7 @@ export const COURSES: Course[] = [
     category: "Development & Engineering",
     description:
       "Modern frontend engineering with React, TypeScript, and state management. Accessibility, performance, and deployment to Vercel/Netlify.",
-    status: "coming-soon",
+    status: "available",
     weeklyTasks: 4,
     duration: "30 days",
     skills: ["React", "TypeScript", "Tailwind CSS", "Zustand", "Vite"],
@@ -293,8 +293,8 @@ export const COURSES: Course[] = [
     slug: "app-development",
     category: "Development & Engineering",
     description:
-      "Cross-platform mobile apps with Flutter or React Native. UI components, state management, and publishing to app stores. Content in preparation.",
-    status: "coming-soon",
+      "Build cross-platform mobile apps with Flutter and Dart. Covers mobile UI components, state management, local storage, and deployment.",
+    status: "available",
     weeklyTasks: 4,
     duration: "30 days",
     skills: ["Flutter", "Dart", "React Native", "State Management", "App Store"],
@@ -306,8 +306,8 @@ export const COURSES: Course[] = [
     slug: "vibe-coding",
     category: "Development & Engineering",
     description:
-      "Leverage AI coding assistants and prompt-driven development workflows to build applications faster. Content in preparation.",
-    status: "coming-soon",
+      "Accelerate development workflows using AI coding assistants. Learn rapid prototyping, prompt-driven code generation, and debugging automation.",
+    status: "available",
     weeklyTasks: 4,
     duration: "30 days",
     skills: ["AI Coding", "Cursor", "Copilot", "Prompt-driven Dev", "Rapid Prototyping"],
@@ -335,7 +335,7 @@ export const COURSES: Course[] = [
     category: "BI & Visualization",
     description:
       "Create compelling business dashboards with Tableau Desktop. Data blending, calculated fields, and Tableau Server publishing workflows.",
-    status: "coming-soon",
+    status: "available",
     weeklyTasks: 4,
     duration: "30 days",
     skills: ["Tableau Desktop", "Calculated Fields", "Data Blending", "LOD Expressions", "Dashboards"],
@@ -362,8 +362,8 @@ export const COURSES: Course[] = [
     slug: "technical-writing",
     category: "Design & Communication",
     description:
-      "Write clear documentation, API references, and technical blog posts. Structured writing for developer audiences. Content in preparation.",
-    status: "coming-soon",
+      "Master technical communication. Write clean, developer-focused documentation, user manuals, API references, and technical articles.",
+    status: "available",
     weeklyTasks: 4,
     duration: "30 days",
     skills: ["Documentation", "API Writing", "Markdown", "Style Guides", "SEO Writing"],
@@ -375,8 +375,8 @@ export const COURSES: Course[] = [
     slug: "digital-marketing",
     category: "Design & Communication",
     description:
-      "SEO, SEM, social media strategy, email campaigns, and analytics. Task-based curriculum using real campaign briefs. Content in preparation.",
-    status: "coming-soon",
+      "Learn core digital marketing strategies including SEO, SEM, social media campaigns, analytics tracking, and content distribution channels.",
+    status: "available",
     weeklyTasks: 4,
     duration: "30 days",
     skills: ["SEO", "Google Ads", "Meta Ads", "Email Marketing", "GA4"],
@@ -416,8 +416,8 @@ export const COURSES: Course[] = [
     slug: "software-testing",
     category: "Security & Infrastructure",
     description:
-      "Manual testing, automation with Selenium and Playwright, API testing, and CI pipeline integration. Content in preparation.",
-    status: "coming-soon",
+      "Master manual and automated software testing. Write tests using Selenium and Playwright, cover API validations, and run checks in CI pipelines.",
+    status: "available",
     weeklyTasks: 4,
     duration: "30 days",
     skills: ["Manual Testing", "Selenium", "Playwright", "API Testing", "CI/CD"],

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Badge } from "@/components/ui/Badge";
 import { DisclaimerBox } from "@/components/ui/DisclaimerBox";
-import { Building2, Rocket, Award, ExternalLink, CheckCircle2, X } from "lucide-react";
+import { Building2, Rocket, ExternalLink, CheckCircle2, X } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Certification — MSME Registered & Startup India Recognized",
@@ -37,7 +37,7 @@ export default function CertificationPage() {
           {/* Our registrations */}
           <div>
             <h2 className="text-2xl font-bold text-navy-900 mb-6">Our organizational registrations</h2>
-            <div className="grid md:grid-cols-3 gap-5">
+            <div className="grid md:grid-cols-2 gap-5">
               {/* MSME */}
               <div className="bg-white border border-slate-200 rounded-2xl p-6">
                 <div className="w-10 h-10 rounded-xl bg-teal-50 flex items-center justify-center mb-4">
@@ -90,25 +90,6 @@ export default function CertificationPage() {
                   <ExternalLink className="w-3 h-3" aria-hidden="true" />
                 </a>
               </div>
-
-              {/* ISO — Coming Soon */}
-              <div className="bg-white border border-slate-200 rounded-2xl p-6 opacity-60">
-                <div className="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center mb-4">
-                  <Award className="w-5 h-5 text-slate-400" aria-hidden="true" />
-                </div>
-                <div className="flex items-start justify-between mb-2">
-                  <h3 className="font-semibold text-navy-900">ISO 9001:2015 Quality</h3>
-                  <Badge variant="coming-soon">Planned</Badge>
-                </div>
-                <p className="text-sm text-slate-500 leading-relaxed mb-4">
-                  ISO 9001:2015 certification (via an accredited certification body) is planned
-                  for Year 1–2 once revenue stabilizes. This badge slot will activate once
-                  certification is obtained. Not claimed until then.
-                </p>
-                <p className="text-xs text-slate-400 italic">
-                  Badge slot reserved — no certification claimed at launch.
-                </p>
-              </div>
             </div>
           </div>
 
@@ -120,7 +101,7 @@ export default function CertificationPage() {
                 {[
                   "Your full name as registered during enrollment",
                   "The domain completed (e.g., 'Python Development')",
-                  "The 30-day internship duration (start and end dates)",
+                  "The internship duration (start and end dates)",
                   "Tasks completed and overall performance grade",
                   "Issuance date and a unique verifiable certificate ID",
                   "Issued by Mavrrix — MSME Registered & Startup India (DPIIT) Recognized",
@@ -169,7 +150,7 @@ export default function CertificationPage() {
                 <p className="text-sm text-slate-500 mb-1">This certifies that</p>
                 <p className="text-xl font-semibold text-navy-900 mb-1">Your Full Name</p>
                 <p className="text-sm text-slate-500 mb-4">
-                  has successfully completed the 30-day<br />
+                  has successfully completed the<br />
                   <strong>Python Development</strong> internship program
                 </p>
                 <div className="flex gap-8 text-xs text-slate-400">

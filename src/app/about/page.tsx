@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Badge } from "@/components/ui/Badge";
-import { Building2, Rocket, Target, Mail, ExternalLink, Users } from "lucide-react";
+import { Building2, Rocket, Target, Mail, ExternalLink, Users, MapPin } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "About Mavrrix Technologies — MSME Registered Internship Organization",
@@ -227,7 +227,13 @@ export default function AboutPage() {
                     </a>
                   </div>
                 </div>
-                {/* TODO: Add physical office address once available */}
+                <div className="flex items-start gap-3">
+                  <MapPin className="w-5 h-5 text-teal-600 flex-shrink-0 mt-0.5" aria-hidden="true" />
+                  <div>
+                    <p className="text-sm font-medium text-slate-700 mb-0.5">Location</p>
+                    <p className="text-sm text-slate-600">Chennai, Tamil Nadu, India</p>
+                  </div>
+                </div>
                 {/* TODO: Add LinkedIn, Instagram, WhatsApp links once social profiles are created */}
               </div>
               <p className="text-xs text-slate-400 mt-4">

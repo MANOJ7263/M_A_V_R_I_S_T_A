@@ -2,17 +2,19 @@
 
 @theme inline {
   /* Colors */
-  --color-navy-950: #060e1e;
-  --color-navy-900: #0f1b3c;
-  --color-navy-800: #162347;
-  --color-navy-700: #1e3063;
-  --color-navy-600: #253d7f;
-  --color-navy-500: #2d4a9b;
-  --color-teal-700: #0f766e;
-  --color-teal-600: #0d9488;
-  --color-teal-500: #14b8a6;
-  --color-teal-400: #2dd4bf;
-  --color-teal-100: #ccfbf1;
+  --color-navy-950: #040814;
+  --color-navy-900: #0a0f24;
+  --color-navy-800: #12183a;
+  --color-navy-700: #1e265c;
+  --color-navy-600: #2a3582;
+  --color-navy-500: #3b4aa6;
+  --color-teal-900: #1e1b4b;
+  --color-teal-800: #312e81;
+  --color-teal-700: #4f46e5;
+  --color-teal-600: #2563eb;
+  --color-teal-500: #06b6d4;
+  --color-teal-400: #0ea5e9;
+  --color-teal-100: #e0f2fe;
   --color-amber-600: #d97706;
   --color-amber-500: #f59e0b;
   --color-amber-400: #fbbf24;
@@ -65,7 +67,7 @@ html {
 
 /* Focus visible outline */
 :focus-visible {
-  outline: 2px solid #0d9488;
+  outline: 2px solid #06b6d4;
   outline-offset: 2px;
 }
 
@@ -153,7 +155,7 @@ a {
 
 /* Gradient text */
 .gradient-text {
-  background: linear-gradient(135deg, #0d9488 0%, #14b8a6 50%, #0d9488 100%);
+  background: linear-gradient(135deg, #06b6d4 0%, #2563eb 50%, #8b5cf6 100%);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -180,7 +182,7 @@ a {
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.025em;
-  color: #ccfbf1;
+  color: #e0f2fe;
 }
 
 /* Timeline connector line */
@@ -194,7 +196,7 @@ a {
   top: 48px;
   bottom: 0;
   width: 2px;
-  background: linear-gradient(to bottom, #0d9488, #e2e8f0);
+  background: linear-gradient(to bottom, #2563eb, #e2e8f0);
 }
 .timeline-connector:last-child::before {
   display: none;
@@ -202,7 +204,7 @@ a {
 
 /* Pricing card highlight ring */
 .pricing-highlight {
-  box-shadow: 0 0 0 2px #0d9488, 0 20px 48px -8px rgba(13, 148, 136, 0.2);
+  box-shadow: 0 0 0 2px #2563eb, 0 20px 48px -8px rgba(37, 99, 235, 0.2);
 }
 
 /* Custom scrollbar */

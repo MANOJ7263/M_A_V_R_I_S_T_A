@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { Building2, Rocket, Award, Mail, ExternalLink } from "lucide-react";
-import { MavrrixLogo } from "@/components/ui/MavrrixLogo";
+import Image from "next/image";
+import { Building2, Rocket, Mail, ExternalLink } from "lucide-react";
 
 const FOOTER_LINKS = {
   Programs: [
@@ -12,15 +12,13 @@ const FOOTER_LINKS = {
   Company: [
     { href: "/about", label: "About Mavrrix" },
     { href: "/faq", label: "FAQ" },
-    { href: "/blog", label: "Blog" },
     { href: "/verify", label: "Verify Certificate" },
-    { href: "mailto:mavrrixtechnologies@gmail.com", label: "Hire from us" },
   ],
   Legal: [
     { href: "/terms", label: "Terms of service" },
     { href: "/refund-policy", label: "Refund policy" },
     { href: "/terms#internship-terms", label: "Internship terms" },
-    { href: "/terms#privacy", label: "Privacy policy" },
+    { href: "/privacy", label: "Privacy policy" },
   ],
 };
 
@@ -39,11 +37,16 @@ export function Footer() {
               className="flex items-center mb-5 group"
               aria-label="Mavrrix Technologies — Home"
             >
-              <MavrrixLogo height={32} light />
+              <Image
+                src="/logo-3d-tagline-transparent.png"
+                alt="Mavrrix Technologies"
+                width={140}
+                height={42}
+                className="h-9 w-auto object-contain brightness-0 invert"
+              />
             </Link>
             <p className="text-slate-400 text-sm leading-relaxed mb-6">
-              Free 30-day internship programs for undergraduate students across all
-              streams. Real tasks, real mentors, verifiable certificates.
+              Flexible 1, 2, and 3-month internship programs for undergraduate students across all streams. Real tasks, real mentors, verifiable certificates.
             </p>
 
             {/* Trust badges */}
@@ -66,15 +69,7 @@ export function Footer() {
                 <span>Startup India (DPIIT) Recognized</span>
                 {/* TODO: Insert DPIIT Recognition Number once issued */}
               </div>
-              {/* ISO Coming Soon — muted/inactive slot */}
-              <div
-                className="seal-badge w-fit opacity-40"
-                role="img"
-                aria-label="ISO 9001:2015 certification — coming soon, not yet obtained"
-              >
-                <Award className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
-                <span className="text-slate-400">ISO 9001:2015 — Coming Soon</span>
-              </div>
+
             </div>
 
             <p className="mt-4 text-xs text-slate-500 leading-relaxed">
@@ -125,7 +120,7 @@ export function Footer() {
             <div className="flex items-center gap-3 text-xs text-slate-500">
               {/* TODO: Add LinkedIn, Instagram, Twitter links once social profiles are created */}
               <a
-                href="https://linkedin.com"
+                href="https://www.linkedin.com/company/maverrix-technologies"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-teal-400 transition-colors flex items-center gap-1"
@@ -135,7 +130,7 @@ export function Footer() {
                 <ExternalLink className="w-3 h-3" aria-hidden="true" />
               </a>
             </div>
-            <span className="text-xs text-slate-600">Made with care in India 🇮🇳</span>
+
           </div>
         </div>
       </div>

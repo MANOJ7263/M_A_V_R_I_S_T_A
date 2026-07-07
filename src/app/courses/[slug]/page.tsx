@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Script from "next/script";
+
 import Link from "next/link";
 import { COURSES } from "@/data/courses";
 import { buildCourseSchema } from "@/lib/schema";
@@ -75,11 +75,9 @@ export default async function CoursePage({ params }: Props) {
 
   return (
     <>
-      <Script
-        id={`course-schema-${course.slug}`}
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(courseSchema) }}
-        strategy="beforeInteractive"
       />
 
       {/* Page header */}

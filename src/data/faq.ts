@@ -9,7 +9,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Is the internship really free?",
     answer:
-      "Yes. Enrollment, task access, mentor Q&A sessions, and all learning materials are completely free. You only pay if you choose to download a completion certificate at the end of the 30-day program. Certificate pricing is disclosed inside your student dashboard after completing the program — not on the public website.",
+      "Yes. Enrollment, task access, mentor Q&A sessions, and all learning materials are completely free. You only pay if you choose to download a completion certificate at the end of your chosen program. Certificate pricing is disclosed inside your student dashboard after completing the program — not on the public website.",
     category: "Enrollment",
   },
   {
@@ -33,27 +33,27 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Can I do more than one internship track?",
     answer:
-      "Yes. You can enroll in multiple tracks sequentially. Each domain has its own 30-day program and its own certificate. We recommend completing one track at a time to ensure quality task submission.",
+      "Yes. You can enroll in up to 2 active internship tracks simultaneously. Each domain has its own program (1, 2, or 3 months) and its own certificate. We recommend not exceeding 2 active tracks at once to maintain task submission quality.",
     category: "Enrollment",
   },
 
   // ── Program Structure ─────────────────────────────────────
   {
-    question: "How does the 30-day program work?",
+    question: "How does the internship program work?",
     answer:
-      "The program runs in four weeks. Week 1 covers foundational concepts through reading material and a quiz. Weeks 2 and 3 are hands-on task weeks with domain-specific projects. Week 4 is your final project submission with peer review. All tasks are submitted through your student dashboard — not via email.",
+      "The program runs over 4 weeks (for 1-month tracks) or proportionally longer for 2 and 3-month tracks. Week 1 covers foundational concepts through reading material and a quiz. The middle weeks are hands-on task weeks with domain-specific projects. The final week is your capstone project submission with peer review. All tasks are submitted through your student dashboard — not via email.",
     category: "Program Structure",
   },
   {
     question: "What if I miss a weekly task deadline?",
     answer:
-      "Weekly tasks for Weeks 1, 2, and 3 must be submitted within their 7-day window (Monday to Sunday 11:59 PM). A late submission without a valid reason may result in that task not being evaluated, which can affect your overall completion grade. Please contact your mentor if you face an unavoidable emergency — we evaluate these case by case.",
+      "Weekly tasks for all non-final weeks must be submitted within their 7-day window (Monday to Sunday 11:59 PM). A late submission without a valid reason may result in that task not being evaluated, which can affect your overall completion grade. Please contact your mentor if you face an unavoidable emergency — we evaluate these case by case.",
     category: "Program Structure",
   },
   {
     question: "What is the grace period policy?",
     answer:
-      "A 3-day grace window is available for the Week 4 final project submission only. This is a stated policy — not a special exception — and is available to all enrolled students. If you need up to 3 additional days after Day 30 to submit your final project, you may use this window without any grade penalty. All other weekly tasks (Weeks 1–3) must be submitted within their 7-day window.",
+      "A 5-day grace window is available for the final project submission only. This is a stated policy — not a special exception — and is available to all enrolled students. If you need up to 5 additional days after the final day of your program to submit your final project, you may use this window without any grade penalty. All other weekly tasks (non-final weeks) must be submitted within their 7-day window.",
     category: "Program Structure",
   },
   {
@@ -80,7 +80,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "How do I download my certificate after completing the program?",
     answer:
-      "After all four weekly tasks (and your final project) are graded and approved by your mentor, you will receive a completion notification via email and inside your student dashboard. You can then choose a certificate tier and complete the certificate processing payment. Your digital certificate will be available for download within 48–72 hours of payment confirmation.",
+      "After all program tasks (and your final project) are graded and approved by your mentor, you will receive a completion notification via email and inside your student dashboard. You can then choose a certificate tier and complete the certificate processing payment. Your digital certificate will be available for download within 48–72 hours of payment confirmation.",
     category: "Certificate",
   },
   {
@@ -88,20 +88,6 @@ export const FAQ_ITEMS: FaqItem[] = [
     answer:
       "Yes. Every certificate includes a unique Certificate ID. Employers can verify authenticity at our certificate verification portal (/verify) by entering the certificate ID. The verification page displays the intern name, domain completed, completion date, and issuing organisation. The underlying registration (MSME and DPIIT) can also be verified independently on government portals.",
     category: "Certificate",
-  },
-  {
-    question: "Is the certificate recognised by AICTE?",
-    answer:
-      "No. AICTE only certifies academic institutions, not private internship programs. Our certificates are issued under Mavrrix's MSME and Startup India (DPIIT) registration — both verifiable, real credentials. We do not claim AICTE recognition because it would be inaccurate. Any internship provider claiming AICTE endorsement without an institutional tie-up is making a misleading statement.",
-    category: "Certificate",
-  },
-
-  // ── Stipend ───────────────────────────────────────────────
-  {
-    question: "How does the stipend track work? Is the stipend guaranteed?",
-    answer:
-      "No — stipend is never guaranteed. The stipend track is an optional paid internship extension for students who (1) complete the 30-day program, (2) pay the assessment fee, and (3) pass a proctored domain assessment with a score of 70% or above. Passing the assessment makes you eligible for a stipend-based role, but actual allocation depends on available seats in the current batch and domain. Stipend amounts and seat availability vary. This is a 'paid internship extension', not a job offer or placement guarantee.",
-    category: "Stipend",
   },
 
   // ── Payments ──────────────────────────────────────────────

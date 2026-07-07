@@ -55,7 +55,7 @@ const PROGRAM_STEPS: TimelineStep[] = [
     tasks: [
       "Define your problem statement (Day 22)",
       "Build final project with documentation",
-      "Submit by Day 30 (3-day grace window available)",
+      "Submit by your final day (5-day grace window available)",
       "Complete peer review of 2 cohort projects",
     ],
     color: "navy",
@@ -134,7 +134,7 @@ export function Timeline({ className }: TimelineProps) {
             className="w-10 h-10 rounded-full flex items-center justify-center text-xs font-bold border-2 border-dashed border-slate-300 bg-slate-50 text-slate-500"
             aria-hidden="true"
           >
-            +3
+            +5
           </div>
         </div>
         <div className="flex-1 pt-1.5">
@@ -144,10 +144,10 @@ export function Timeline({ className }: TimelineProps) {
             </span>
           </div>
           <h3 className="text-base font-semibold text-slate-700 mb-1">
-            3-Day Late Submission Window
+            5-Day Late Submission Window
           </h3>
           <p className="text-sm text-slate-500 leading-relaxed">
-            This is a stated policy — not a special exception. If you need up to 3 additional days after Day 30 to submit your final project, it is available to all students. Late submissions are evaluated on the same rubric with no grade penalty.
+            This is a stated policy — not a special exception. If you need up to 5 additional days after the final day of your program to submit your final project, it is available to all students. Late submissions are evaluated on the same rubric with no grade penalty.
           </p>
         </div>
       </li>
