@@ -44,9 +44,8 @@ export function CoursesClient({ courses, filterTabs }: CoursesClientProps) {
             Choose your internship domain
           </h1>
           <p className="text-slate-300 max-w-2xl text-lg">
-            {availableCount} domains open with full content and active mentors.{" "}
-            {comingSoonCount} more are in preparation — listed only when content and
-            mentors are fully ready.
+            {availableCount} internship tracks open with full content and active mentors.
+            All programs are free to join.
           </p>
         </div>
       </div>
@@ -103,7 +102,6 @@ export function CoursesClient({ courses, filterTabs }: CoursesClientProps) {
             </span>
             <span aria-hidden="true">·</span>
             <Badge variant="available">{availableCount} Available now</Badge>
-            <Badge variant="coming-soon">{comingSoonCount} Coming soon</Badge>
           </div>
 
           {/* Course grid */}
@@ -126,13 +124,12 @@ export function CoursesClient({ courses, filterTabs }: CoursesClientProps) {
           {/* Content integrity notice */}
           <div className="mt-12 bg-white border border-slate-200 rounded-xl p-6 text-sm text-slate-600 max-w-2xl">
             <p className="font-semibold text-slate-800 mb-1">
-              Why are some domains &quot;Coming Soon&quot;?
+              Every track is mentor-led and curriculum-backed
             </p>
             <p>
-              We only list a domain when its full 4-week task curriculum and at least one
-              qualified mentor is confirmed. Advertising a domain before content exists is a
-              credibility risk we won&apos;t take — a certificate program with thin content does a
-              disservice to students who pay for it.
+              We only open a track when its full task curriculum and at least one qualified mentor
+              is confirmed. Free enrollment means zero financial risk — you join, complete the tasks,
+              and the certificate fee only comes after value has been delivered.
             </p>
           </div>
         </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useLayoutEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -12,17 +12,30 @@ const NAV_LINKS = [
   { href: "/courses", label: "Courses" },
   { href: "/how-it-works", label: "How It Works" },
   { href: "/certification", label: "Certification" },
+  { href: "/final-year-projects", label: "Final Year Projects" },
   { href: "/about", label: "About" },
   { href: "/faq", label: "FAQ" },
 ];
 
+// SSR-safe layout effect: runs synchronously after DOM mutations on client, falls back to useEffect on server
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  // Default to false (transparent) for SSR; corrected synchronously before first paint via useIsomorphicLayoutEffect
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
 
+  // Runs synchronously after mount, before browser paint — eliminates the false-transparent flash
+  useIsomorphicLayoutEffect(() => {
+    setScrolled(window.scrollY > 16);
+  }, []);
+
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 16);
+    // Sync once immediately in case scroll happened between layout effect and effect attachment
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -38,9 +51,13 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
+        // transition-shadow only — NOT transition-all or transition-[background].
+        // Animating background-color/opacity is what causes the mid-scroll ghost/fade artifact.
+        "fixed inset-x-0 top-0 z-50 transition-shadow duration-200",
         scrolled
-          ? "bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm"
+          ? // Fully opaque bg-white — no backdrop-blur, no /95 opacity fraction.
+            // backdrop-filter causes GPU repaint flicker during scroll on most browsers.
+            "bg-white border-b border-slate-200 shadow-sm"
           : "bg-transparent"
       )}
     >
@@ -60,7 +77,7 @@ export function Navbar() {
             width={160}
             height={48}
             className={cn(
-              "h-11 w-auto object-contain transition-all duration-300",
+              "h-11 w-auto object-contain transition-all duration-200",
               !scrolled && "brightness-0 invert"
             )}
             priority

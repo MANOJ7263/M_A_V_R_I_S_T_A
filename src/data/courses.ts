@@ -1,12 +1,12 @@
 export type CourseStatus = "available" | "coming-soon";
 
 export type CourseCategory =
-  | "Programming Languages"
-  | "AI, ML & Data"
-  | "Development & Engineering"
-  | "BI & Visualization"
-  | "Design & Communication"
-  | "Security & Infrastructure";
+  | "Programming"
+  | "AI"
+  | "Development"
+  | "Visualization"
+  | "Security"
+  | "Testing";
 
 export interface Course {
   id: string;
@@ -22,14 +22,14 @@ export interface Course {
 }
 
 export const COURSES: Course[] = [
-  // ── Programming Languages ──────────────────────────────────
+  // ── Programming ──────────────────────────────────────────────
   {
-    id: "python-development",
-    title: "Python Development",
-    slug: "python-development",
-    category: "Programming Languages",
+    id: "python",
+    title: "Python",
+    slug: "python",
+    category: "Programming",
     description:
-      "Build real Python programs from scripting fundamentals to automation tools. Weekly tasks cover CLI apps, file processors, and REST API clients.",
+      "Build real Python programs from scripting fundamentals to automation and REST API clients. Weekly tasks cover CLI apps, file processors, web scraping, and data pipelines — designed to give you a portfolio-ready output by the end.",
     status: "available",
     weeklyTasks: 4,
     duration: "30 days",
@@ -37,66 +37,53 @@ export const COURSES: Course[] = [
     icon: "Code2",
   },
   {
-    id: "java-development",
-    title: "Java Development",
-    slug: "java-development",
-    category: "Programming Languages",
+    id: "java",
+    title: "Java",
+    slug: "java",
+    category: "Programming",
     description:
-      "Core Java from object-oriented fundamentals through collections, generics, and I/O. Build real console and basic web applications.",
+      "Master core Java from object-oriented fundamentals through collections, generics, exception handling, and I/O. Tasks progress from console applications to multi-class systems that demonstrate real enterprise coding patterns.",
     status: "available",
     weeklyTasks: 4,
     duration: "30 days",
-    skills: ["Java 17+", "OOP", "Collections", "Generics", "Maven"],
+    skills: ["Java 17+", "OOP", "Collections", "Generics", "Exception Handling"],
     icon: "Coffee",
   },
   {
-    id: "c-cpp-programming",
-    title: "C & C++ Programming",
-    slug: "c-cpp-programming",
-    category: "Programming Languages",
+    id: "sql",
+    title: "SQL",
+    slug: "sql",
+    category: "Programming",
     description:
-      "Master memory management, pointers, and systems programming in C, then transition to modern C++ with STL and object-oriented design.",
+      "Go from SELECT basics to complex JOINs, subqueries, window functions, transactions, and query optimisation. All tasks use real-world relational datasets and require you to justify your schema and indexing decisions.",
     status: "available",
     weeklyTasks: 4,
     duration: "30 days",
-    skills: ["C", "C++", "Pointers", "STL", "Memory Management"],
-    icon: "Cpu",
-  },
-  {
-    id: "sql-database",
-    title: "SQL & Database Fundamentals",
-    slug: "sql-database",
-    category: "Programming Languages",
-    description:
-      "From SELECT basics to complex JOINs, transactions, indexing, and query optimisation. Tasks use real-world datasets and database design scenarios.",
-    status: "available",
-    weeklyTasks: 4,
-    duration: "30 days",
-    skills: ["SQL", "PostgreSQL", "Indexing", "Joins", "Schema Design"],
+    skills: ["SQL", "PostgreSQL", "Window Functions", "Indexing", "Schema Design"],
     icon: "Database",
   },
   {
-    id: "r-programming",
-    title: "R Programming",
-    slug: "r-programming",
-    category: "Programming Languages",
+    id: "c-programming",
+    title: "C",
+    slug: "c-programming",
+    category: "Programming",
     description:
-      "Statistical computing with R: data manipulation using tidyverse, ggplot2 visualisations, and statistical modelling with real datasets.",
+      "Develop a solid systems programming foundation in C — covering pointers, memory management, structs, file I/O, and the standard library. Tasks build incrementally toward writing a functioning command-line tool from scratch.",
     status: "available",
     weeklyTasks: 4,
     duration: "30 days",
-    skills: ["R", "tidyverse", "ggplot2", "Statistics", "R Markdown"],
-    icon: "BarChart2",
+    skills: ["C", "Pointers", "Memory Management", "Structs", "File I/O"],
+    icon: "Cpu",
   },
 
-  // ── AI, ML & Data ──────────────────────────────────────────
+  // ── AI ────────────────────────────────────────────────────────
   {
     id: "machine-learning",
     title: "Machine Learning",
     slug: "machine-learning",
-    category: "AI, ML & Data",
+    category: "AI",
     description:
-      "From linear regression to ensemble methods. Tasks use real datasets — no toy examples. Weekly model evaluation and tuning exercises.",
+      "From linear regression to ensemble methods and model evaluation pipelines. Every task uses real datasets — no toy examples. You'll tune hyperparameters, interpret feature importance, and document model performance with reproducible notebooks.",
     status: "available",
     weeklyTasks: 4,
     duration: "30 days",
@@ -104,51 +91,12 @@ export const COURSES: Course[] = [
     icon: "Brain",
   },
   {
-    id: "deep-learning",
-    title: "Deep Learning",
-    slug: "deep-learning",
-    category: "AI, ML & Data",
-    description:
-      "Neural network architectures from scratch through CNNs, RNNs, and Transformers. Hands-on with PyTorch training loops and GPU optimisation.",
-    status: "available",
-    weeklyTasks: 4,
-    duration: "30 days",
-    skills: ["PyTorch", "CNNs", "RNNs", "Transformers", "GPU Training"],
-    icon: "Zap",
-  },
-  {
-    id: "ai-fundamentals",
-    title: "Artificial Intelligence Fundamentals",
-    slug: "ai-fundamentals",
-    category: "AI, ML & Data",
-    description:
-      "Core AI concepts: search algorithms, neural networks, NLP basics, and ethical AI considerations. Hands-on with PyTorch and TensorFlow.",
-    status: "available",
-    weeklyTasks: 4,
-    duration: "30 days",
-    skills: ["Neural Networks", "NLP Basics", "AI Ethics", "PyTorch", "Search Algorithms"],
-    icon: "BotMessageSquare",
-  },
-  {
-    id: "generative-ai",
-    title: "Generative AI (GenAI)",
-    slug: "generative-ai",
-    category: "AI, ML & Data",
-    description:
-      "LLMs, diffusion models, and RAG architectures. Build real GenAI applications using APIs, embeddings, and vector databases.",
-    status: "available",
-    weeklyTasks: 4,
-    duration: "30 days",
-    skills: ["LLMs", "RAG", "Embeddings", "Vector DBs", "LangChain"],
-    icon: "Sparkles",
-  },
-  {
     id: "prompt-engineering",
     title: "Prompt Engineering",
     slug: "prompt-engineering",
-    category: "AI, ML & Data",
+    category: "AI",
     description:
-      "Systematic techniques for eliciting reliable outputs from large language models. Chain-of-thought, few-shot, and structured output prompting.",
+      "Systematic techniques for reliably eliciting high-quality outputs from large language models. Covers chain-of-thought, few-shot prompting, structured output formatting, and prompt evaluation — with hands-on tasks using live LLM APIs.",
     status: "available",
     weeklyTasks: 4,
     duration: "30 days",
@@ -156,38 +104,38 @@ export const COURSES: Course[] = [
     icon: "MessageSquare",
   },
   {
+    id: "generative-ai",
+    title: "GenAI",
+    slug: "generative-ai",
+    category: "AI",
+    description:
+      "Build real generative AI applications using LLMs, embeddings, and vector databases. Tasks cover RAG pipelines, image generation API integration, and deploying a GenAI-powered tool — not just prompting, but engineering end-to-end AI products.",
+    status: "available",
+    weeklyTasks: 4,
+    duration: "30 days",
+    skills: ["LLMs", "RAG", "Embeddings", "Vector DBs", "LangChain"],
+    icon: "Sparkles",
+  },
+  {
     id: "agentic-ai",
     title: "Agentic AI",
     slug: "agentic-ai",
-    category: "AI, ML & Data",
+    category: "AI",
     description:
-      "Build autonomous AI agents using tool-use, memory, and planning loops. Content in preparation — launching when curriculum is complete.",
-    status: "coming-soon",
+      "Design and build autonomous AI agents that use tools, maintain memory, and execute multi-step planning loops. Tasks progress from single-tool agents to multi-agent systems that coordinate to solve complex, open-ended problems.",
+    status: "available",
     weeklyTasks: 4,
     duration: "30 days",
     skills: ["AI Agents", "Tool Use", "Memory Systems", "Planning", "LangGraph"],
     icon: "Bot",
   },
   {
-    id: "computer-vision",
-    title: "Computer Vision",
-    slug: "computer-vision",
-    category: "AI, ML & Data",
-    description:
-      "Image classification, object detection, and segmentation using PyTorch and OpenCV. Real-world datasets and deployment pipelines.",
-    status: "coming-soon",
-    weeklyTasks: 4,
-    duration: "30 days",
-    skills: ["OpenCV", "PyTorch", "CNNs", "Object Detection", "Segmentation"],
-    icon: "Eye",
-  },
-  {
     id: "data-science",
     title: "Data Science",
     slug: "data-science",
-    category: "AI, ML & Data",
+    category: "AI",
     description:
-      "End-to-end data science workflow: problem scoping, exploratory analysis, feature engineering, modelling, and result communication.",
+      "End-to-end data science workflow: problem scoping, exploratory analysis, feature engineering, model selection, and communicating results to a non-technical audience. Weekly tasks use real business datasets across different industries.",
     status: "available",
     weeklyTasks: 4,
     duration: "30 days",
@@ -198,9 +146,9 @@ export const COURSES: Course[] = [
     id: "data-analytics",
     title: "Data Analytics",
     slug: "data-analytics",
-    category: "AI, ML & Data",
+    category: "AI",
     description:
-      "Business-focused analytics: dashboards, KPI tracking, cohort analysis, and actionable insights from real business datasets.",
+      "Business-focused analytics: KPI tracking, cohort analysis, funnel analysis, and building dashboards that drive decisions. Tasks are grounded in real business scenarios — you'll present insights, not just charts.",
     status: "available",
     weeklyTasks: 4,
     duration: "30 days",
@@ -208,53 +156,14 @@ export const COURSES: Course[] = [
     icon: "TrendingUp",
   },
 
-  // ── Development & Engineering ──────────────────────────────
-  {
-    id: "fullstack-python",
-    title: "Full Stack Development — Python",
-    slug: "fullstack-python",
-    category: "Development & Engineering",
-    description:
-      "Build complete web applications with FastAPI or Django on the backend and React or HTMX on the frontend, with PostgreSQL as the data layer.",
-    status: "available",
-    weeklyTasks: 4,
-    duration: "30 days",
-    skills: ["FastAPI", "React", "PostgreSQL", "REST APIs", "Docker"],
-    icon: "Layers",
-  },
-  {
-    id: "fullstack-java",
-    title: "Full Stack Development — Java",
-    slug: "fullstack-java",
-    category: "Development & Engineering",
-    description:
-      "Master Spring Boot backend and React frontend. Build, test, and deploy full stack enterprise applications with relational databases.",
-    status: "available",
-    weeklyTasks: 4,
-    duration: "30 days",
-    skills: ["Spring Boot", "React", "JPA", "MySQL", "Maven"],
-    icon: "Server",
-  },
-  {
-    id: "backend-python",
-    title: "Backend Development — Python",
-    slug: "backend-python",
-    category: "Development & Engineering",
-    description:
-      "Production-style REST APIs with FastAPI and Django. Covers authentication, database design with SQLAlchemy, and API testing with Pytest.",
-    status: "available",
-    weeklyTasks: 4,
-    duration: "30 days",
-    skills: ["FastAPI", "Django", "PostgreSQL", "JWT Auth", "Pytest"],
-    icon: "Server",
-  },
+  // ── Development ───────────────────────────────────────────────
   {
     id: "backend-java",
     title: "Backend Development — Java",
     slug: "backend-java",
-    category: "Development & Engineering",
+    category: "Development",
     description:
-      "Build secure, enterprise-grade backend APIs with Spring Boot, Spring Security, and JPA. Covers relational databases and microservice principles.",
+      "Build secure, enterprise-grade REST APIs with Spring Boot, Spring Security, and JPA/Hibernate. Tasks cover authentication flows, database design, and API documentation with Swagger — the exact stack used in Indian product companies.",
     status: "available",
     weeklyTasks: 4,
     duration: "30 days",
@@ -262,66 +171,92 @@ export const COURSES: Course[] = [
     icon: "Server",
   },
   {
-    id: "frontend-development",
-    title: "Frontend Development",
-    slug: "frontend-development",
-    category: "Development & Engineering",
+    id: "backend-python",
+    title: "Backend Development — Python",
+    slug: "backend-python",
+    category: "Development",
     description:
-      "Modern frontend engineering with React, TypeScript, and state management. Accessibility, performance, and deployment to Vercel/Netlify.",
+      "Production-style REST APIs with FastAPI and Django. Covers JWT authentication, database design with SQLAlchemy, background task queues, and API testing with Pytest — taught through building a real multi-endpoint backend service.",
     status: "available",
     weeklyTasks: 4,
     duration: "30 days",
-    skills: ["React", "TypeScript", "Tailwind CSS", "Zustand", "Vite"],
-    icon: "Monitor",
+    skills: ["FastAPI", "Django", "PostgreSQL", "JWT Auth", "Pytest"],
+    icon: "Server",
   },
   {
-    id: "web-development",
-    title: "Web Development",
-    slug: "web-development",
-    category: "Development & Engineering",
+    id: "fullstack-java",
+    title: "Fullstack Development — Java",
+    slug: "fullstack-java",
+    category: "Development",
     description:
-      "HTML, CSS, and JavaScript fundamentals through to building multi-page responsive websites. Solid entry point for any web career track.",
+      "Build complete web applications with Spring Boot on the backend and React on the frontend, connected via a REST API layer with a relational database. Weekly tasks culminate in deploying a working full-stack Java web app.",
     status: "available",
     weeklyTasks: 4,
     duration: "30 days",
-    skills: ["HTML5", "CSS3", "JavaScript", "Responsive Design", "Git"],
+    skills: ["Spring Boot", "React", "JPA", "MySQL", "Maven"],
+    icon: "Layers",
+  },
+  {
+    id: "fullstack-python",
+    title: "Fullstack Development — Python",
+    slug: "fullstack-python",
+    category: "Development",
+    description:
+      "Full-stack web development with FastAPI or Django on the backend, React or HTMX on the frontend, and PostgreSQL as the data layer. Tasks build a complete feature-rich web application that you can show in interviews.",
+    status: "available",
+    weeklyTasks: 4,
+    duration: "30 days",
+    skills: ["FastAPI", "React", "PostgreSQL", "REST APIs", "Docker"],
+    icon: "Layers",
+  },
+  {
+    id: "fullstack-mern",
+    title: "Fullstack Development — MERN",
+    slug: "fullstack-mern",
+    category: "Development",
+    description:
+      "Build modern full-stack JavaScript applications using the MERN stack: MongoDB, Express.js, React, and Node.js. Tasks cover RESTful API design, MongoDB schema modelling, React state management, and deploying a MERN app end-to-end.",
+    status: "available",
+    weeklyTasks: 4,
+    duration: "30 days",
+    skills: ["MongoDB", "Express.js", "React", "Node.js", "JWT Auth"],
     icon: "Globe",
   },
   {
-    id: "app-development",
-    title: "App Development",
-    slug: "app-development",
-    category: "Development & Engineering",
+    id: "fullstack-mean",
+    title: "Fullstack Development — MEAN",
+    slug: "fullstack-mean",
+    category: "Development",
     description:
-      "Build cross-platform mobile apps with Flutter and Dart. Covers mobile UI components, state management, local storage, and deployment.",
+      "Full-stack TypeScript/JavaScript development with MongoDB, Express, Angular, and Node.js. Learn Angular's component architecture, two-way data binding, and RxJS — then wire it to a production-grade Express API and MongoDB backend.",
     status: "available",
     weeklyTasks: 4,
     duration: "30 days",
-    skills: ["Flutter", "Dart", "React Native", "State Management", "App Store"],
-    icon: "Smartphone",
+    skills: ["MongoDB", "Express.js", "Angular", "Node.js", "TypeScript"],
+    icon: "Globe",
   },
   {
     id: "vibe-coding",
-    title: "Vibe Coding (AI-assisted development)",
+    title: "Vibe Coding",
     slug: "vibe-coding",
-    category: "Development & Engineering",
+    category: "Development",
     description:
-      "Accelerate development workflows using AI coding assistants. Learn rapid prototyping, prompt-driven code generation, and debugging automation.",
+      "Accelerate your development workflow using AI coding assistants — Cursor, GitHub Copilot, and similar tools. Learn rapid prototyping, prompt-driven code generation, debugging automation, and when not to trust AI-generated code.",
     status: "available",
     weeklyTasks: 4,
     duration: "30 days",
-    skills: ["AI Coding", "Cursor", "Copilot", "Prompt-driven Dev", "Rapid Prototyping"],
+    skills: ["Cursor", "Copilot", "Prompt-driven Dev", "Rapid Prototyping", "AI Debugging"],
     icon: "Wand2",
   },
 
-  // ── BI & Visualization ─────────────────────────────────────
+  // ── Visualization ─────────────────────────────────────────────
   {
     id: "power-bi",
     title: "Power BI",
     slug: "power-bi",
-    category: "BI & Visualization",
+    category: "Visualization",
     description:
-      "Build end-to-end Power BI solutions: data modelling with Power Query, DAX calculations, interactive dashboards, and report publishing.",
+      "End-to-end Power BI: connect and transform data with Power Query, write DAX measures, build interactive dashboards, and publish reports to Power BI Service. Tasks use realistic business datasets — sales, HR, and financial data.",
     status: "available",
     weeklyTasks: 4,
     duration: "30 days",
@@ -332,66 +267,38 @@ export const COURSES: Course[] = [
     id: "tableau",
     title: "Tableau",
     slug: "tableau",
-    category: "BI & Visualization",
+    category: "Visualization",
     description:
-      "Create compelling business dashboards with Tableau Desktop. Data blending, calculated fields, and Tableau Server publishing workflows.",
+      "Create compelling business dashboards with Tableau Desktop: data blending, calculated fields, LOD expressions, and Tableau Server publishing. You'll build dashboards that stakeholders can actually use to make decisions.",
     status: "available",
     weeklyTasks: 4,
     duration: "30 days",
     skills: ["Tableau Desktop", "Calculated Fields", "Data Blending", "LOD Expressions", "Dashboards"],
     icon: "BarChart",
   },
-
-  // ── Design & Communication ─────────────────────────────────
   {
-    id: "ui-ux-figma",
-    title: "UI/UX Design",
-    slug: "ui-ux-figma",
-    category: "Design & Communication",
+    id: "ui-ux",
+    title: "UI/UX",
+    slug: "ui-ux",
+    category: "Visualization",
     description:
-      "User research, wireframing, prototyping, and high-fidelity UI design in Figma. Usability testing and design systems. Content in preparation.",
-    status: "coming-soon",
+      "User research, wireframing, prototyping, and high-fidelity UI design in Figma. Tasks cover user journey mapping, accessibility guidelines, design system creation, and conducting usability tests — the full UX design workflow.",
+    status: "available",
     weeklyTasks: 4,
     duration: "30 days",
     skills: ["Figma", "Wireframing", "Prototyping", "Design Systems", "User Research"],
     icon: "Pen",
   },
-  {
-    id: "technical-writing",
-    title: "Technical Writing & Content Writing",
-    slug: "technical-writing",
-    category: "Design & Communication",
-    description:
-      "Master technical communication. Write clean, developer-focused documentation, user manuals, API references, and technical articles.",
-    status: "available",
-    weeklyTasks: 4,
-    duration: "30 days",
-    skills: ["Documentation", "API Writing", "Markdown", "Style Guides", "SEO Writing"],
-    icon: "FileText",
-  },
-  {
-    id: "digital-marketing",
-    title: "Digital Marketing",
-    slug: "digital-marketing",
-    category: "Design & Communication",
-    description:
-      "Learn core digital marketing strategies including SEO, SEM, social media campaigns, analytics tracking, and content distribution channels.",
-    status: "available",
-    weeklyTasks: 4,
-    duration: "30 days",
-    skills: ["SEO", "Google Ads", "Meta Ads", "Email Marketing", "GA4"],
-    icon: "Megaphone",
-  },
 
-  // ── Security & Infrastructure ──────────────────────────────
+  // ── Security ──────────────────────────────────────────────────
   {
     id: "cybersecurity",
     title: "Cybersecurity Fundamentals",
     slug: "cybersecurity",
-    category: "Security & Infrastructure",
+    category: "Security",
     description:
-      "Networking basics, cryptography, ethical hacking introduction, and CTF challenges. Solid foundation for a security career. Content in preparation.",
-    status: "coming-soon",
+      "Networking fundamentals, cryptography basics, ethical hacking principles, and hands-on CTF challenges. Tasks introduce the OWASP Top 10, network scanning with Nmap, and basic penetration testing methodology — a solid entry to a security career.",
+    status: "available",
     weeklyTasks: 4,
     duration: "30 days",
     skills: ["Networking", "Cryptography", "Linux", "CTF", "OWASP Top 10"],
@@ -399,28 +306,56 @@ export const COURSES: Course[] = [
   },
   {
     id: "cloud-computing",
-    title: "Cloud Computing (AWS/Azure)",
+    title: "Cloud Computing",
     slug: "cloud-computing",
-    category: "Security & Infrastructure",
+    category: "Security",
     description:
-      "Core cloud concepts, EC2, S3, Lambda, IAM, and Azure equivalents. Infrastructure-as-code basics with Terraform. Content in preparation.",
-    status: "coming-soon",
+      "Core cloud concepts across AWS and Azure: compute (EC2, VMs), storage (S3, Blob), serverless (Lambda, Functions), identity (IAM), and infrastructure-as-code with Terraform. Tasks involve deploying real cloud architectures, not just reading docs.",
+    status: "available",
     weeklyTasks: 4,
     duration: "30 days",
     skills: ["AWS EC2", "S3 & IAM", "Serverless", "Azure Basics", "Terraform"],
     icon: "Cloud",
   },
+
+  // ── Testing ───────────────────────────────────────────────────
   {
-    id: "software-testing",
-    title: "Software Testing & QA",
-    slug: "software-testing",
-    category: "Security & Infrastructure",
+    id: "manual-testing",
+    title: "Manual Testing",
+    slug: "manual-testing",
+    category: "Testing",
     description:
-      "Master manual and automated software testing. Write tests using Selenium and Playwright, cover API validations, and run checks in CI pipelines.",
+      "Structured manual software testing: writing test cases, test plans, and bug reports using industry-standard templates. Tasks cover functional, regression, exploratory, and UAT testing — with real-world web application scenarios used throughout.",
     status: "available",
     weeklyTasks: 4,
     duration: "30 days",
-    skills: ["Manual Testing", "Selenium", "Playwright", "API Testing", "CI/CD"],
+    skills: ["Test Case Design", "Bug Reporting", "JIRA", "Exploratory Testing", "UAT"],
+    icon: "ClipboardCheck",
+  },
+  {
+    id: "automation-testing-java",
+    title: "Automation Testing — Java",
+    slug: "automation-testing-java",
+    category: "Testing",
+    description:
+      "Automated UI and API testing using Selenium WebDriver with Java, TestNG, and Maven. Tasks build a complete test automation framework from scratch — including page object model, data-driven tests, and integration into a CI pipeline.",
+    status: "available",
+    weeklyTasks: 4,
+    duration: "30 days",
+    skills: ["Selenium", "Java", "TestNG", "Maven", "CI/CD"],
+    icon: "TestTube",
+  },
+  {
+    id: "automation-testing-python",
+    title: "Automation Testing — Python",
+    slug: "automation-testing-python",
+    category: "Testing",
+    description:
+      "End-to-end test automation with Python using Playwright and Pytest. Covers browser automation, API validation with requests, test fixtures, and running automated checks in GitHub Actions — the modern Python QA engineer's toolkit.",
+    status: "available",
+    weeklyTasks: 4,
+    duration: "30 days",
+    skills: ["Playwright", "Pytest", "Python", "API Testing", "GitHub Actions"],
     icon: "TestTube",
   },
 ];
@@ -428,12 +363,12 @@ export const COURSES: Course[] = [
 // ── Filter tabs (in display order) ───────────────────────────
 export const FILTER_TABS = [
   { label: "All", value: "All" },
-  { label: "Programming", value: "Programming Languages" },
-  { label: "AI & Data", value: "AI, ML & Data" },
-  { label: "Development", value: "Development & Engineering" },
-  { label: "BI & Visualization", value: "BI & Visualization" },
-  { label: "Design & Comms", value: "Design & Communication" },
-  { label: "Security & Infra", value: "Security & Infrastructure" },
+  { label: "Programming", value: "Programming" },
+  { label: "AI", value: "AI" },
+  { label: "Development", value: "Development" },
+  { label: "Visualization", value: "Visualization" },
+  { label: "Security", value: "Security" },
+  { label: "Testing", value: "Testing" },
 ] as const;
 
 export type FilterTab = (typeof FILTER_TABS)[number]["value"];

@@ -48,6 +48,9 @@ body {
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  /* Clip any element wider than viewport — applied only to body, NOT html.
+     Setting overflow-x on html (the scroll root) breaks vertical scroll containment. */
+  overflow-x: hidden;
 }
 
 h1,
@@ -60,9 +63,12 @@ h6 {
   letter-spacing: -0.02em;
 }
 
-/* Smooth scrolling */
+/* Smooth scrolling + overscroll boundary control */
 html {
   scroll-behavior: smooth;
+  /* Prevent content from visually exiting the page boundary during fast scroll.
+     Without this, the browser shows its own background color behind the page on overscroll. */
+  overscroll-behavior: none;
 }
 
 /* Focus visible outline */
@@ -76,24 +82,7 @@ a {
   transition: color 0.15s ease;
 }
 
-/* Marquee animation */
-@keyframes marquee {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-marquee {
-  animation: marquee 30s linear infinite;
-  white-space: nowrap;
-}
-
-.animate-marquee:hover {
-  animation-play-state: paused;
-}
+/* Marquee animation (retained for reference, ticker removed from UI) */
 
 /* Animations */
 @keyframes fadeInUp {

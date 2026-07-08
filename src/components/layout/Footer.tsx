@@ -7,6 +7,7 @@ const FOOTER_LINKS = {
     { href: "/courses", label: "All Courses" },
     { href: "/how-it-works", label: "How It Works" },
     { href: "/certification", label: "Certification Info" },
+    { href: "/final-year-projects", label: "Final Year Projects" },
     { href: "/apply", label: "Apply Free" },
   ],
   Company: [

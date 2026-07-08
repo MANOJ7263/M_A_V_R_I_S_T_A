@@ -28,7 +28,7 @@ import { Button } from "@/components/ui/Button";
 export const metadata: Metadata = {
   title: "Mavrrix — Free Internships with Verified Certificates",
   description:
-    "Free internship programs (1, 2, or 3 months) for undergraduate students across 30+ domains. Real tasks, real mentors. Earn a verified certificate from an MSME Registered & Startup India (DPIIT) recognized organization.",
+    "Free internship programs (1, 2, or 3 months) for undergraduate students across 25 courses and 6 domains. Real tasks, real mentors. Earn a verified certificate from an MSME Registered & Startup India (DPIIT) recognized organization.",
   alternates: { canonical: "/" },
 };
 
@@ -107,7 +107,7 @@ export default function HomePage() {
             {/* Trust metrics row */}
             <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-400">
               {[
-                "30+ courses across 6 domains",
+                "25 courses across 6 domains",
                 "1–3 months per program",
                 "MSME + Startup India backed",
                 "No credit card required",
@@ -129,8 +129,7 @@ export default function HomePage() {
             {[
               {
                 icon: BookOpen,
-                // TODO: Replace "30+" with verified course count before launch
-                value: "30+",
+                value: "25",
                 label: "Courses Available",
                 note: "across 6 domains",
               },
