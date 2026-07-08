@@ -9,7 +9,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Is the internship really free?",
     answer:
-      "Yes. Enrollment, task access, mentor Q&A sessions, and all learning materials are completely free. You only pay if you choose to download a completion certificate at the end of your chosen program. Certificate pricing is disclosed inside your student dashboard after completing the program — not on the public website.",
+      "Yes. Enrollment, task access, mentor Q&A sessions, and all learning materials are completely free. You only pay if you choose to download a completion certificate at the end of your chosen program. Certificate pricing is disclosed after completing the program — not on the public website.",
     category: "Enrollment",
   },
   {
@@ -41,32 +41,31 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "How does the internship program work?",
     answer:
-      "The program runs over 4 weeks (for 1-month tracks) or proportionally longer for 2 and 3-month tracks. Week 1 covers foundational concepts through reading material and a quiz. The middle weeks are hands-on task weeks with domain-specific projects. The final week is your capstone project submission with peer review. All tasks are submitted through your student dashboard — not via email.",
+      "For the 1-month program, the flow consists of Week 1: fundamentals / foundational concepts through study material and a quiz, followed by Week 2: Task 1, Week 3: Task 2, and Week 4: Task 3. For 2-month internships, students complete a total of 6 tasks. For 3-month internships, students complete 6 tasks during the first 2 months and a capstone project during the 3rd month. All tasks are submitted via our submission Google Form or email.",
     category: "Program Structure",
   },
   {
     question: "What if I miss a weekly task deadline?",
     answer:
-      "Weekly tasks for all non-final weeks must be submitted within their 7-day window (Monday to Sunday 11:59 PM). A late submission without a valid reason may result in that task not being evaluated, which can affect your overall completion grade. Please contact your mentor if you face an unavoidable emergency — we evaluate these case by case.",
+      "Weekly tasks for all weeks must be submitted within their designated window. A late submission without a valid reason may result in that task not being evaluated, which can affect your overall completion grade. Please contact your mentor if you face an unavoidable emergency — we evaluate these case by case.",
     category: "Program Structure",
   },
   {
     question: "What is the grace period policy?",
     answer:
-      "A 5-day grace window is available for the final project submission only. This is a stated policy — not a special exception — and is available to all enrolled students. If you need up to 5 additional days after the final day of your program to submit your final project, you may use this window without any grade penalty. All other weekly tasks (non-final weeks) must be submitted within their 7-day window.",
+      "A 3-day grace window is available for project submissions. If you need up to 3 additional days after the program deadline, you may use this window without any grade penalty. All other weekly tasks must be submitted within their designated window.",
     category: "Program Structure",
   },
   {
     question: "Who reviews my tasks and how long does feedback take?",
     answer:
-      // TODO: Confirm 48-hour mentor review SLA operationally before publishing
-      "Task reviews are done by domain mentors — professionals with active experience in the relevant field. Mentor feedback is provided within 48 hours of your task submission. Final projects additionally go through peer review within your cohort batch before mentor finalisation.",
+      "Task reviews are done by domain mentors — professionals with active experience in the relevant field. Mentor feedback is provided within 48 hours of your task submission.",
     category: "Program Structure",
   },
   {
     question: "Is there a mobile app for task submissions?",
     answer:
-      "Currently, task submissions are made through the web-based student dashboard, which is mobile-responsive. A dedicated mobile app is on our roadmap but has not launched yet. You can submit tasks from any smartphone browser.",
+      "Currently, task submissions are made through the submission Google Form or via our official email support. You can easily access and fill out the forms from any mobile browser.",
     category: "Program Structure",
   },
 
@@ -74,19 +73,19 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "What certification seals appear on the certificate?",
     answer:
-      "Certificates are issued by an MSME Registered & Startup India (DPIIT) Recognized organization. The certificate displays the Mavrrix name along with our MSME Udyam registration reference and DPIIT recognition status. We do not claim AICTE recognition — AICTE only certifies academic institutions, not private internship programs.",
+      "Certificates are issued by an MSME Registered & Startup India (DPIIT) Recognized organization. The certificate displays the Mavrrix name along with our MSME Udyam registration reference and DPIIT recognition status.",
     category: "Certificate",
   },
   {
     question: "How do I download my certificate after completing the program?",
     answer:
-      "After all program tasks (and your final project) are graded and approved by your mentor, you will receive a completion notification via email and inside your student dashboard. You can then choose a certificate tier and complete the certificate processing payment. Your digital certificate will be available for download within 48–72 hours of payment confirmation.",
+      "Once you pay the fee of your requirements, that certificate will be shared with you via email. Please check your email inbox regularly, including the spam/junk folder.",
     category: "Certificate",
   },
   {
     question: "Can employers verify my certificate?",
     answer:
-      "Yes. Every certificate includes a unique Certificate ID. Employers can verify authenticity at our certificate verification portal (/verify) by entering the certificate ID. The verification page displays the intern name, domain completed, completion date, and issuing organisation. The underlying registration (MSME and DPIIT) can also be verified independently on government portals.",
+      "Yes. Every certificate includes a unique Certificate ID. Authenticity can be verified at our certificate verification portal (/verify) by entering the certificate ID. The verification page displays the intern name, domain completed, completion date, and issuing organisation.",
     category: "Certificate",
   },
 
@@ -94,7 +93,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "What is the refund policy for certificate payments?",
     answer:
-      "Certificate processing fees are non-refundable once the certificate has been issued to you (i.e., the download link has been sent). If the certificate has not yet been issued and you request a refund within 7 days of payment, a full refund will be processed. The assessment fee is refundable only if a technical error on our side prevented you from sitting the assessment. See our full Refund Policy page for details.",
+      "Certificate processing fees are non-refundable once the certificate has been issued to you (i.e. sent via email). If the certificate has not yet been issued and you request a refund within 7 days of payment, a full refund will be processed. See our full Refund Policy page for details.",
     category: "Payments",
   },
   {

@@ -1,6 +1,4 @@
-"use client";
-
-import { useState, useId } from "react";
+import { useState, useId } from 'react';
 import { CourseCard } from "@/components/ui/CourseCard";
 import { Badge } from "@/components/ui/Badge";
 import { cn } from "@/lib/utils";

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from 'react-router-dom';
 import {
   Clock,
   CheckCircle2,
@@ -123,14 +123,14 @@ export function CourseCard({ course, className }: CourseCardProps) {
       </p>
 
       {/* Meta info */}
-      <div className="flex items-center gap-4 text-xs text-slate-400 mb-4">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-400 mb-4">
         <span className="flex items-center gap-1">
           <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-          {course.duration}
+          30 days (4 weeks)
         </span>
         <span className="flex items-center gap-1">
           <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
-          {course.weeklyTasks} weekly tasks
+          3-day grace period
         </span>
       </div>
 
@@ -154,7 +154,7 @@ export function CourseCard({ course, className }: CourseCardProps) {
       {/* CTA */}
       {isAvailable ? (
         <Link
-          href={`/courses/${course.slug}`}
+          to={`/courses/${course.slug}`}
           className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-600 hover:text-teal-700 transition-colors group"
           aria-label={`View details for ${course.title}`}
         >

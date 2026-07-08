@@ -1,30 +1,29 @@
-import Link from "next/link";
-import Image from "next/image";
-import { Building2, Rocket, Mail, ExternalLink } from "lucide-react";
+import { Link } from 'react-router-dom'
+import { Building2, Rocket, Mail, ExternalLink } from 'lucide-react'
 
 const FOOTER_LINKS = {
   Programs: [
-    { href: "/courses", label: "All Courses" },
-    { href: "/how-it-works", label: "How It Works" },
-    { href: "/certification", label: "Certification Info" },
-    { href: "/final-year-projects", label: "Final Year Projects" },
-    { href: "/apply", label: "Apply Free" },
+    { href: '/courses', label: 'All Courses' },
+    { href: '/how-it-works', label: 'How It Works' },
+    { href: '/certification', label: 'Certification Info' },
+    { href: '/final-year-projects', label: 'Major or Minor Projects' },
+    { href: '/apply', label: 'Apply Free' },
   ],
   Company: [
-    { href: "/about", label: "About Mavrrix" },
-    { href: "/faq", label: "FAQ" },
-    { href: "/verify", label: "Verify Certificate" },
+    { href: '/about', label: 'About Mavrrix' },
+    { href: '/faq', label: 'FAQ' },
+    { href: '/verify', label: 'Verify Certificate' },
   ],
   Legal: [
-    { href: "/terms", label: "Terms of service" },
-    { href: "/refund-policy", label: "Refund policy" },
-    { href: "/terms#internship-terms", label: "Internship terms" },
-    { href: "/privacy", label: "Privacy policy" },
+    { href: '/terms', label: 'Terms of service' },
+    { href: '/refund-policy', label: 'Refund policy' },
+    { href: '/terms#internship-terms', label: 'Internship terms' },
+    { href: '/privacy', label: 'Privacy policy' },
   ],
-};
+}
 
 export function Footer() {
-  const currentYear = new Date().getFullYear();
+  const currentYear = new Date().getFullYear()
 
   return (
     <footer className="bg-navy-950 text-white" aria-label="Site footer">
@@ -34,11 +33,11 @@ export function Footer() {
           {/* Brand column */}
           <div className="lg:col-span-1">
             <Link
-              href="/"
+              to="/"
               className="flex items-center mb-5 group"
               aria-label="Mavrrix Technologies — Home"
             >
-              <Image
+              <img
                 src="/logo-3d-tagline-transparent.png"
                 alt="Mavrrix Technologies"
                 width={140}
@@ -70,12 +69,11 @@ export function Footer() {
                 <span>Startup India (DPIIT) Recognized</span>
                 {/* TODO: Insert DPIIT Recognition Number once issued */}
               </div>
-
             </div>
 
             <p className="mt-4 text-xs text-slate-500 leading-relaxed">
               Certificates are issued by an MSME Registered &amp; Startup India
-              (DPIIT) Recognized Organization. Not affiliated with or endorsed by AICTE.
+              (DPIIT) Recognized Organization.
             </p>
           </div>
 
@@ -89,7 +87,7 @@ export function Footer() {
                 {links.map((link) => (
                   <li key={link.href}>
                     <Link
-                      href={link.href}
+                      to={link.href}
                       className="text-slate-400 hover:text-teal-400 text-sm transition-colors"
                     >
                       {link.label}
@@ -105,7 +103,7 @@ export function Footer() {
         <div className="py-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-slate-500 text-xs text-center sm:text-left">
             © {currentYear} Mavrrix Technologies. All rights reserved.
-            {" "}
+            {' '}
             {/* TODO: Insert MSME Reg: UDYAM-XX-XX-XXXXXXX · DPIIT: [number] */}
           </p>
           <div className="flex items-center gap-4 flex-wrap justify-center">
@@ -131,10 +129,9 @@ export function Footer() {
                 <ExternalLink className="w-3 h-3" aria-hidden="true" />
               </a>
             </div>
-
           </div>
         </div>
       </div>
     </footer>
-  );
+  )
 }

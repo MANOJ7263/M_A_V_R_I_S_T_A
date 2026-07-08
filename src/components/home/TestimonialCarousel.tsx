@@ -1,6 +1,4 @@
-"use client";
-
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 
 interface Testimonial {
@@ -25,7 +23,7 @@ const TESTIMONIALS: Testimonial[] = [
     college: "VIT, Vellore",
     course: "Machine Learning",
     quote:
-      "I appreciated that the program didn't promise AICTE certification. The MSME seal is actually verifiable — my internship coordinator confirmed it when I showed them the portal.",
+      "The MSME seal is actually verifiable — my internship coordinator confirmed it when I showed them the portal.",
     rating: 5,
   },
   {

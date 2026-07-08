@@ -1,5 +1,3 @@
-"use client";
-
 import { useState } from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { COURSES } from "@/data/courses";
@@ -228,13 +226,12 @@ export function ApplyForm() {
       </div>
 
       {/* Legal notice */}
-      <p className="text-xs text-slate-400 leading-relaxed">
+      <p className="text-xs text-slate-400 leading-relaxed font-body">
         By submitting, you agree to our{" "}
         <a href="/terms" className="text-teal-600 hover:underline">
           Terms of Service
         </a>
-        . Enrollment is completely free. Certificate pricing is only disclosed
-        after program completion, inside your student dashboard.
+        . Enrollment is completely free. Completion certificates are issued via email. A processing fee is only required if you choose to download your completion certificate.
       </p>
 
       {/* Submit */}

@@ -1,7 +1,5 @@
-"use client";
-
-import { ArrowRight } from "lucide-react";
-import Link from "next/link";
+import { ArrowRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
 
 export function HeroButtons() {
   return (
@@ -15,7 +13,7 @@ export function HeroButtons() {
           <ArrowRight className="w-5 h-5" aria-hidden="true" />
         </span>
       </a>
-      <Link href="/courses">
+      <Link to="/courses">
         <span
           id="hero-browse-cta"
           className="inline-flex items-center gap-2 px-6 py-3.5 bg-white/10 hover:bg-white/20 border border-white/30 text-white rounded-xl text-base font-semibold transition-all backdrop-blur-sm"
@@ -24,5 +22,5 @@ export function HeroButtons() {
         </span>
       </Link>
     </div>
-  );
+  )
 }

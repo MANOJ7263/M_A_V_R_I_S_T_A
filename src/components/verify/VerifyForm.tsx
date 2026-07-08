@@ -1,5 +1,3 @@
-"use client";
-
 import { useState } from "react";
 import { Search, CheckCircle2, XCircle, AlertCircle } from "lucide-react";
 
@@ -186,7 +184,7 @@ export function VerifyForm() {
         </p>
         <ul className="space-y-1.5 text-xs text-slate-500">
           <li>• Every Mavrrix certificate has a unique ID (format: MX-XXXXXX)</li>
-          <li>• Employers can verify authenticity instantly by entering the ID above</li>
+          <li>• Students can verify authenticity instantly by entering the ID above</li>
           <li>• Verification confirms the intern name, program, and completion date</li>
           <li>
             • Issuing organization (Mavrrix) can be independently verified via{" "}

@@ -13,11 +13,11 @@ const PROGRAM_STEPS: TimelineStep[] = [
     week: "Week 1",
     title: "Foundations & Theory",
     description:
-      "Build a solid conceptual foundation through curated reading material, video walkthroughs, and a graded quiz. No prior experience required — only genuine curiosity.",
+      "Build a solid conceptual foundation through curated study material and a graded quiz to assess your baseline understanding. No prior experience required.",
     tasks: [
-      "Read domain fundamentals module (3–4 hrs)",
-      "Complete foundational quiz (min. 60% to proceed)",
-      "Join cohort Slack channel and introduce yourself",
+      "Access and read domain fundamentals module (3–4 hrs)",
+      "Complete foundational quiz (min. 60% score)",
+      "Join Q&A channels and introduce yourself to the mentors",
     ],
     color: "teal",
   },
@@ -25,12 +25,12 @@ const PROGRAM_STEPS: TimelineStep[] = [
     week: "Week 2",
     title: "Hands-On Task 1",
     description:
-      "Apply what you learned by building your first domain-specific mini project. Each task has a clear brief, a grading rubric, and mentor office hours every Wednesday.",
+      "Apply what you learned by building your first domain-specific task milestone. Each task milestone has a detailed brief and clear mentor guidelines.",
     tasks: [
-      "Read task brief (released Monday 9 AM)",
-      "Build and document your solution",
-      "Submit via student dashboard by Sunday 11:59 PM",
-      "Receive mentor feedback within 48 hours",
+      "Review task milestone 1 instructions (released Monday 9 AM)",
+      "Document and build your solution",
+      "Submit your work via the Google Form or email by Sunday 11:59 PM",
+      "Receive mentor feedback and evaluation report in 48 hours",
     ],
     color: "teal",
   },
@@ -38,25 +38,25 @@ const PROGRAM_STEPS: TimelineStep[] = [
     week: "Week 3",
     title: "Hands-On Task 2",
     description:
-      "A more complex task that builds directly on Week 2's output. You'll face real decision-making scenarios that go beyond textbook exercises.",
+      "A more intermediate task milestone that builds on your Week 2 output. You will encounter real-world scenarios designed to test practical application.",
     tasks: [
-      "Read advanced task brief (released Monday 9 AM)",
-      "Implement with increased scope and complexity",
-      "Document trade-offs and decisions made",
-      "Submit and receive graded rubric feedback",
+      "Review task milestone 2 instructions (released Monday 9 AM)",
+      "Implement requirements with increased scope and complexity",
+      "Document trade-offs and code implementation decisions",
+      "Submit via Google Form or email for grading",
     ],
     color: "amber",
   },
   {
     week: "Week 4",
-    title: "Final Project + Peer Review",
+    title: "Hands-On Task 3",
     description:
-      "Submit your capstone project — a self-defined problem statement solved using all skills from the program. Includes structured peer review with your cohort batch.",
+      "Complete your final weekly task milestone. Review your accumulated skills, optimize your outputs, and prepare for final validation.",
     tasks: [
-      "Define your problem statement (Day 22)",
-      "Build final project with documentation",
-      "Submit by your final day (5-day grace window available)",
-      "Complete peer review of 2 cohort projects",
+      "Review task milestone 3 instructions (released Monday 9 AM)",
+      "Build your final task solution and structure key features",
+      "Submit by your final day (3-day grace window available)",
+      "Receive final grading and course completion status",
     ],
     color: "navy",
   },
@@ -134,7 +134,7 @@ export function Timeline({ className }: TimelineProps) {
             className="w-10 h-10 rounded-full flex items-center justify-center text-xs font-bold border-2 border-dashed border-slate-300 bg-slate-50 text-slate-500"
             aria-hidden="true"
           >
-            +5
+            +3
           </div>
         </div>
         <div className="flex-1 pt-1.5">
@@ -144,10 +144,10 @@ export function Timeline({ className }: TimelineProps) {
             </span>
           </div>
           <h3 className="text-base font-semibold text-slate-700 mb-1">
-            5-Day Late Submission Window
+            3-Day Late Submission Window
           </h3>
           <p className="text-sm text-slate-500 leading-relaxed">
-            This is a stated policy — not a special exception. If you need up to 5 additional days after the final day of your program to submit your final project, it is available to all students. Late submissions are evaluated on the same rubric with no grade penalty.
+            This is a stated policy — not a special exception. If you need up to 3 additional days after the final day of your program to submit your final works, the option is available to all students with no grade penalty.
           </p>
         </div>
       </li>
