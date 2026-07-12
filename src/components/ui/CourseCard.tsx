@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import {
-  Clock,
   CheckCircle2,
   ArrowRight,
   Code2,
@@ -125,12 +124,8 @@ export function CourseCard({ course, className }: CourseCardProps) {
       {/* Meta info */}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-400 mb-4">
         <span className="flex items-center gap-1">
-          <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-          30 days (4 weeks)
-        </span>
-        <span className="flex items-center gap-1">
           <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
-          3-day grace period
+          5-day grace period
         </span>
       </div>
 

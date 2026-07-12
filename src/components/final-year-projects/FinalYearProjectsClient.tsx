@@ -22,7 +22,7 @@ import { cn } from "@/lib/utils";
 
 // ── Formspree integration ─────────────────────────────────────────────────
 // 1. Go to https://formspree.io and sign up for free
-// 2. Create a new form, set the email to mavrrixtechnologies@gmail.com
+// 2. Create a new form, set the email to mavristatechnologies@gmail.com
 // 3. Copy the 8-character form ID from the endpoint URL
 // 4. Replace "YOUR_FORM_ID" below with that ID (e.g., "xpwqkbzd")
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID";
@@ -76,7 +76,6 @@ interface FormData {
   hasDeadline: string;
   deadline: string;
   teamSize: string;
-  teammates: string;
   budget: string;
   hearAboutUs: string;
   consent: boolean;
@@ -95,7 +94,6 @@ const EMPTY: FormData = {
   hasDeadline: "",
   deadline: "",
   teamSize: "",
-  teammates: "",
   budget: "",
   hearAboutUs: "",
   consent: false,
@@ -151,11 +149,30 @@ export function FinalYearProjectsClient() {
 
   const validate = (): Errors => {
     const e: Errors = {};
-    if (!form.fullName.trim()) e.fullName = "Full name is required";
-    if (!form.college.trim()) e.college = "College / university name is required";
+    // Name: must contain letters, allow spaces, hyphens, apostrophes — reject purely numeric or digit-containing
+    const nameRegex = /^[A-Za-z][A-Za-z\s'\-]{1,}$/;
+    if (!form.fullName.trim()) {
+      e.fullName = "Full name is required";
+    } else if (/\d/.test(form.fullName)) {
+      e.fullName = "Name must not contain numbers";
+    } else if (!nameRegex.test(form.fullName.trim())) {
+      e.fullName = "Please enter a valid full name (letters only)";
+    }
+    // College: must look like a real institution name — letters required, reject purely numeric
+    const collegeRegex = /^[A-Za-z][A-Za-z0-9\s,.'\-&()]{2,}$/;
+    if (!form.college.trim()) {
+      e.college = "College / university name is required";
+    } else if (/^[\d\s]+$/.test(form.college.trim())) {
+      e.college = "Please enter a valid institution name";
+    } else if (!collegeRegex.test(form.college.trim())) {
+      e.college = "Please enter a valid institution name";
+    }
     if (!form.yearOfStudy) e.yearOfStudy = "Year of study is required";
-    if (!form.email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) e.email = "Valid email address is required";
-    if (!form.phone.match(/^\+?[0-9]{10,14}$/)) e.phone = "Valid phone / WhatsApp number is required";
+    // Email: strict RFC-like pattern
+    if (!form.email.match(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/)) e.email = "Valid email address is required";
+    // Phone: accept optional +91 prefix, then exactly 10 digits (with optional spaces/hyphens)
+    const digitsOnly = form.phone.replace(/[\s\-]/g, '').replace(/^\+91/, '');
+    if (!digitsOnly.match(/^[6-9]\d{9}$/)) e.phone = "Enter a valid 10-digit Indian mobile number (e.g., +91 98765 43210)";
     if (!form.projectDomain) e.projectDomain = "Please select a project domain";
     if (form.projectDomain === "Other" && !form.projectDomainDetails.trim()) {
       e.projectDomainDetails = "Please specify your project domain";
@@ -194,7 +211,6 @@ export function FinalYearProjectsClient() {
           "Has Fixed Deadline": form.hasDeadline,
           "Deadline Date": form.hasDeadline === "yes" ? form.deadline : "N/A",
           "Team Size": form.teamSize,
-          "Number of Teammates": form.teammates || "N/A",
           "Budget Range": form.budget,
           "Heard About Us Via": form.hearAboutUs || "Not specified",
           _subject: `Major/Minor Project Inquiry — ${form.fullName} | ${form.projectDomain}`,
@@ -301,7 +317,7 @@ export function FinalYearProjectsClient() {
                     <step.icon className="w-5 h-5 text-teal-600" aria-hidden="true" />
                   </div>
                   <span
-                    className="text-2xl font-bold text-slate-100"
+                    className="text-2xl font-bold text-teal-600/20"
                     style={{ fontFamily: "var(--font-heading)" }}
                   >
                     {step.number}
@@ -609,25 +625,6 @@ export function FinalYearProjectsClient() {
                     </select>
                   </Field>
 
-                  {/* Teammates count (conditional) */}
-                  {form.teamSize && form.teamSize !== "Solo" && (
-                    <Field
-                      label="Number of teammates (excluding you)"
-                      error={errors.teammates}
-                    >
-                      <input
-                        type="number"
-                        id="teammates"
-                        min={1}
-                        max={9}
-                        value={form.teammates}
-                        onChange={(e) => set("teammates", e.target.value)}
-                        placeholder="e.g., 2"
-                        className={cn(inputClass)}
-                      />
-                    </Field>
-                  )}
-
                   <Field label="Budget Range" required error={errors.budget}>
                     <select
                       id="budget"
@@ -722,10 +719,10 @@ export function FinalYearProjectsClient() {
                     Something went wrong. Please check your internet connection and try again, or
                     email us directly at{" "}
                     <a
-                      href="mailto:mavrrixtechnologies@gmail.com"
+                      href="mailto:mavristatechnologies@gmail.com"
                       className="underline font-medium"
                     >
-                      mavrrixtechnologies@gmail.com
+                      mavristatechnologies@gmail.com
                     </a>
                     .
                   </span>

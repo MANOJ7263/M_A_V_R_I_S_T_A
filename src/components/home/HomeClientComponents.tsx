@@ -9,7 +9,7 @@ export function HeroButtons() {
           id="hero-apply-cta"
           className="inline-flex items-center gap-2 px-6 py-3.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-base font-semibold transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5"
         >
-          Apply for free
+          Start Learning Free
           <ArrowRight className="w-5 h-5" aria-hidden="true" />
         </span>
       </a>

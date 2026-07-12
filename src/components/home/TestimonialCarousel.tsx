@@ -3,7 +3,6 @@ import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 
 interface Testimonial {
   name: string;
-  college: string;
   course: string;
   quote: string;
   rating: number;
@@ -12,7 +11,6 @@ interface Testimonial {
 const TESTIMONIALS: Testimonial[] = [
   {
     name: "Priya S.",
-    college: "Anna University, Chennai",
     course: "Python Development",
     quote:
       "The task structure was exactly what I needed — clear briefs, graded rubrics, and real mentor feedback within two days. I finally have a portfolio project I'm proud to show.",
@@ -20,18 +18,30 @@ const TESTIMONIALS: Testimonial[] = [
   },
   {
     name: "Arjun K.",
-    college: "VIT, Vellore",
     course: "Machine Learning",
     quote:
-      "The MSME seal is actually verifiable — my internship coordinator confirmed it when I showed them the portal.",
-    rating: 5,
+      "The MSME seal is actually verifiable — my internship coordinator confirmed it when I showed them the portal. Having that credibility on my resume made a real difference.",
+    rating: 4,
   },
   {
     name: "Meera R.",
-    college: "BITS Pilani",
     course: "Data Science",
     quote:
       "The 5-day grace period for the final project was clearly stated before I enrolled — not buried in fine print. That transparency made me trust the program from day one.",
+    rating: 5,
+  },
+  {
+    name: "Rahul T.",
+    course: "Web Development",
+    quote:
+      "Week by week milestones kept me on track even during my exams. The mentor reviewed my code and gave actionable comments — not just 'good job'. Genuinely useful.",
+    rating: 4,
+  },
+  {
+    name: "Sneha M.",
+    course: "Cybersecurity",
+    quote:
+      "I was skeptical about a free internship actually delivering value, but the curriculum was thorough and the certificate turned out to be exactly what my college required for the internship credit.",
     rating: 5,
   },
 ];
@@ -74,29 +84,35 @@ export function TestimonialCarousel() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [paused, total]);
 
+  // For desktop: show a window of 3 cards centred on `current`
+  const visibleIndices = [
+    (current - 1 + total) % total,
+    current,
+    (current + 1) % total,
+  ];
+
   return (
     <div
       className="relative"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      {/* Cards grid — desktop shows all 3, mobile shows 1 */}
+      {/* Desktop: show 3 cards in a sliding window */}
       <div className="hidden md:grid md:grid-cols-3 gap-5">
-        {TESTIMONIALS.map((t, i) => (
+        {visibleIndices.map((idx, pos) => (
           <div
-            key={t.name}
+            key={TESTIMONIALS[idx].name}
             className={`bg-white border-2 rounded-2xl p-6 shadow-sm transition-all duration-300 ${
-              i === current
+              pos === 1
                 ? "border-teal-300 shadow-teal-100 scale-105"
                 : "border-slate-200"
             }`}
           >
-            <StarRating rating={t.rating} />
-            <p className="mt-4 text-sm text-slate-600 leading-relaxed italic">&ldquo;{t.quote}&rdquo;</p>
+            <StarRating rating={TESTIMONIALS[idx].rating} />
+            <p className="mt-4 text-sm text-slate-600 leading-relaxed italic">&ldquo;{TESTIMONIALS[idx].quote}&rdquo;</p>
             <div className="mt-4 pt-4 border-t border-slate-100">
-              <p className="text-sm font-semibold text-slate-800">{t.name}</p>
-              <p className="text-xs text-slate-400">{t.college}</p>
-              <p className="text-xs text-teal-600 mt-0.5">{t.course}</p>
+              <p className="text-sm font-semibold text-slate-800">{TESTIMONIALS[idx].name}</p>
+              <p className="text-xs text-teal-600 mt-0.5">{TESTIMONIALS[idx].course}</p>
             </div>
           </div>
         ))}
@@ -111,7 +127,6 @@ export function TestimonialCarousel() {
           </p>
           <div className="mt-4 pt-4 border-t border-slate-100">
             <p className="text-sm font-semibold text-slate-800">{TESTIMONIALS[current].name}</p>
-            <p className="text-xs text-slate-400">{TESTIMONIALS[current].college}</p>
             <p className="text-xs text-teal-600 mt-0.5">{TESTIMONIALS[current].course}</p>
           </div>
         </div>

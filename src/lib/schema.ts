@@ -26,7 +26,7 @@ export function buildOrganizationSchema() {
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer support",
-      email: "mavrrixtechnologies@gmail.com",
+      email: "mavristatechnologies@gmail.com",
       availableLanguage: ["English", "Tamil"],
     },
     // TODO: Insert MSME Udyam Registration Number once registered

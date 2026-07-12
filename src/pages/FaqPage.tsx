@@ -107,11 +107,11 @@ export default function FaqPage() {
               We respond within 24 hours on business days.
             </p>
             <a
-              href="mailto:mavrrixtechnologies@gmail.com"
+              href="mailto:mavristatechnologies@gmail.com"
               className="inline-flex items-center gap-2 px-5 py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-lg text-sm font-semibold transition-colors"
               id="faq-contact-email-cta"
             >
-              mavrrixtechnologies@gmail.com
+              mavristatechnologies@gmail.com
             </a>
           </section>
         </div>

@@ -1,8 +1,7 @@
 import { Helmet } from 'react-helmet-async'
-import { Link } from 'react-router-dom'
 import { Badge } from '@/components/ui/Badge'
 import { DisclaimerBox } from '@/components/ui/DisclaimerBox'
-import { Building2, Rocket, ExternalLink, CheckCircle2, X } from 'lucide-react'
+import { Building2, Rocket, ExternalLink, CheckCircle2 } from 'lucide-react'
 
 export default function CertificationPage() {
   return (
@@ -30,7 +29,7 @@ export default function CertificationPage() {
           </h1>
           <p className="text-slate-300 max-w-2xl text-lg">
             Honest answers about our organizational registration, what the seals mean,
-            and what the certificate does — and doesn&apos;t — claim.
+            and what the certificate actually covers.
           </p>
         </div>
       </div>
@@ -115,19 +114,6 @@ export default function CertificationPage() {
                   </li>
                 ))}
               </ul>
-
-              <h3 className="text-lg font-bold text-navy-900 mt-8 mb-3">What the certificate does NOT claim</h3>
-              <ul className="space-y-3">
-                {[
-                  'Government employment guarantee or job placement',
-                  'University credit equivalence',
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-sm text-slate-500">
-                    <X className="w-4 h-4 text-slate-400 flex-shrink-0 mt-0.5" aria-hidden="true" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
             </div>
 
             {/* Certificate preview placeholder */}
@@ -166,21 +152,6 @@ export default function CertificationPage() {
             </div>
           </div>
 
-          {/* Verify CTA */}
-          <div className="bg-navy-900 text-white rounded-2xl p-8 text-center">
-            <h2 className="text-xl font-bold mb-2">Verify a certificate right now</h2>
-            <p className="text-slate-300 text-sm mb-5">
-              Students and academic institutions can independently verify any Mavrrix certificate using the Certificate ID
-              printed on the document.
-            </p>
-            <Link
-              to="/verify"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-teal-600 hover:bg-teal-700 text-white rounded-xl font-semibold text-sm transition-colors"
-              id="cert-verify-cta"
-            >
-              Go to verification portal →
-            </Link>
-          </div>
         </div>
       </div>
     </>

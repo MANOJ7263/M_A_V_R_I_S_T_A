@@ -65,7 +65,7 @@ export default function TermsPage() {
               <ul className="space-y-2 list-disc list-inside">
                 <li>
                   Certificates are issued only upon successful completion of the internship program
-                  (including the 3-day grace period if used) and payment of the selected
+                  (including the 5-day grace period if used) and payment of the selected
                   certificate tier fee.
                 </li>
                 <li>
@@ -156,8 +156,8 @@ export default function TermsPage() {
               <h2 className="text-lg font-bold text-navy-900 mb-3">10. Contact</h2>
               <p>
                 For questions about these terms, write to{' '}
-                <a href="mailto:mavrrixtechnologies@gmail.com" className="text-teal-600 hover:underline">
-                  mavrrixtechnologies@gmail.com
+                <a href="mailto:mavristatechnologies@gmail.com" className="text-teal-600 hover:underline">
+                  mavristatechnologies@gmail.com
                 </a>
                 .
               </p>

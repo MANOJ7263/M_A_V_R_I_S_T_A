@@ -39,8 +39,8 @@ export default function PrivacyPage() {
                 Mavrrix Technologies is an MSME Registered and Startup India (DPIIT) Recognized
                 organization based in Chennai, Tamil Nadu, India. We operate internship programs
                 for undergraduate students. You can contact us at{' '}
-                <a href="mailto:mavrrixtechnologies@gmail.com" className="text-teal-600 hover:underline">
-                  mavrrixtechnologies@gmail.com
+                <a href="mailto:mavristatechnologies@gmail.com" className="text-teal-600 hover:underline">
+                  mavristatechnologies@gmail.com
                 </a>.
               </p>
             </section>
@@ -115,8 +115,8 @@ export default function PrivacyPage() {
               </ul>
               <p className="mt-3">
                 To exercise any of these rights, email{' '}
-                <a href="mailto:mavrrixtechnologies@gmail.com" className="text-teal-600 hover:underline">
-                  mavrrixtechnologies@gmail.com
+                <a href="mailto:mavristatechnologies@gmail.com" className="text-teal-600 hover:underline">
+                  mavristatechnologies@gmail.com
                 </a>{' '}
                 with the subject line &quot;Privacy Request&quot;.
               </p>
@@ -145,8 +145,8 @@ export default function PrivacyPage() {
               <h2 className="text-lg font-bold text-navy-900 mb-3">10. Contact</h2>
               <p>
                 For privacy-related questions, contact us at{' '}
-                <a href="mailto:mavrrixtechnologies@gmail.com" className="text-teal-600 hover:underline">
-                  mavrrixtechnologies@gmail.com
+                <a href="mailto:mavristatechnologies@gmail.com" className="text-teal-600 hover:underline">
+                  mavristatechnologies@gmail.com
                 </a>.
                 We respond within 2 business days on business days (Monday–Friday, 10 AM–6 PM IST).
               </p>

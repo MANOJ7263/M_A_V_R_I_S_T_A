@@ -1,6 +1,7 @@
 import { Routes, Route } from 'react-router-dom'
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
+import { ScrollToTop } from '@/components/ScrollToTop'
 import { buildOrganizationSchema } from '@/lib/schema'
 
 // Pages
@@ -14,7 +15,6 @@ import FinalYearProjectsPage from '@/pages/FinalYearProjectsPage'
 import AboutPage from '@/pages/AboutPage'
 import FaqPage from '@/pages/FaqPage'
 import PricingPage from '@/pages/PricingPage'
-import VerifyPage from '@/pages/VerifyPage'
 import BlogPage from '@/pages/BlogPage'
 import PrivacyPage from '@/pages/PrivacyPage'
 import TermsPage from '@/pages/TermsPage'
@@ -33,6 +33,9 @@ export default function App() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
       />
 
+      {/* Scroll to top on every route change */}
+      <ScrollToTop />
+
       <Navbar />
       <main id="main-content" className="flex-1">
         <Routes>
@@ -46,7 +49,6 @@ export default function App() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/faq" element={<FaqPage />} />
           <Route path="/pricing" element={<PricingPage />} />
-          <Route path="/verify" element={<VerifyPage />} />
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/terms" element={<TermsPage />} />

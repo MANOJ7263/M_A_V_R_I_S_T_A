@@ -145,8 +145,8 @@ export default function RefundPolicyPage() {
             <ol className="list-decimal list-inside space-y-2 ml-1">
               <li>
                 Email{' '}
-                <a href="mailto:mavrrixtechnologies@gmail.com" className="text-teal-600 hover:underline">
-                  mavrrixtechnologies@gmail.com
+                <a href="mailto:mavristatechnologies@gmail.com" className="text-teal-600 hover:underline">
+                  mavristatechnologies@gmail.com
                 </a>{' '}
                 with the subject line: <em>&quot;Refund Request — [your order ID]&quot;</em>
               </li>

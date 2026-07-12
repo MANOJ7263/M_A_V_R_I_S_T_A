@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet-async'
 import { COURSES } from '@/data/courses'
 import { buildCourseSchema } from '@/lib/schema'
 import { Badge } from '@/components/ui/Badge'
-import { Clock, CheckCircle2, ArrowRight, ExternalLink } from 'lucide-react'
+import { CheckCircle2, ArrowRight, ExternalLink } from 'lucide-react'
 
 const PROGRAM_WEEKS = [
   {
@@ -28,7 +28,7 @@ const PROGRAM_WEEKS = [
     week: 'Week 4',
     title: 'Hands-on Task 3',
     description:
-      'Complete and optimize your third weekly task. A 3-day grace period beyond Day 30 is available for Week 4 final submission.',
+      'Complete and optimize your third weekly task. A 5-day grace period beyond Day 30 is available for Week 4 final submission.',
   },
 ]
 
@@ -49,7 +49,7 @@ export default function CourseDetailPage() {
   return (
     <>
       <Helmet>
-        <title>{course.title} — 30-Day Internship | Mavrrix</title>
+        <title>{course.title} — Internship Program | Mavrrix</title>
         <meta
           name="description"
           content={`${course.description} Apply free for the Mavrrix ${course.title} internship. MSME Registered & Startup India recognized certificates.`}
@@ -81,12 +81,8 @@ export default function CourseDetailPage() {
 
           <div className="flex flex-wrap gap-5 mt-6 text-sm text-slate-400">
             <span className="flex items-center gap-1.5">
-              <Clock className="w-4 h-4 text-teal-400" aria-hidden="true" />
-              Duration: 30 days (4 weeks)
-            </span>
-            <span className="flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-teal-400" aria-hidden="true" />
-              Grace period: 3 days
+              Grace period: 5 days
             </span>
           </div>
         </div>
@@ -146,7 +142,7 @@ export default function CourseDetailPage() {
 
                 {/* Grace period callout */}
                 <div className="mt-4 bg-teal-50 border border-teal-200 rounded-xl p-4 text-sm text-teal-800">
-                  <strong>Grace period policy:</strong> A 3-day grace window is available for
+                  <strong>Grace period policy:</strong> A 5-day grace window is available for
                   the Week 4 final submission only. All weekly tasks must be submitted within their designated window.
                 </div>
               </section>
@@ -170,7 +166,7 @@ export default function CourseDetailPage() {
                       id={`enroll-cta-${course.slug}`}
                       className="flex items-center justify-center gap-2 w-full px-5 py-3 bg-teal-600 hover:bg-teal-700 text-white rounded-xl font-semibold text-sm transition-colors"
                     >
-                      Apply for free
+                      Start Learning Free
                       <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </span>
                   </Link>
@@ -182,9 +178,7 @@ export default function CourseDetailPage() {
 
                 <div className="mt-5 space-y-2.5 text-xs text-slate-500">
                   {[
-                    'No credit card required',
                     'All UG streams welcome',
-                    '30-day structured program',
                     'Verifiable certificate on completion',
                   ].map((item) => (
                     <div key={item} className="flex items-center gap-1.5">

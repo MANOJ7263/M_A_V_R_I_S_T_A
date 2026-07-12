@@ -107,7 +107,6 @@ export default function HomePage() {
                 '25 courses across 6 domains',
                 '1–3 months per program',
                 'MSME + Startup India backed',
-                'No credit card required',
               ].map((text) => (
                 <span key={text} className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-teal-500" aria-hidden="true" />
@@ -134,7 +133,7 @@ export default function HomePage() {
                 icon: Clock,
                 value: '1–3 Months',
                 label: 'Program Length',
-                note: '+ 3-day grace on final task',
+                note: '+ 5-day grace on final task',
               },
               {
                 icon: Users,
@@ -182,7 +181,7 @@ export default function HomePage() {
                 {[
                   { icon: Shield, text: 'Graded task rubrics — not subjective scoring' },
                   { icon: CheckCircle2, text: 'Mentor feedback within 48 hours of submission' },
-                  { icon: Star, text: '3-day grace period for final submission — stated policy, not an exception' },
+                  { icon: Star, text: '5-day grace period for final submission — stated policy, not an exception' },
                 ].map(({ icon: Icon, text }) => (
                   <div key={text} className="flex items-center gap-2.5 text-sm text-slate-600">
                     <Icon className="w-4 h-4 text-teal-600 flex-shrink-0" aria-hidden="true" />
@@ -435,7 +434,7 @@ export default function HomePage() {
               rel="noopener noreferrer"
             >
               <span className="inline-flex items-center gap-2 px-6 py-3 bg-teal-600 hover:bg-teal-700 text-white rounded-xl font-semibold text-sm transition-colors">
-                Apply for free
+                Start Learning Free
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </span>
             </a>

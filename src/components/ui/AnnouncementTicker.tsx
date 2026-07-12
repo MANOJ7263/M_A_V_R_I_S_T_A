@@ -8,7 +8,7 @@ const TICKER_ITEMS = [
   "Startup India (DPIIT) Recognized",
   "Verifiable completion certificates",
   "All UG streams welcome",
-  "Apply today — no credit card needed",
+  "Start learning today — completely free",
 ];
 
 export function AnnouncementTicker() {

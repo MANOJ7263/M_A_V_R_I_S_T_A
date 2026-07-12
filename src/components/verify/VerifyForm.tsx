@@ -145,10 +145,10 @@ export function VerifyForm() {
           <p className="text-sm text-slate-500">
             If you believe this is an error, contact{" "}
             <a
-              href="mailto:mavrrixtechnologies@gmail.com"
+              href="mailto:mavristatechnologies@gmail.com"
               className="text-teal-600 hover:underline"
             >
-              mavrrixtechnologies@gmail.com
+              mavristatechnologies@gmail.com
             </a>
           </p>
         </div>
@@ -168,10 +168,10 @@ export function VerifyForm() {
           <p className="text-sm text-slate-600">
             We couldn&apos;t complete the lookup right now. Please try again, or contact{" "}
             <a
-              href="mailto:mavrrixtechnologies@gmail.com"
+              href="mailto:mavristatechnologies@gmail.com"
               className="text-teal-600 hover:underline"
             >
-              mavrrixtechnologies@gmail.com
+              mavristatechnologies@gmail.com
             </a>
           </p>
         </div>

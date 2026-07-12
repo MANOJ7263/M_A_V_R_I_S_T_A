@@ -51,10 +51,10 @@ export function ApplyForm() {
         <p className="text-xs text-slate-400">
           Questions? Email{" "}
           <a
-            href="mailto:mavrrixtechnologies@gmail.com"
+            href="mailto:mavristatechnologies@gmail.com"
             className="text-teal-600 hover:underline"
           >
-            mavrrixtechnologies@gmail.com
+            mavristatechnologies@gmail.com
           </a>
         </p>
       </div>

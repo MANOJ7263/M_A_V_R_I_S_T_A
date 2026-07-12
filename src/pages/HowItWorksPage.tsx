@@ -18,7 +18,7 @@ export default function HowItWorksPage() {
         <title>How It Works — Internship Program Structure | Mavrrix</title>
         <meta
           name="description"
-          content="Understand the Mavrrix internship structure: foundations, hands-on tasks, and program durations. Available in 1-month, 2-month, and 3-month tracks. Plus a 3-day grace period for all students."
+          content="Understand the Mavrrix internship structure: foundations, hands-on tasks, and program durations. Available in 1-month, 2-month, and 3-month tracks. Plus a 5-day grace period for all students."
         />
         <link rel="canonical" href="https://www.mavrrix.com/how-it-works" />
       </Helmet>
@@ -132,8 +132,8 @@ export default function HowItWorksPage() {
               </div>
 
               {/* Grace period — explicit policy */}
-              <DisclaimerBox variant="info" title="3-Day Grace Period — Stated Policy">
-                All students are entitled to a 3-day grace window after the final day of their program to submit their
+              <DisclaimerBox variant="info" title="5-Day Grace Period — Stated Policy">
+                All students are entitled to a 5-day grace window after the final day of their program to submit their
                 internship tasks. This is not a special exception — it is a written policy available
                 to every enrolled student, with no grade penalty. Late submissions are evaluated
                 on the same rubric as on-time submissions.
@@ -147,7 +147,6 @@ export default function HowItWorksPage() {
                 <ol className="space-y-3 text-sm text-slate-600 list-decimal list-inside">
                   <li>Mentor finalizes overall assessment and task grades.</li>
                   <li>Once you pay the fee of your requirements, that certificate will be shared with you via email (look your mail often including the spam folder).</li>
-                  <li>Hard-copy certificate is dispatched within 5 business days (premium tiers only).</li>
                 </ol>
               </div>
             </div>

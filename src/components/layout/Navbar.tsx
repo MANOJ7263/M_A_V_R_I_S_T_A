@@ -59,24 +59,21 @@ export function Navbar() {
       )}
     >
       <nav
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between"
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between"
         aria-label="Main navigation"
       >
         {/* Logo */}
         <Link
           to="/"
           className="flex items-center"
-          aria-label="Mavrrix Technologies — Home"
+          aria-label="Mavrista Technologies — Home"
         >
           <img
-            src="/logo-3d-tagline-transparent.png"
-            alt="Mavrrix Technologies"
-            width={160}
-            height={48}
-            className={cn(
-              'h-11 w-auto object-contain transition-all duration-200',
-              !scrolled && 'brightness-0 invert'
-            )}
+            src={scrolled ? "/logo-mavrista-transparent.png" : "/logo-mavrista-light.png"}
+            alt="Mavrista Technologies"
+            width={220}
+            height={66}
+            className="h-16 w-auto object-contain transition-all duration-300"
           />
         </Link>
 
@@ -118,7 +115,7 @@ export function Navbar() {
               )}
               role="button"
             >
-              Apply Free
+              Start Learning Free
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </span>
           </a>
@@ -180,7 +177,7 @@ export function Navbar() {
                 className="flex items-center justify-center gap-2 w-full px-4 py-3 bg-teal-600 hover:bg-teal-700 text-white rounded-lg text-sm font-semibold transition-colors"
                 id="mobile-apply-cta"
               >
-                Apply Free
+                Start Learning Free
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </span>
             </a>

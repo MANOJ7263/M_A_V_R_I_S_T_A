@@ -53,7 +53,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "What is the grace period policy?",
     answer:
-      "A 3-day grace window is available for project submissions. If you need up to 3 additional days after the program deadline, you may use this window without any grade penalty. All other weekly tasks must be submitted within their designated window.",
+      "A 5-day grace window is available for project submissions. If you need up to 5 additional days after the program deadline, you may use this window without any grade penalty. All other weekly tasks must be submitted within their designated window.",
     category: "Program Structure",
   },
   {

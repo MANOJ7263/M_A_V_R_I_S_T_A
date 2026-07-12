@@ -70,10 +70,10 @@ export default function ApplyPage() {
             Your offer letter will be sent to your email within 24 hours.
             Questions? Email{' '}
             <a
-              href="mailto:mavrrixtechnologies@gmail.com"
+              href="mailto:mavristatechnologies@gmail.com"
               className="text-teal-600 hover:underline"
             >
-              mavrrixtechnologies@gmail.com
+              mavristatechnologies@gmail.com
             </a>
           </p>
         </div>

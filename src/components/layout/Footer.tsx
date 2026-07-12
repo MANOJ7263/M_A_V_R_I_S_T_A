@@ -7,12 +7,11 @@ const FOOTER_LINKS = {
     { href: '/how-it-works', label: 'How It Works' },
     { href: '/certification', label: 'Certification Info' },
     { href: '/final-year-projects', label: 'Major or Minor Projects' },
-    { href: '/apply', label: 'Apply Free' },
+    { href: '/apply', label: 'Start Learning Free' },
   ],
   Company: [
-    { href: '/about', label: 'About Mavrrix' },
+    { href: '/about', label: 'About Mavrista' },
     { href: '/faq', label: 'FAQ' },
-    { href: '/verify', label: 'Verify Certificate' },
   ],
   Legal: [
     { href: '/terms', label: 'Terms of service' },
@@ -34,15 +33,15 @@ export function Footer() {
           <div className="lg:col-span-1">
             <Link
               to="/"
-              className="flex items-center mb-5 group"
-              aria-label="Mavrrix Technologies — Home"
+              className="flex items-center mb-5"
+              aria-label="Mavrista Technologies — Home"
             >
               <img
-                src="/logo-3d-tagline-transparent.png"
-                alt="Mavrrix Technologies"
-                width={140}
-                height={42}
-                className="h-9 w-auto object-contain brightness-0 invert"
+                src="/logo-mavrista-light.png"
+                alt="Mavrista Technologies"
+                width={200}
+                height={60}
+                className="h-14 w-auto object-contain"
               />
             </Link>
             <p className="text-slate-400 text-sm leading-relaxed mb-6">
@@ -102,7 +101,7 @@ export function Footer() {
         {/* Bottom bar */}
         <div className="py-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-slate-500 text-xs text-center sm:text-left">
-            © {currentYear} Mavrrix Technologies. All rights reserved.
+            © {currentYear} Mavrista Technologies. All rights reserved.
             {' '}
             {/* TODO: Insert MSME Reg: UDYAM-XX-XX-XXXXXXX · DPIIT: [number] */}
           </p>
@@ -110,20 +109,19 @@ export function Footer() {
             <div className="flex items-center gap-1 text-xs text-slate-500">
               <Mail className="w-3.5 h-3.5" aria-hidden="true" />
               <a
-                href="mailto:mavrrixtechnologies@gmail.com"
+                href="mailto:mavristatechnologies@gmail.com"
                 className="hover:text-teal-400 transition-colors"
               >
-                mavrrixtechnologies@gmail.com
+                mavristatechnologies@gmail.com
               </a>
             </div>
             <div className="flex items-center gap-3 text-xs text-slate-500">
-              {/* TODO: Add LinkedIn, Instagram, Twitter links once social profiles are created */}
               <a
-                href="https://www.linkedin.com/company/maverrix-technologies"
+                href="https://www.linkedin.com/company/mavrista-technologies"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-teal-400 transition-colors flex items-center gap-1"
-                aria-label="Mavrrix on LinkedIn (opens in new tab)"
+                aria-label="Mavrista Technologies on LinkedIn (opens in new tab)"
               >
                 LinkedIn
                 <ExternalLink className="w-3 h-3" aria-hidden="true" />

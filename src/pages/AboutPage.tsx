@@ -221,10 +221,10 @@ export default function AboutPage() {
                   <div>
                     <p className="text-sm font-medium text-slate-700 mb-0.5">Email</p>
                     <a
-                      href="mailto:mavrrixtechnologies@gmail.com"
+                      href="mailto:mavristatechnologies@gmail.com"
                       className="text-sm text-teal-600 hover:underline"
                     >
-                      mavrrixtechnologies@gmail.com
+                      mavristatechnologies@gmail.com
                     </a>
                   </div>
                 </div>
