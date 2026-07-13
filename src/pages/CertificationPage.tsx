@@ -1,6 +1,5 @@
 import { Helmet } from 'react-helmet-async'
 import { Badge } from '@/components/ui/Badge'
-import { DisclaimerBox } from '@/components/ui/DisclaimerBox'
 import { Building2, Rocket, ExternalLink, CheckCircle2 } from 'lucide-react'
 
 export default function CertificationPage() {
