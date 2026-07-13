@@ -6,12 +6,12 @@ export default function ApplyPage() {
   return (
     <>
       <Helmet>
-        <title>Apply — Free Internship Program | Mavrrix</title>
+        <title>Apply — Free Internship Program | Mavrista</title>
         <meta
           name="description"
-          content="Apply for a free internship at Mavrrix. Choose your domain, fill in your details, and receive your offer letter within 24 hours. No payment required at enrollment."
+          content="Apply for a free internship at Mavrista. Choose your domain, fill in your details, and receive your offer letter within 24 hours. No payment required at enrollment."
         />
-        <link rel="canonical" href="https://www.mavrrix.com/apply" />
+        <link rel="canonical" href="https://www.mavrista.com/apply" />
       </Helmet>
 
       {/* Page header */}
@@ -44,7 +44,7 @@ export default function ApplyPage() {
               frameBorder="0"
               marginHeight={0}
               marginWidth={0}
-              title="Mavrrix Free Internship Application Form"
+              title="Mavrista Free Internship Application Form"
               className="w-full"
               style={{ minHeight: '900px' }}
             >

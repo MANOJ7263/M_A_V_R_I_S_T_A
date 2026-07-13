@@ -1,7 +1,7 @@
-// Inline SVG logo component for Mavrrix Technologies
+// Inline SVG logo component for Mavrista Technologies
 // Uses the brand colours: teal (#0EA5E9), indigo/navy (#0F1B3C), violet gradient
 
-interface MavrrixLogoProps {
+interface MavristaLogoProps {
   /** Show just the M icon without the text wordmark */
   iconOnly?: boolean;
   /** Height in pixels — width scales proportionally */
@@ -13,12 +13,12 @@ interface MavrrixLogoProps {
   className?: string;
 }
 
-export function MavrrixLogo({
+export function MavristaLogo({
   iconOnly = false,
   height = 40,
   light = false,
   className = "",
-}: MavrrixLogoProps) {
+}: MavristaLogoProps) {
   const textFill = light ? "#ffffff" : "#0F1B3C";
   const techFill = light ? "#67e8f9" : "#0ea5e9";
 
@@ -30,7 +30,7 @@ export function MavrrixLogo({
         viewBox="0 0 48 48"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        aria-label="Mavrrix Technologies icon"
+        aria-label="Mavrista Technologies icon"
         className={className}
         role="img"
       >
@@ -78,7 +78,7 @@ export function MavrrixLogo({
       viewBox="0 0 210 48"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      aria-label="Mavrrix Technologies"
+      aria-label="Mavrista Technologies"
       className={className}
       role="img"
     >
@@ -120,7 +120,7 @@ export function MavrrixLogo({
       <line x1="36" y1="10" x2="42" y2="14" stroke="#8b5cf6" strokeWidth="1.2" />
 
       {/* ── Wordmark ── */}
-      {/* "Mavrrix" — bold, dark */}
+      {/* "Mavrista" — bold, dark */}
       <text
         x="52"
         y="29"
@@ -130,11 +130,11 @@ export function MavrrixLogo({
         fill={textFill}
         letterSpacing="-0.5"
       >
-        Mavrri
+        Mavrist
       </text>
-      {/* The "X" is gradient */}
+      {/* The "a" is gradient */}
       <text
-        x="139"
+        x="138"
         y="29"
         fontFamily="'Space Grotesk', 'Inter', sans-serif"
         fontWeight="700"
@@ -142,7 +142,7 @@ export function MavrrixLogo({
         fill="url(#techTextGrad)"
         letterSpacing="-0.5"
       >
-        x
+        a
       </text>
 
       {/* "TECHNOLOGIES" — small, gradient, below */}

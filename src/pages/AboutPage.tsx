@@ -6,12 +6,12 @@ export default function AboutPage() {
   return (
     <>
       <Helmet>
-        <title>About Mavrrix Technologies — MSME Registered Internship Organization</title>
+        <title>About Mavrista Technologies — MSME Registered Internship Organization</title>
         <meta
           name="description"
-          content="About Mavrrix Technologies: our mission to democratise internship access for Indian undergraduates, our MSME & Startup India registrations, and how to contact us."
+          content="About Mavrista Technologies: our mission to democratise internship access for Indian undergraduates, our MSME & Startup India registrations, and how to contact us."
         />
-        <link rel="canonical" href="https://www.mavrrix.com/about" />
+        <link rel="canonical" href="https://www.mavrista.com/about" />
       </Helmet>
 
       {/* Page header */}
@@ -24,7 +24,7 @@ export default function AboutPage() {
             className="text-4xl sm:text-5xl font-bold mb-4"
             style={{ fontFamily: 'var(--font-heading)' }}
           >
-            About Mavrrix Technologies
+            About Mavrista Technologies
           </h1>
           <p className="text-slate-300 max-w-2xl text-lg">
             We&apos;re building the internship program we wish had existed when we were
@@ -53,7 +53,7 @@ export default function AboutPage() {
                   harder placements.
                 </p>
                 <p className="text-slate-600 leading-relaxed mb-4">
-                  Mavrrix Technologies exists to break that cycle. We offer structured,
+                  Mavrista Technologies exists to break that cycle. We offer structured,
                   mentor-led, free internship programs in technical and non-technical domains —
                   with real tasks, graded rubrics, and verifiable certificates issued under
                   legitimate organizational registrations.

@@ -7,12 +7,12 @@ export default function CertificationPage() {
   return (
     <>
       <Helmet>
-        <title>Certification — MSME Registered & Startup India Recognized | Mavrrix</title>
+        <title>Certification — MSME Registered &amp; Startup India Recognized | Mavrista</title>
         <meta
           name="description"
-          content="Mavrrix certificates are issued by an MSME Registered and Startup India (DPIIT) Recognized organization. Learn what the certificate covers, how it's verified, and what it means for your career."
+          content="Mavrista certificates are issued by an MSME Registered and Startup India (DPIIT) Recognized organization. Learn what the certificate covers, how it's verified, and what it means for your career."
         />
-        <link rel="canonical" href="https://www.mavrrix.com/certification" />
+        <link rel="canonical" href="https://www.mavrista.com/certification" />
       </Helmet>
 
       {/* Page header */}
@@ -106,7 +106,7 @@ export default function CertificationPage() {
                   'The internship duration (start and end dates)',
                   'Tasks completed and overall performance grade',
                   'Issuance date and a unique verifiable certificate ID',
-                  'Issued by Mavrrix — MSME Registered & Startup India (DPIIT) Recognized',
+                  'Issued by Mavrista — MSME Registered &amp; Startup India (DPIIT) Recognized',
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2.5 text-sm text-slate-700">
                     <CheckCircle2 className="w-4 h-4 text-teal-600 flex-shrink-0 mt-0.5" aria-hidden="true" />
@@ -123,7 +123,7 @@ export default function CertificationPage() {
               <div
                 className="bg-white border-2 border-slate-200 rounded-2xl aspect-[1.414/1] flex flex-col items-center justify-center p-8 text-center relative overflow-hidden"
                 role="img"
-                aria-label="Sample Mavrrix internship completion certificate preview"
+                aria-label="Sample Mavrista internship completion certificate preview"
               >
                 {/* Decorative border */}
                 <div className="absolute inset-4 border border-teal-200 rounded-xl pointer-events-none" aria-hidden="true" />
@@ -131,7 +131,7 @@ export default function CertificationPage() {
 
                 <p className="text-xs uppercase tracking-widest text-slate-400 mb-3">Certificate of Completion</p>
                 <p className="text-2xl font-bold text-navy-900 mb-1" style={{ fontFamily: 'var(--font-heading)' }}>
-                  Mavrrix Technologies
+                  Mavrista Technologies
                 </p>
                 <p className="text-slate-400 text-xs mb-4">MSME Registered · Startup India (DPIIT) Recognized</p>
                 <div className="w-16 h-0.5 bg-teal-400 mb-4" aria-hidden="true" />

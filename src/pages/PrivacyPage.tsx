@@ -7,12 +7,12 @@ export default function PrivacyPage() {
   return (
     <>
       <Helmet>
-        <title>Privacy Policy | Mavrrix</title>
+        <title>Privacy Policy | Mavrista</title>
         <meta
           name="description"
-          content="Mavrrix Technologies Privacy Policy: how we collect, use, store, and protect your personal data."
+          content="Mavrista Technologies Privacy Policy: how we collect, use, store, and protect your personal data."
         />
-        <link rel="canonical" href="https://www.mavrrix.com/privacy" />
+        <link rel="canonical" href="https://www.mavrista.com/privacy" />
       </Helmet>
 
       <div className="bg-navy-900 text-white pt-28 pb-14">
@@ -36,7 +36,7 @@ export default function PrivacyPage() {
             <section>
               <h2 className="text-lg font-bold text-navy-900 mb-3">1. Who We Are</h2>
               <p>
-                Mavrrix Technologies is an MSME Registered and Startup India (DPIIT) Recognized
+                Mavrista Technologies is an MSME Registered and Startup India (DPIIT) Recognized
                 organization based in Chennai, Tamil Nadu, India. We operate internship programs
                 for undergraduate students. You can contact us at{' '}
                 <a href="mailto:mavristatechnologies@gmail.com" className="text-teal-600 hover:underline">

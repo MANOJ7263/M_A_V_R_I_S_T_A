@@ -19,10 +19,10 @@ export function buildOrganizationSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "Mavrrix Technologies",
-    url: "https://www.mavrrix.com", // TODO: replace with live domain
+    name: "Mavrista Technologies",
+    url: "https://www.mavrista.com", // TODO: replace with live domain
     description:
-      "Mavrrix Technologies offers free 30-day internship programs for undergraduate students across 30+ technical and non-technical domains. MSME Registered & Startup India (DPIIT) Recognized. Verifiable certificates issued upon completion.",
+      "Mavrista Technologies offers free 30-day internship programs for undergraduate students across 30+ technical and non-technical domains. MSME Registered & Startup India (DPIIT) Recognized. Verifiable certificates issued upon completion.",
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer support",
@@ -49,10 +49,10 @@ export function buildCourseSchema(course: {
     description: course.description,
     provider: {
       "@type": "Organization",
-      name: "Mavrrix",
-      url: "https://www.mavrrix.com", // TODO: replace with live domain
+      name: "Mavrista",
+      url: "https://www.mavrista.com", // TODO: replace with live domain
     },
-    url: `https://www.mavrrix.com/courses/${course.slug}`, // TODO: replace with live domain
+    url: `https://www.mavrista.com/courses/${course.slug}`, // TODO: replace with live domain
     hasCourseInstance: {
       "@type": "CourseInstance",
       courseMode: "online",

@@ -6,12 +6,12 @@ export default function RefundPolicyPage() {
   return (
     <>
       <Helmet>
-        <title>Refund Policy | Mavrrix</title>
+        <title>Refund Policy | Mavrista</title>
         <meta
           name="description"
-          content="Mavrrix refund policy: when certificate fees are refundable, conditions for assessment fee refunds, and how to submit a refund request."
+          content="Mavrista refund policy: when certificate fees are refundable, conditions for assessment tier refunds, and how to submit a refund request."
         />
-        <link rel="canonical" href="https://www.mavrrix.com/refund-policy" />
+        <link rel="canonical" href="https://www.mavrista.com/refund-policy" />
       </Helmet>
 
       <div className="bg-navy-900 text-white pt-28 pb-14">
@@ -49,12 +49,12 @@ export default function RefundPolicyPage() {
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {[
-                    { scenario: 'Certificate not yet issued, request within 7 days of payment', refundable: true },
-                    { scenario: 'Certificate already issued (PDF sent or hard copy dispatched)', refundable: false },
+                    { scenario: 'Certificate/tier fee not yet issued, request within 7 days of payment', refundable: true },
+                    { scenario: 'Certificate already issued (PDF sent or email sent)', refundable: false },
                     { scenario: 'Request more than 7 days after payment, certificate not issued', refundable: false },
-                    { scenario: 'Assessment fee — technical error prevented you from sitting the assessment', refundable: true },
-                    { scenario: 'Assessment fee — you did not pass the assessment', refundable: false },
-                    { scenario: 'Assessment fee — you chose not to sit the assessment', refundable: false },
+                    { scenario: 'Assessment-inclusive tier — technical error prevented you from sitting the assessment', refundable: true },
+                    { scenario: 'Assessment-inclusive tier — you did not pass the assessment', refundable: false },
+                    { scenario: 'Assessment-inclusive tier — you chose not to sit the assessment', refundable: false },
                     { scenario: 'Enrollment (always free — no payment taken at enrollment)', refundable: null },
                   ].map(({ scenario, refundable }) => (
                     <tr key={scenario} className="hover:bg-slate-50 transition-colors">
@@ -92,7 +92,7 @@ export default function RefundPolicyPage() {
             <div className="space-y-6">
               <div>
                 <h3 className="font-semibold text-navy-900 mb-2">
-                  Certificate Fees (₹99 – ₹349)
+                  Certificate &amp; Tier Fees (₹99 – ₹449)
                 </h3>
                 <p className="mb-2">
                   Certificate processing fees are non-refundable once the certificate has been
@@ -103,7 +103,7 @@ export default function RefundPolicyPage() {
                   <li>For hard-copy Premium tier: the physical certificate has been dispatched by courier.</li>
                 </ul>
                 <p className="mt-2">
-                  If you have paid for a certificate but it has not yet been issued, you may
+                  If you have paid for a certificate or program tier but it has not yet been issued, you may
                   request a full refund within 7 calendar days of payment. Refunds requested
                   after the 7-day window for un-issued certificates will not be processed.
                 </p>
@@ -111,25 +111,24 @@ export default function RefundPolicyPage() {
 
               <div>
                 <h3 className="font-semibold text-navy-900 mb-2">
-                  Assessment Fee (₹499)
+                  Assessment-inclusive Tiers
                 </h3>
                 <p className="mb-2">
-                  The ₹499 assessment fee is non-refundable in all circumstances except one:
-                  if a <strong>technical error on Mavrrix&apos;s side</strong> (server outage,
+                  Fees for tiers including assessments (Certificate + Assessment or Certificate + LOR + Assessment) are non-refundable in all circumstances except one:
+                  if a <strong>technical error on Mavrista&apos;s side</strong> (server outage,
                   platform failure, incorrect scheduling) prevented you from being able to sit
                   the proctored assessment on the date assigned to you.
                 </p>
                 <p>
-                  In such cases, Mavrrix will either reschedule your assessment at no cost or
-                  issue a full refund of the assessment fee at your choice.
+                  In such cases, Mavrista will either reschedule your assessment at no cost or
+                  issue a full refund of the assessment portion of the fee at your choice.
                 </p>
               </div>
 
               <div className="flex gap-3 bg-amber-50 border border-amber-200 rounded-xl p-4">
                 <AlertTriangle className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" aria-hidden="true" />
                 <p className="text-sm text-amber-800">
-                  <strong>Stipend is not guaranteed:</strong> A refund of the assessment fee
-                  is not available simply because you did not pass the assessment or were not
+                  <strong>Stipend is not guaranteed:</strong> A refund of the fee is not available simply because you did not pass the assessment or were not
                   allocated a stipend seat. Passing the assessment is a prerequisite for
                   stipend eligibility; it does not guarantee a stipend itself.
                 </p>

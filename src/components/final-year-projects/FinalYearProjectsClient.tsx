@@ -25,7 +25,7 @@ import { cn } from "@/lib/utils";
 // 2. Create a new form, set the email to mavristatechnologies@gmail.com
 // 3. Copy the 8-character form ID from the endpoint URL
 // 4. Replace "YOUR_FORM_ID" below with that ID (e.g., "xpwqkbzd")
-const FORMSPREE_ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID";
+const FORMSPREE_ENDPOINT = "https://formspree.io/mavristatechnologies@gmail.com";
 
 const STEPS = [
   {

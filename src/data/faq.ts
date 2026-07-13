@@ -73,7 +73,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "What certification seals appear on the certificate?",
     answer:
-      "Certificates are issued by an MSME Registered & Startup India (DPIIT) Recognized organization. The certificate displays the Mavrrix name along with our MSME Udyam registration reference and DPIIT recognition status.",
+      "Certificates are issued by an MSME Registered & Startup India (DPIIT) Recognized organization. The certificate displays the Mavrista name along with our MSME Udyam registration reference and DPIIT recognition status.",
     category: "Certificate",
   },
   {
@@ -85,7 +85,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Can employers verify my certificate?",
     answer:
-      "Yes. Every certificate includes a unique Certificate ID. Authenticity can be verified at our certificate verification portal (/verify) by entering the certificate ID. The verification page displays the intern name, domain completed, completion date, and issuing organisation.",
+      "Yes. Every certificate includes a unique Certificate ID. Authenticity can be verified by emailing us at mavristatechnologies@gmail.com with the Certificate ID. Our team will verify the intern name, domain completed, completion date, and issuing organisation.",
     category: "Certificate",
   },
 
@@ -99,7 +99,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "How is the organisation verified?",
     answer:
-      "Mavrrix is registered under the MSME Act via the Udyam Registration portal and is recognised by DPIIT under the Startup India initiative. Both registrations are verifiable on their respective government portals (udyamregistration.gov.in and startupindia.gov.in). Registration numbers will be displayed on the About page once active.",
+      "Mavrista is registered under the MSME Act via the Udyam Registration portal and is recognised by DPIIT under the Startup India initiative. Both registrations are verifiable on their respective government portals (udyamregistration.gov.in and startupindia.gov.in). Registration numbers will be displayed on the About page once active.",
     category: "Payments",
   },
 ];

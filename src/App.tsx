@@ -14,8 +14,6 @@ import CertificationPage from '@/pages/CertificationPage'
 import FinalYearProjectsPage from '@/pages/FinalYearProjectsPage'
 import AboutPage from '@/pages/AboutPage'
 import FaqPage from '@/pages/FaqPage'
-import PricingPage from '@/pages/PricingPage'
-import BlogPage from '@/pages/BlogPage'
 import PrivacyPage from '@/pages/PrivacyPage'
 import TermsPage from '@/pages/TermsPage'
 import RefundPolicyPage from '@/pages/RefundPolicyPage'
@@ -48,8 +46,6 @@ export default function App() {
           <Route path="/final-year-projects" element={<FinalYearProjectsPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/faq" element={<FaqPage />} />
-          <Route path="/pricing" element={<PricingPage />} />
-          <Route path="/blog" element={<BlogPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/terms" element={<TermsPage />} />
           <Route path="/refund-policy" element={<RefundPolicyPage />} />

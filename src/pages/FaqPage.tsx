@@ -31,12 +31,12 @@ export default function FaqPage() {
   return (
     <>
       <Helmet>
-        <title>FAQ — Mavrrix Internship Questions Answered</title>
+        <title>FAQ — Mavrista Internship Questions Answered</title>
         <meta
           name="description"
-          content="Frequently asked questions about Mavrrix internship programs: enrollment, task structure, grace periods, certificate verification, stipend track, and refund policy."
+          content="Frequently asked questions about Mavrista internship programs: enrollment, task structure, grace periods, certificate verification, stipend track, and refund policy."
         />
-        <link rel="canonical" href="https://www.mavrrix.com/faq" />
+        <link rel="canonical" href="https://www.mavrista.com/faq" />
       </Helmet>
 
       <script

@@ -49,12 +49,12 @@ export default function CourseDetailPage() {
   return (
     <>
       <Helmet>
-        <title>{course.title} — Internship Program | Mavrrix</title>
+        <title>{course.title} — Internship Program | Mavrista</title>
         <meta
           name="description"
-          content={`${course.description} Apply free for the Mavrrix ${course.title} internship. MSME Registered & Startup India recognized certificates.`}
+          content={`${course.description} Apply free for the Mavrista ${course.title} internship. MSME Registered & Startup India recognized certificates.`}
         />
-        <link rel="canonical" href={`https://www.mavrrix.com/courses/${course.slug}`} />
+        <link rel="canonical" href={`https://www.mavrista.com/courses/${course.slug}`} />
       </Helmet>
 
       <script

@@ -36,12 +36,12 @@ export default function HomePage() {
   return (
     <>
       <Helmet>
-        <title>Mavrrix — Free Internships with Verified Certificates</title>
+        <title>Mavrista — Free Internships with Verified Certificates</title>
         <meta
           name="description"
           content="Free internship programs (1, 2, or 3 months) for undergraduate students across 25 courses and 6 domains. Real tasks, real mentors. Earn a verified certificate from an MSME Registered & Startup India (DPIIT) recognized organization."
         />
-        <link rel="canonical" href="https://www.mavrrix.com/" />
+        <link rel="canonical" href="https://www.mavrista.com/" />
       </Helmet>
 
       {/* FAQPage JSON-LD */}
@@ -325,7 +325,7 @@ export default function HomePage() {
             <div
               className="bg-white border-2 border-slate-200 rounded-2xl aspect-[1.414/1] flex flex-col items-center justify-center p-8 text-center relative overflow-hidden shadow-lg"
               role="img"
-              aria-label="Sample Mavrrix internship completion certificate preview"
+              aria-label="Sample Mavrista internship completion certificate preview"
             >
               {/* Decorative borders */}
               <div
@@ -343,7 +343,7 @@ export default function HomePage() {
                 className="text-2xl font-bold text-navy-900 mb-1"
                 style={{ fontFamily: 'var(--font-heading)' }}
               >
-                Mavrrix Technologies
+                Mavrista Technologies
               </p>
               <p className="text-slate-400 text-xs mb-4">
                 MSME Registered · Startup India (DPIIT) Recognized

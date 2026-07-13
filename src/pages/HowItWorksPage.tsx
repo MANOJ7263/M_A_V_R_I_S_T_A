@@ -15,12 +15,12 @@ export default function HowItWorksPage() {
   return (
     <>
       <Helmet>
-        <title>How It Works — Internship Program Structure | Mavrrix</title>
+        <title>How It Works — Internship Program Structure | Mavrista</title>
         <meta
           name="description"
-          content="Understand the Mavrrix internship structure: foundations, hands-on tasks, and program durations. Available in 1-month, 2-month, and 3-month tracks. Plus a 5-day grace period for all students."
+          content="Understand the Mavrista internship structure: foundations, hands-on tasks, and program durations. Available in 1-month, 2-month, and 3-month tracks. Plus a 5-day grace period for all students."
         />
-        <link rel="canonical" href="https://www.mavrrix.com/how-it-works" />
+        <link rel="canonical" href="https://www.mavrista.com/how-it-works" />
       </Helmet>
 
       {/* Page header */}

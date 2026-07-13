@@ -7,12 +7,12 @@ export default function TermsPage() {
   return (
     <>
       <Helmet>
-        <title>Terms & Conditions | Mavrrix</title>
+        <title>Terms & Conditions | Mavrista</title>
         <meta
           name="description"
-          content="Mavrrix Terms & Conditions: enrollment, certificate issuance, payment, and user obligations."
+          content="Mavrista Terms & Conditions: enrollment, certificate issuance, payment, and user obligations."
         />
-        <link rel="canonical" href="https://www.mavrrix.com/terms" />
+        <link rel="canonical" href="https://www.mavrista.com/terms" />
       </Helmet>
 
       <div className="bg-navy-900 text-white pt-28 pb-14">
@@ -34,9 +34,9 @@ export default function TermsPage() {
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-14 prose prose-slate max-w-none">
           <div className="space-y-8 text-slate-700 text-sm leading-relaxed">
             <section>
-              <h2 className="text-lg font-bold text-navy-900 mb-3">1. About Mavrrix</h2>
+              <h2 className="text-lg font-bold text-navy-900 mb-3">1. About Mavrista</h2>
               <p>
-                Mavrrix is an MSME Registered and Startup India (DPIIT) Recognized organization
+                Mavrista is an MSME Registered and Startup India (DPIIT) Recognized organization
                 offering free technical internship programs of 1, 2, or 3 months for undergraduate students.
                 {/* TODO: Insert full legal entity name and registered address once available */}
               </p>
@@ -60,8 +60,29 @@ export default function TermsPage() {
               </ul>
             </section>
 
+            <section id="internship-terms">
+              <h2 className="text-lg font-bold text-navy-900 mb-3">3. Internship Terms &amp; Guidelines</h2>
+              <ul className="space-y-2 list-disc list-inside">
+                <li>
+                  <strong>Duration:</strong> Internships are flexible 1, 2, or 3-month programs as specified by the selected track and cohort.
+                </li>
+                <li>
+                  <strong>Weekly Deliverables:</strong> Students must submit tasks weekly. Tasks will be reviewed by domain mentors, with feedback typically provided within 48 hours.
+                </li>
+                <li>
+                  <strong>Academic Integrity:</strong> All task submissions must be the student&apos;s original work. Plagiarism, copying from other students, or submitting unverified AI-generated content is strictly prohibited and will result in disqualification.
+                </li>
+                <li>
+                  <strong>Stipend Eligibility:</strong> Passing the proctored domain assessment is a prerequisite for stipend-based extension roles. Assessment slots are limited and stipends are merit-based and not guaranteed.
+                </li>
+                <li>
+                  <strong>Termination:</strong> Mavrista reserves the right to terminate an internship enrollment at any time for non-submission of tasks, academic dishonesty, or violation of student code of conduct.
+                </li>
+              </ul>
+            </section>
+
             <section>
-              <h2 className="text-lg font-bold text-navy-900 mb-3">3. Certificate Issuance</h2>
+              <h2 className="text-lg font-bold text-navy-900 mb-3">4. Certificate Issuance</h2>
               <ul className="space-y-2 list-disc list-inside">
                 <li>
                   Certificates are issued only upon successful completion of the internship program
@@ -78,14 +99,14 @@ export default function TermsPage() {
                   details.
                 </li>
                 <li>
-                  Mavrrix reserves the right to revoke a certificate if it discovers fraudulent
+                  Mavrista reserves the right to revoke a certificate if it discovers fraudulent
                   submission, plagiarism, or misrepresentation of identity during enrollment.
                 </li>
               </ul>
             </section>
 
             <section>
-              <h2 className="text-lg font-bold text-navy-900 mb-3">4. Payments</h2>
+              <h2 className="text-lg font-bold text-navy-900 mb-3">5. Payments</h2>
               <ul className="space-y-2 list-disc list-inside">
                 <li>
                   All payments are processed through Razorpay, a PCI-DSS compliant payment
@@ -96,23 +117,23 @@ export default function TermsPage() {
             </section>
 
             <section>
-              <h2 className="text-lg font-bold text-navy-900 mb-3">5. Intellectual Property</h2>
+              <h2 className="text-lg font-bold text-navy-900 mb-3">6. Intellectual Property</h2>
               <ul className="space-y-2 list-disc list-inside">
                 <li>
                   Task briefs, reading material, and rubrics are the intellectual property of
-                  Mavrrix and may not be redistributed, resold, or published without written
+                  Mavrista and may not be redistributed, resold, or published without written
                   permission.
                 </li>
                 <li>
                   Work you submit as part of the program (projects, code, reports) remains your
-                  intellectual property. By submitting, you grant Mavrrix a non-exclusive right
+                  intellectual property. By submitting, you grant Mavrista a non-exclusive right
                   to use anonymized excerpts for program improvement and marketing purposes.
                 </li>
               </ul>
             </section>
 
             <section>
-              <h2 className="text-lg font-bold text-navy-900 mb-3">6. Privacy</h2>
+              <h2 className="text-lg font-bold text-navy-900 mb-3">7. Privacy</h2>
               <p>
                 We collect only information necessary for program administration (name, email,
                 college name, domain selection). We do not sell personal data to third parties.
@@ -125,18 +146,18 @@ export default function TermsPage() {
             </section>
 
             <section>
-              <h2 className="text-lg font-bold text-navy-900 mb-3">7. Limitation of Liability</h2>
+              <h2 className="text-lg font-bold text-navy-900 mb-3">8. Limitation of Liability</h2>
               <p>
-                Mavrrix provides internship programs on an &quot;as-is&quot; basis. We make no guarantees
+                Mavrista provides internship programs on an &quot;as-is&quot; basis. We make no guarantees
                 about job placement, salary outcomes, or academic credit recognition. To the
-                maximum extent permitted by applicable law, Mavrrix&apos;s liability for any claim
+                maximum extent permitted by applicable law, Mavrista&apos;s liability for any claim
                 arising out of these terms is limited to the amount paid by you for the relevant
                 certificate tier.
               </p>
             </section>
 
             <section>
-              <h2 className="text-lg font-bold text-navy-900 mb-3">8. Governing Law</h2>
+              <h2 className="text-lg font-bold text-navy-900 mb-3">9. Governing Law</h2>
               <p>
                 These terms are governed by the laws of India. Any disputes shall be subject to
                 the exclusive jurisdiction of the courts located in Chennai, Tamil Nadu.
@@ -144,7 +165,7 @@ export default function TermsPage() {
             </section>
 
             <section>
-              <h2 className="text-lg font-bold text-navy-900 mb-3">9. Updates to These Terms</h2>
+              <h2 className="text-lg font-bold text-navy-900 mb-3">10. Updates to These Terms</h2>
               <p>
                 We may update these terms periodically. The &quot;Last reviewed&quot; date at the top
                 of this page reflects the most recent revision. Continued use of our services
@@ -153,7 +174,7 @@ export default function TermsPage() {
             </section>
 
             <section>
-              <h2 className="text-lg font-bold text-navy-900 mb-3">10. Contact</h2>
+              <h2 className="text-lg font-bold text-navy-900 mb-3">11. Contact</h2>
               <p>
                 For questions about these terms, write to{' '}
                 <a href="mailto:mavristatechnologies@gmail.com" className="text-teal-600 hover:underline">

@@ -5,8 +5,8 @@ export default function NotFoundPage() {
   return (
     <>
       <Helmet>
-        <title>Page Not Found — Mavrrix</title>
-        <meta name="description" content="The page you're looking for doesn't exist. Head back to Mavrrix home." />
+        <title>Page Not Found — Mavrista</title>
+        <meta name="description" content="The page you're looking for doesn't exist. Head back to Mavrista home." />
       </Helmet>
 
       <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center px-4 text-center">
