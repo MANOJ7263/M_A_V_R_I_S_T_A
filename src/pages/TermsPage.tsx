@@ -95,7 +95,7 @@ export default function TermsPage() {
                 </li>
                 <li>
                   Certificate fees are one-time and non-refundable once the certificate has been
-                  issued to you in digital or physical form. See the Refund Policy for full
+                  issued to you via email or WhatsApp. See the Refund Policy for full
                   details.
                 </li>
                 <li>

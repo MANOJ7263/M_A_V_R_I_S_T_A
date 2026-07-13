@@ -99,8 +99,7 @@ export default function RefundPolicyPage() {
                   issued to you. &quot;Issued&quot; means:
                 </p>
                 <ul className="list-disc list-inside space-y-1 ml-2">
-                  <li>For digital certificates: the secure download link has been sent to your registered email.</li>
-                  <li>For hard-copy Premium tier: the physical certificate has been dispatched by courier.</li>
+                  <li>The secure download link or PDF file has been sent to your registered email or WhatsApp.</li>
                 </ul>
                 <p className="mt-2">
                   If you have paid for a certificate or program tier but it has not yet been issued, you may
