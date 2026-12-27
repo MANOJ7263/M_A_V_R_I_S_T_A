@@ -373,7 +373,7 @@ function resolveDomainKey(courseSlug: string): DomainKey {
   ) {
     return 'data_ai'
   }
-  if (s.includes('java')) {
+  if (s.includes('java') || s === 'c-programming') {
     return 'java'
   }
   if (s.includes('python')) {
@@ -394,24 +394,14 @@ export function extractTaskNumber(taskCode?: string | null): number {
   return Math.min(num, 5)
 }
 
-const DOMAIN_VIDEO_FOLDER: Record<DomainKey, string> = {
-  web: 'fullstack-mern',
-  data_ai: 'data-science',
-  java: 'java',
-  python: 'python',
-  analytics: 'data-science',
-  security_cloud: 'python',
-}
-
 export function getTaskLectureMeta(courseSlug?: string | null, taskCode?: string | null): TaskLectureMeta {
-  const safeSlug = (courseSlug || 'general').trim() || 'general'
+  const safeSlug = (courseSlug || 'general').trim().toLowerCase() || 'general'
   const taskNumber = extractTaskNumber(taskCode)
   const domainKey = resolveDomainKey(safeSlug)
   const domain = DOMAIN_BLUEPRINTS[domainKey]
   const blueprint = domain.tasks[taskNumber - 1] ?? domain.tasks[0]
-  const videoFolder = DOMAIN_VIDEO_FOLDER[domainKey]
-  const expectedFilePath = `public/videos/courses/${videoFolder}/task-${taskNumber}.mp4`
-  const videoUrl = `/videos/courses/${videoFolder}/task-${taskNumber}.mp4`
+  const expectedFilePath = `public/videos/courses/${safeSlug}/task-${taskNumber}.mp4`
+  const videoUrl = `/videos/courses/${safeSlug}/task-${taskNumber}.mp4`
 
   return {
     courseSlug: safeSlug,

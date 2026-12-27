@@ -56,3 +56,6 @@ backend/target/
 # runtime uploads
 uploads/
 
+# generated TTS audio cache
+scripts/.tts_cache/
+

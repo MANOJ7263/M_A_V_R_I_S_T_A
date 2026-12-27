@@ -32,16 +32,16 @@ public/videos/courses/
     └── task-5.mp4
 ```
 
-## Video Generation Tracker
+## Video Generation Tracker (25 / 25 Dedicated Courses Complete — 125 MP4 Videos)
 
-All **25 courses** are mapped in `src/data/courseVideoLectures.ts` to the 4 canonical domain lecture folders below (zero duplicate MP4 bloat, 100% matched to `CourseRoadmapCatalog.java`):
+Every single course now has its own dedicated course-titled folder at `public/videos/courses/<course-slug>/task-1.mp4` .. `task-5.mp4`, routed directly in `src/data/courseVideoLectures.ts`:
 
-| Canonical Folder | Courses Covered | Status | Videos |
-|---|---|---|---|
-| `fullstack-mern` | `fullstack-mern`, `fullstack-mean`, `vibe-coding`, `ui-ux` | **DONE** | `task-1.mp4` .. `task-5.mp4` |
-| `java` | `java`, `backend-java`, `fullstack-java`, `automation-testing-java`, `c-programming` | **DONE** | `task-1.mp4` .. `task-5.mp4` |
-| `data-science` | `data-science`, `machine-learning`, `data-analytics`, `generative-ai`, `agentic-ai`, `prompt-engineering`, `sql`, `power-bi`, `tableau` | **DONE** | `task-1.mp4` .. `task-5.mp4` |
-| `python` | `python`, `backend-python`, `fullstack-python`, `automation-testing-python`, `cybersecurity`, `cloud-computing`, `manual-testing` | **DONE** | `task-1.mp4` .. `task-5.mp4` |
+- **Programming (4/4)**: `python`, `java`, `sql`, `c-programming` — **DONE**
+- **AI (6/6)**: `data-science`, `machine-learning`, `data-analytics`, `generative-ai`, `agentic-ai`, `prompt-engineering` — **DONE**
+- **Development (7/7)**: `fullstack-mern`, `fullstack-mean`, `vibe-coding`, `backend-java`, `fullstack-java`, `backend-python`, `fullstack-python` — **DONE**
+- **Visualization (3/3)**: `power-bi`, `tableau`, `ui-ux` — **DONE**
+- **Security (2/2)**: `cybersecurity`, `cloud-computing` — **DONE**
+- **Testing (3/3)**: `manual-testing`, `automation-testing-java`, `automation-testing-python` — **DONE**
 
 ## Notes for Production
 - For **local development / small demos**, `public/videos/courses/<slug>/task-<1-5>.mp4` works with zero extra plugins or backend code (`<video controls src="/videos/courses/<slug>/task-1.mp4" />`).

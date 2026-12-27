@@ -9,6 +9,7 @@ import { AuthProvider } from '@/context/AuthContext'
 import { GuestTimerProvider } from '@/context/GuestTimerProvider'
 import { ProtectedRoute } from '@/components/ProtectedRoute'
 import { ErrorMonitorBoundary } from '@/components/ErrorMonitorBoundary'
+import { ErickAiGuide } from '@/components/ErickAiGuide'
 
 // Pages
 import HomePage from '@/pages/HomePage'
@@ -367,6 +368,7 @@ export default function App() {
           </Routes>
         </main>
         <Footer />
+        <ErickAiGuide />
       </GuestTimerProvider>
     </AuthProvider>
     </ErrorMonitorBoundary>

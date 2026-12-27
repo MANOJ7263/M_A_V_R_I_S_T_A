@@ -13,6 +13,7 @@ Usage:
 
 import argparse
 import asyncio
+import hashlib
 import json
 import os
 import re
@@ -261,13 +262,24 @@ def render_slide(slide: dict, domain: str, course_title: str, task_num: int, idx
     img.save(out_path, "PNG")
 
 
+TTS_CACHE_DIR = ROOT / "scripts" / ".tts_cache"
+
+
 async def generate_tts(text: str, out_mp3: Path, retries: int = 8):
+    TTS_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    cache_key = hashlib.sha256(f"{VOICE}|{RATE}|{text}".encode("utf-8")).hexdigest()[:24]
+    cached = TTS_CACHE_DIR / f"{cache_key}.mp3"
+    if cached.exists() and cached.stat().st_size > 1000:
+        out_mp3.write_bytes(cached.read_bytes())
+        return
+
     last_err = None
     for attempt in range(1, retries + 1):
         try:
             communicate = edge_tts.Communicate(text=text, voice=VOICE, rate=RATE)
-            await communicate.save(str(out_mp3))
-            if out_mp3.exists() and out_mp3.stat().st_size > 1000:
+            await communicate.save(str(cached))
+            if cached.exists() and cached.stat().st_size > 1000:
+                out_mp3.write_bytes(cached.read_bytes())
                 return
         except Exception as exc:
             last_err = exc
@@ -2172,19 +2184,324 @@ def get_python_tasks(course_title: str):
     ]
 
 
+def get_security_cloud_tasks(course_title: str, is_cloud: bool = False):
+    domain_tag = "CLOUD COMPUTING ROADMAP" if is_cloud else "CYBERSECURITY ROADMAP"
+    focus_t1 = (
+        ("IaaS / PaaS / SaaS", "IaaS gives raw VMs/networks, PaaS manages the runtime, and SaaS delivers ready-to-use applications.")
+        if is_cloud
+        else ("CIA Triad", "Confidentiality protects secrecy, Integrity prevents unauthorized edits, and Availability keeps services online.")
+    )
+    focus_t1_sub = (
+        "Understand cloud service models, deployment models (public/private/hybrid), and clean Python scripting."
+        if is_cloud
+        else "Understand the CIA Triad, least privilege, and defensive Python fundamentals."
+    )
+    focus_t2_sub = (
+        "Handle retries, timeouts, and explicit exceptions cleanly in fault-tolerant cloud scripts."
+        if is_cloud
+        else "Treat every external input as untrusted and handle failures explicitly without leaking secrets."
+    )
+    focus_t3_sub = (
+        "Validate deployment tags, resource names, and configuration rules using automated assertions."
+        if is_cloud
+        else "Sanitize user-supplied strings and verify security edge cases with automated assertions."
+    )
+    return [
+        {
+            "task_num": 1,
+            "slides": [
+                {
+                    "kind": "title",
+                    "eyebrow": f"{domain_tag} • STEP 1 OF 5",
+                    "title": f"{course_title} Foundations & Python Basics",
+                    "subtitle": focus_t1_sub,
+                    "bullets": [
+                        focus_t1[0] + ": " + focus_t1[1],
+                        "Choose between list, tuple, dict, and set for config/audit data",
+                        "Write clear helper functions using enumerate() and f-strings",
+                        "Complete and run summarize_topics() in Python",
+                    ],
+                    "narration": (
+                        f"Welcome to Task 1 of {course_title}. "
+                        f"{focus_t1[1]} "
+                        "In this task, you also practice Python lists, tuples, dictionaries, and clean helper functions "
+                        "by completing summarize topics."
+                    ),
+                },
+                {
+                    "kind": "code",
+                    "title": "Starter Exercise: summarize_topics()",
+                    "subtitle": "Format your core roadmap topics cleanly with enumerate() and f-strings",
+                    "code_title": "task1_foundations.py",
+                    "code": (
+                        "def summarize_topics(topics):\n"
+                        "    # TODO: Customize the formatted summary output\n"
+                        "    return [f'{i + 1}. {t}' for i, t in enumerate(topics)]\n\n"
+                        "for line in summarize_topics(['Syntax', 'Functions', 'OOP', 'APIs']):\n"
+                        "    print(line)"
+                    ),
+                    "note_title": "PRO TIP",
+                    "note": "Customize the output format with your domain topics, remove the # TODO: comment, and run the script!",
+                    "narration": (
+                        "Look at summarize topics in Python. Use enumerate to number each item cleanly, "
+                        "remove the TODO comment, and click Run Code to verify your output."
+                    ),
+                },
+                {
+                    "kind": "checklist",
+                    "title": "Task 1 Submission Checklist",
+                    "bullets": [
+                        f"Answer the fundamentals questions clearly for {course_title}",
+                        "Customize summarize_topics() cleanly",
+                        "Remove the # TODO: placeholder comment",
+                        "Click Run Code and verify clean formatted output",
+                    ],
+                    "narration": (
+                        "Check all four items before submitting Task 1 for trainer review."
+                    ),
+                },
+            ],
+        },
+        {
+            "task_num": 2,
+            "slides": [
+                {
+                    "kind": "title",
+                    "eyebrow": f"{domain_tag} • STEP 2 OF 5",
+                    "title": "Defensive OOP & Error Handling",
+                    "subtitle": focus_t2_sub,
+                    "bullets": [
+                        "Encapsulate state inside Python classes with __init__",
+                        "Avoid bare except: blocks that hide real security or infra bugs",
+                        "Catch specific exceptions and log safe diagnostic messages",
+                        "Complete and run TaskTracker in Python",
+                    ],
+                    "narration": (
+                        f"Welcome to Task 2 of {course_title}. {focus_t2_sub} "
+                        "Never write a bare except block — always catch specific exception types so real bugs stay visible."
+                    ),
+                },
+                {
+                    "kind": "code",
+                    "title": "Starter Exercise: TaskTracker",
+                    "subtitle": "Update task state safely and guard against invalid input",
+                    "code_title": "task2_safety.py",
+                    "code": (
+                        "class TaskTracker:\n"
+                        "    def __init__(self, title):\n"
+                        "        self.title = title\n"
+                        "        self.completed = 0\n\n"
+                        "    def mark_done(self):\n"
+                        "        # TODO: Track completed tasks safely\n"
+                        "        self.completed += 1\n\n"
+                        "tracker = TaskTracker('" + course_title + "')\n"
+                        "tracker.mark_done()\n"
+                        "print(tracker.title, 'completed:', tracker.completed)"
+                    ),
+                    "note_title": "DEFENSIVE HABIT",
+                    "note": "Validate inputs early and never leak sensitive credentials or raw stack traces to end users.",
+                    "narration": (
+                        "Keep mark done clean and safe, remove the TODO comment, and run the script to verify the completed count prints properly."
+                    ),
+                },
+                {
+                    "kind": "checklist",
+                    "title": "Task 2 Submission Checklist",
+                    "bullets": [
+                        "Explain __init__ and why bare except: blocks are risky",
+                        "Complete mark_done() safely inside TaskTracker",
+                        "Remove the # TODO: placeholder comment",
+                        "Click Run Code and verify clean output",
+                    ],
+                    "narration": (
+                        "Verify every item on the checklist before submitting Task 2."
+                    ),
+                },
+            ],
+        },
+        {
+            "task_num": 3,
+            "slides": [
+                {
+                    "kind": "title",
+                    "eyebrow": f"{domain_tag} • STEP 3 OF 5",
+                    "title": "Automated Checks & Input Sanitization",
+                    "subtitle": focus_t3_sub,
+                    "bullets": [
+                        "Design both positive and negative boundary test cases",
+                        "Normalize untrusted strings safely with slugify(text)",
+                        "Use assert statements to prevent regressions",
+                        "Verify every assertion passes cleanly",
+                    ],
+                    "narration": (
+                        f"Welcome to Task 3 of {course_title}. {focus_t3_sub} "
+                        "Automated assertions guarantee your checks keep passing every time you refactor."
+                    ),
+                },
+                {
+                    "kind": "code",
+                    "title": "Starter Exercise: slugify(text)",
+                    "subtitle": "Collapse extra spaces cleanly and pass every assert check",
+                    "code_title": "task3_verify.py",
+                    "code": (
+                        "def slugify(text):\n"
+                        "    return '-'.join(text.strip().lower().split())\n\n"
+                        "assert slugify('Python Course') == 'python-course'\n"
+                        "assert slugify('  Data Pipeline  ') == 'data-pipeline'\n"
+                        "print('All assertions passed!')"
+                    ),
+                    "note_title": "SANITIZATION TIP",
+                    "note": "Collapsing whitespace prevents duplicate hyphens and unexpected identifier formats in cloud/security configs.",
+                    "narration": (
+                        "Using dash dot join with dot split handles leading, trailing, and repeated spaces safely. "
+                        "Remove the TODO comment and confirm every assertion prints All assertions passed."
+                    ),
+                },
+                {
+                    "kind": "checklist",
+                    "title": "Task 3 Submission Checklist",
+                    "bullets": [
+                        "Explain automated assertions and input edge cases",
+                        "Handle whitespace cleanly inside slugify()",
+                        "Remove the # TODO: placeholder comment",
+                        "Click Run Code and verify 'All assertions passed!'",
+                    ],
+                    "narration": (
+                        "Check all four items before submitting Task 3 for trainer review."
+                    ),
+                },
+            ],
+        },
+        {
+            "task_num": 4,
+            "slides": [
+                {
+                    "kind": "title",
+                    "eyebrow": f"{domain_tag} • STEP 4 OF 5",
+                    "title": f"{course_title} Tool Mini-Project",
+                    "subtitle": "Build your unique Assigned Mini-Project Topic inside the Mavrista Codespace.",
+                    "bullets": [
+                        "Check your task header for your unique Assigned Mini-Project Topic",
+                        "Keep reusable helpers in src/utils.py and runner in src/main.py",
+                        "Validate configs/inputs cleanly with clear diagnostic messages",
+                        "Document usage and sample output in README.md",
+                    ],
+                    "narration": (
+                        f"Welcome to Task 4 of {course_title}. Check your task header for your uniquely assigned mini-project topic. "
+                        "Split reusable checks into src slash utils dot py, run them from src slash main dot py, "
+                        "and document usage inside README dot md."
+                    ),
+                },
+                {
+                    "kind": "checklist",
+                    "title": "Task 4 Mini-Project Checklist",
+                    "bullets": [
+                        "Implement checks/features for your assigned Mini-Project topic",
+                        "Keep helpers in src/utils.py and entry script in src/main.py",
+                        "Click Run Project and verify zero runtime errors",
+                        "Update README.md with usage steps and sample run output",
+                    ],
+                    "narration": (
+                        "Run your mini-project cleanly inside the Codespace, verify the README, and submit for trainer review!"
+                    ),
+                },
+            ],
+        },
+        {
+            "task_num": 5,
+            "slides": [
+                {
+                    "kind": "title",
+                    "eyebrow": f"{domain_tag} • STEP 5 OF 5",
+                    "title": f"{course_title} Final Capstone",
+                    "subtitle": "Deliver a modular, tested capstone matching your unique Assigned Capstone Topic.",
+                    "bullets": [
+                        "Check your task header for your unique Assigned Capstone Topic",
+                        "Organize src/app.py, tests/test_app.py, and README.md",
+                        "Verify positive & negative cases with automated assertions",
+                        "Summarize architecture, risks, and results in README.md",
+                    ],
+                    "narration": (
+                        f"Congratulations on reaching Task 5, the final capstone for {course_title}. "
+                        "Deliver a clean, multi-folder tool for your assigned capstone topic with automated tests "
+                        "and clear documentation in README dot md. Once approved, you reach one hundred percent completion!"
+                    ),
+                },
+                {
+                    "kind": "checklist",
+                    "title": f"Final {course_title} Capstone Checklist",
+                    "bullets": [
+                        "Addresses your assigned unique Capstone topic thoroughly",
+                        "Clean multi-folder layout (src/, tests/, README.md)",
+                        "All tests and sample runs pass with zero errors",
+                        "README.md documents architecture, usage, and verification results",
+                    ],
+                    "cta": "Submit your Capstone — once approved by a Trainer, you reach 100% completion!",
+                    "narration": (
+                        "Verify all four items and submit your capstone for trainer approval. Congratulations!"
+                    ),
+                },
+            ],
+        },
+    ]
+
+
 COURSES_MAP = {
-    "fullstack-mern": ("Web & Full-Stack Development", "Full-Stack MERN Development", get_web_dev_tasks("Full-Stack MERN Development")),
-    "java": ("Java & Backend Engineering", "Java Programming", get_java_tasks("Java Programming")),
-    "data-science": ("Data Science & AI", "Data Science", get_data_science_tasks("Data Science")),
+    # Programming (4)
     "python": ("Python & Backend Engineering", "Python Programming", get_python_tasks("Python Programming")),
+    "java": ("Java & Backend Engineering", "Java Programming", get_java_tasks("Java Programming")),
+    "sql": ("Data Analytics & SQL", "SQL", get_data_science_tasks("SQL")),
+    "c-programming": ("Core Programming", "C Programming", get_java_tasks("C Programming")),
+
+    # AI (6)
+    "data-science": ("Data Science & AI", "Data Science", get_data_science_tasks("Data Science")),
+    "machine-learning": ("Data Science & AI", "Machine Learning", get_data_science_tasks("Machine Learning")),
+    "data-analytics": ("Data Science & AI", "Data Analytics", get_data_science_tasks("Data Analytics")),
+    "generative-ai": ("Data Science & AI", "Generative AI", get_data_science_tasks("Generative AI")),
+    "agentic-ai": ("Data Science & AI", "Agentic AI", get_data_science_tasks("Agentic AI")),
+    "prompt-engineering": ("Data Science & AI", "Prompt Engineering", get_data_science_tasks("Prompt Engineering")),
+
+    # Development (7)
+    "fullstack-mern": ("Web & Full-Stack Development", "Full-Stack MERN Development", get_web_dev_tasks("Full-Stack MERN Development")),
+    "fullstack-mean": ("Web & Full-Stack Development", "Full-Stack MEAN Development", get_web_dev_tasks("Full-Stack MEAN Development")),
+    "vibe-coding": ("Web & Full-Stack Development", "Vibe Coding", get_web_dev_tasks("Vibe Coding")),
+    "backend-java": ("Java & Backend Engineering", "Backend Java Development", get_java_tasks("Backend Java Development")),
+    "fullstack-java": ("Java & Backend Engineering", "Full-Stack Java Development", get_java_tasks("Full-Stack Java Development")),
+    "backend-python": ("Python & Backend Engineering", "Backend Python Development", get_python_tasks("Backend Python Development")),
+    "fullstack-python": ("Python & Backend Engineering", "Full-Stack Python Development", get_python_tasks("Full-Stack Python Development")),
+
+    # Visualization (3)
+    "power-bi": ("Data Visualization & BI", "Power BI", get_data_science_tasks("Power BI")),
+    "tableau": ("Data Visualization & BI", "Tableau", get_data_science_tasks("Tableau")),
+    "ui-ux": ("Web & UI/UX Design", "UI/UX Design", get_web_dev_tasks("UI/UX Design")),
+
+    # Security (2)
+    "cybersecurity": ("Cybersecurity & Cloud", "Cybersecurity", get_security_cloud_tasks("Cybersecurity", is_cloud=False)),
+    "cloud-computing": ("Cybersecurity & Cloud", "Cloud Computing", get_security_cloud_tasks("Cloud Computing", is_cloud=True)),
+
+    # Testing (3)
+    "manual-testing": ("Software Testing & QA", "Manual Testing", get_python_tasks("Manual Testing")),
+    "automation-testing-java": ("Software Testing & QA", "Automation Testing (Java)", get_java_tasks("Automation Testing (Java)")),
+    "automation-testing-python": ("Software Testing & QA", "Automation Testing (Python)", get_python_tasks("Automation Testing (Python)")),
 }
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--course", required=True, help="Course slug (e.g. fullstack-mern)")
+    parser.add_argument("--course", help="Course slug (e.g. fullstack-mern)")
     parser.add_argument("--task", type=int, default=0, help="Optional single task number (1-5)")
+    parser.add_argument("--all", action="store_true", help="Generate videos for all 25 courses (skipping existing files)")
     args = parser.parse_args()
+
+    if args.all:
+        for slug, (domain, title, tasks) in COURSES_MAP.items():
+            print(f"\n=== [{slug}] {title} ===")
+            for task in tasks:
+                build_task_video(slug, domain, title, task, skip_existing=True)
+        return
+
+    if not args.course:
+        raise SystemExit("Provide --course <slug> or --all")
 
     if args.course not in COURSES_MAP:
         raise SystemExit(f"Unknown course slug: {args.course}. Available: {', '.join(COURSES_MAP)}")
