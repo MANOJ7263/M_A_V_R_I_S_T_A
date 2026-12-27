@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="teal_500">#009688</color>
+    <color name="teal_700">#00796b</color>
+    <color name="teal_200">#80cbc4</color>
+    
+    <color name="navy_900">#0f172a</color>
+    <color name="navy_700">#1e293b</color>
+    
+    <color name="slate_500">#64748b</color>
+    <color name="slate_200">#e2e8f0</color>
+    <color name="slate_50">#f8fafc</color>
+    
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+</resources>

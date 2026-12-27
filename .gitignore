@@ -40,3 +40,19 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# IDE / OS
+.idea/
+android/.idea/
+android/.gradle/
+android/.artifacts/
+android/local.properties
+
+# build outputs
+android/build/
+android/app/build/
+backend/target/
+
+# runtime uploads
+uploads/
+

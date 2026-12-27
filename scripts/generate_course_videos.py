@@ -1,0 +1,1415 @@
+"""
+Generate crisp, full narrated coding lecture MP4 videos for Mavrista courses.
+
+Uses:
+  - Pillow (PIL) for clean 1280x720 dark-navy/teal presentation slides
+  - edge-tts (free Microsoft neural TTS) for natural instructor narration
+  - imageio-ffmpeg (bundled ffmpeg binary) for H.264/AAC MP4 encoding
+
+Usage:
+  python scripts/generate_course_videos.py --course fullstack-mern
+  python scripts/generate_course_videos.py --course fullstack-mern --task 1
+"""
+
+import argparse
+import asyncio
+import json
+import os
+import re
+import subprocess
+import tempfile
+import textwrap
+from pathlib import Path
+
+import edge_tts
+import imageio_ffmpeg
+from PIL import Image, ImageDraw, ImageFont
+
+WIDTH = 1280
+HEIGHT = 720
+VOICE = "en-US-AndrewNeural"
+RATE = "-4%"
+
+BG_DARK = (11, 18, 32)
+CARD_BG = (17, 28, 49)
+CARD_BORDER = (38, 56, 86)
+CODE_BG = (8, 13, 24)
+TEAL = (20, 184, 166)
+SKY = (56, 189, 248)
+AMBER = (251, 191, 36)
+EMERALD = (52, 211, 153)
+ROSE = (251, 113, 133)
+TEXT_LIGHT = (241, 245, 249)
+TEXT_MUTED = (148, 163, 184)
+TEXT_CODE = (226, 232, 240)
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT_ROOT = ROOT / "public" / "videos" / "courses"
+
+
+def load_font(size: int, bold: bool = False, mono: bool = False):
+    candidates = []
+    if mono:
+        candidates = [
+            "C:/Windows/Fonts/consolab.ttf" if bold else "C:/Windows/Fonts/consola.ttf",
+            "C:/Windows/Fonts/CascadiaMono.ttf",
+            "C:/Windows/Fonts/courbd.ttf" if bold else "C:/Windows/Fonts/cour.ttf",
+        ]
+    else:
+        candidates = [
+            "C:/Windows/Fonts/segoeuib.ttf" if bold else "C:/Windows/Fonts/segoeui.ttf",
+            "C:/Windows/Fonts/arialbd.ttf" if bold else "C:/Windows/Fonts/arial.ttf",
+        ]
+    for path in candidates:
+        if os.path.exists(path):
+            return ImageFont.truetype(path, size)
+    return ImageFont.load_default()
+
+
+def draw_header(draw: ImageDraw.ImageDraw, domain: str, course_title: str, task_num: int, slide_idx: int, total_slides: int):
+    # Subtle top accent bar
+    draw.rectangle([0, 0, WIDTH, 6], fill=TEAL)
+    draw.rectangle([0, 0, WIDTH // 3, 6], fill=SKY)
+
+    # Brand pill
+    f_small = load_font(16, bold=True)
+    f_muted = load_font(15, bold=False)
+    draw.text((48, 28), "MAVRISTA TECHNOLOGIES", font=f_small, fill=TEAL)
+    draw.text((285, 29), f"•   {domain}   •   {course_title}", font=f_muted, fill=TEXT_MUTED)
+
+    # Task & slide badge on right
+    badge_text = f"TASK {task_num}/5  |  SLIDE {slide_idx}/{total_slides}"
+    bbox = draw.textbbox((0, 0), badge_text, font=load_font(14, bold=True))
+    bw = bbox[2] - bbox[0] + 28
+    draw.rounded_rectangle([WIDTH - 48 - bw, 22, WIDTH - 48, 54], radius=16, fill=CARD_BG, outline=CARD_BORDER, width=1)
+    draw.text((WIDTH - 48 - bw + 14, 29), badge_text, font=load_font(14, bold=True), fill=SKY)
+
+    # Divider
+    draw.line([(48, 68), (WIDTH - 48, 68)], fill=CARD_BORDER, width=1)
+
+
+def draw_footer(draw: ImageDraw.ImageDraw, progress_frac: float, hint: str = "Run the code in your Mavrista workspace and submit for Trainer review"):
+    draw.line([(48, HEIGHT - 50), (WIDTH - 48, HEIGHT - 50)], fill=CARD_BORDER, width=1)
+    draw.text((48, HEIGHT - 36), hint, font=load_font(14), fill=TEXT_MUTED)
+
+    # Progress bar on bottom right
+    bar_w = 240
+    bar_x = WIDTH - 48 - bar_w
+    bar_y = HEIGHT - 31
+    draw.rounded_rectangle([bar_x, bar_y, bar_x + bar_w, bar_y + 8], radius=4, fill=CARD_BG)
+    fill_w = max(12, int(bar_w * progress_frac))
+    draw.rounded_rectangle([bar_x, bar_y, bar_x + fill_w, bar_y + 8], radius=4, fill=TEAL)
+
+
+def draw_wrapped(draw: ImageDraw.ImageDraw, text: str, x: int, y: int, font, fill, max_width: int, line_gap: int = 8) -> int:
+    words = text.split()
+    lines = []
+    current = ""
+    for w in words:
+        test = (current + " " + w).strip()
+        if draw.textbbox((0, 0), test, font=font)[2] <= max_width:
+            current = test
+        else:
+            if current:
+                lines.append(current)
+            current = w
+    if current:
+        lines.append(current)
+    for line in lines:
+        draw.text((x, y), line, font=font, fill=fill)
+        bbox = draw.textbbox((0, 0), line, font=font)
+        y += (bbox[3] - bbox[1]) + line_gap
+    return y
+
+
+def draw_code_block(draw: ImageDraw.ImageDraw, code: str, x: int, y: int, w: int, h: int, title: str = "CODE"):
+    draw.rounded_rectangle([x, y, x + w, y + h], radius=14, fill=CODE_BG, outline=CARD_BORDER, width=2)
+    draw.rounded_rectangle([x, y, x + w, y + 36], radius=14, fill=(20, 31, 52))
+    draw.rectangle([x, y + 22, x + w, y + 36], fill=(20, 31, 52))
+    # Mac dots
+    draw.ellipse([x + 16, y + 12, x + 26, y + 22], fill=ROSE)
+    draw.ellipse([x + 34, y + 12, x + 44, y + 22], fill=AMBER)
+    draw.ellipse([x + 52, y + 12, x + 62, y + 22], fill=EMERALD)
+    draw.text((x + 76, y + 9), title, font=load_font(14, bold=True, mono=True), fill=TEXT_MUTED)
+
+    f_code = load_font(19, mono=True)
+    cy = y + 52
+    for raw_line in code.strip("\n").splitlines():
+        color = TEXT_CODE
+        stripped = raw_line.strip()
+        if stripped.startswith("//") or stripped.startswith("#"):
+            color = EMERALD if "TODO" not in stripped else AMBER
+        elif any(stripped.startswith(k) for k in ("function ", "const ", "let ", "return ", "def ", "class ", "import ", "console.log", "print(")):
+            color = SKY
+        draw.text((x + 22, cy), raw_line[:74], font=f_code, fill=color)
+        cy += 29
+        if cy > y + h - 24:
+            break
+
+
+def render_slide(slide: dict, domain: str, course_title: str, task_num: int, idx: int, total: int, out_path: Path):
+    img = Image.new("RGB", (WIDTH, HEIGHT), BG_DARK)
+    draw = ImageDraw.Draw(img)
+
+    # Soft decorative glow circle in top right
+    glow = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(glow)
+    gd.ellipse([WIDTH - 360, -140, WIDTH + 120, 340], fill=(20, 184, 166, 20))
+    gd.ellipse([-140, HEIGHT - 280, 300, HEIGHT + 160], fill=(56, 189, 248, 16))
+    img = Image.alpha_composite(img.convert("RGBA"), glow).convert("RGB")
+    draw = ImageDraw.Draw(img)
+
+    draw_header(draw, domain, course_title, task_num, idx, total)
+    draw_footer(draw, idx / total)
+
+    kind = slide["kind"]
+    if kind == "title":
+        # Pill label
+        pill = slide.get("eyebrow", f"STEP {task_num} OF 5")
+        f_pill = load_font(16, bold=True)
+        pw = draw.textbbox((0, 0), pill, font=f_pill)[2] + 32
+        draw.rounded_rectangle([64, 128, 64 + pw, 166], radius=19, fill=(19, 48, 63), outline=TEAL, width=1)
+        draw.text((80, 137), pill, font=f_pill, fill=TEAL)
+
+        # Big title
+        y = draw_wrapped(draw, slide["title"], 64, 198, load_font(50, bold=True), TEXT_LIGHT, WIDTH - 140, line_gap=12)
+        y = draw_wrapped(draw, slide["subtitle"], 64, y + 18, load_font(24), TEXT_MUTED, WIDTH - 160, line_gap=10)
+
+        # Bottom learning goals card
+        goals = slide.get("bullets", [])
+        if goals:
+            cy = 445
+            draw.rounded_rectangle([64, cy, WIDTH - 64, 628], radius=16, fill=CARD_BG, outline=CARD_BORDER, width=1)
+            draw.text((92, cy + 20), "WHAT YOU WILL LEARN IN THIS LECTURE", font=load_font(15, bold=True), fill=SKY)
+            gy = cy + 56
+            for g in goals:
+                draw.ellipse([94, gy + 8, 104, gy + 18], fill=TEAL)
+                gy = draw_wrapped(draw, g, 118, gy, load_font(22), TEXT_LIGHT, WIDTH - 220, line_gap=6) + 8
+
+    elif kind == "bullets":
+        draw.text((64, 96), slide["title"], font=load_font(36, bold=True), fill=TEXT_LIGHT)
+        if slide.get("subtitle"):
+            draw.text((64, 146), slide["subtitle"], font=load_font(20), fill=SKY)
+        y = 198
+        for i, item in enumerate(slide["bullets"], 1):
+            draw.rounded_rectangle([64, y, WIDTH - 64, y + 92], radius=14, fill=CARD_BG, outline=CARD_BORDER, width=1)
+            draw.rounded_rectangle([84, y + 22, 130, y + 68], radius=10, fill=(19, 48, 63), outline=TEAL, width=1)
+            draw.text((99, y + 30), str(i), font=load_font(22, bold=True), fill=TEAL)
+            heading, body = item if isinstance(item, tuple) else (item, "")
+            draw.text((152, y + 18), heading, font=load_font(22, bold=True), fill=TEXT_LIGHT)
+            if body:
+                draw_wrapped(draw, body, 152, y + 50, load_font(18), TEXT_MUTED, WIDTH - 250, line_gap=4)
+            y += 108
+            if y > HEIGHT - 150:
+                break
+
+    elif kind == "compare":
+        draw.text((64, 96), slide["title"], font=load_font(36, bold=True), fill=TEXT_LIGHT)
+        if slide.get("subtitle"):
+            draw.text((64, 146), slide["subtitle"], font=load_font(20), fill=TEXT_MUTED)
+
+        col_w = (WIDTH - 128 - 32) // 2
+        left_title, left_lines = slide["left"]
+        right_title, right_lines = slide["right"]
+
+        # Left card
+        draw.rounded_rectangle([64, 198, 64 + col_w, 610], radius=16, fill=CARD_BG, outline=ROSE, width=2)
+        draw.text((92, 224), left_title, font=load_font(24, bold=True), fill=ROSE)
+        ly = 278
+        for line in left_lines:
+            ly = draw_wrapped(draw, line, 92, ly, load_font(20, mono=slide.get("mono", False)), TEXT_LIGHT, col_w - 56, line_gap=6) + 12
+
+        # Right card
+        rx = 64 + col_w + 32
+        draw.rounded_rectangle([rx, 198, rx + col_w, 610], radius=16, fill=CARD_BG, outline=EMERALD, width=2)
+        draw.text((rx + 28, 224), right_title, font=load_font(24, bold=True), fill=EMERALD)
+        ry = 278
+        for line in right_lines:
+            ry = draw_wrapped(draw, line, rx + 28, ry, load_font(20, mono=slide.get("mono", False)), TEXT_LIGHT, col_w - 56, line_gap=6) + 12
+
+    elif kind == "code":
+        draw.text((64, 94), slide["title"], font=load_font(34, bold=True), fill=TEXT_LIGHT)
+        if slide.get("subtitle"):
+            draw.text((64, 140), slide["subtitle"], font=load_font(19), fill=TEXT_MUTED)
+        draw_code_block(draw, slide["code"], 64, 182, WIDTH - 128, 330, slide.get("code_title", "CODE"))
+
+        # Explanation strip below
+        draw.rounded_rectangle([64, 528, WIDTH - 64, 636], radius=14, fill=CARD_BG, outline=TEAL, width=1)
+        draw.text((90, 544), slide.get("note_title", "KEY TAKEAWAY"), font=load_font(14, bold=True), fill=TEAL)
+        draw_wrapped(draw, slide["note"], 90, 570, load_font(19), TEXT_LIGHT, WIDTH - 180, line_gap=6)
+
+    elif kind == "output":
+        draw.text((64, 94), slide["title"], font=load_font(34, bold=True), fill=TEXT_LIGHT)
+        draw_code_block(draw, slide["code"], 64, 154, WIDTH - 128, 250, slide.get("code_title", "SOLUTION"))
+        draw_code_block(draw, slide["output"], 64, 422, WIDTH - 128, 212, "OUTPUT CONSOLE (EXPECTED)")
+
+    elif kind == "checklist":
+        draw.text((64, 96), slide["title"], font=load_font(36, bold=True), fill=TEXT_LIGHT)
+        draw.text((64, 146), "Verify every item below before submitting your task", font=load_font(20), fill=TEXT_MUTED)
+        y = 198
+        for item in slide["bullets"]:
+            draw.rounded_rectangle([64, y, WIDTH - 64, y + 72], radius=12, fill=CARD_BG, outline=CARD_BORDER, width=1)
+            draw.rounded_rectangle([88, y + 18, 124, y + 54], radius=18, fill=(16, 62, 54), outline=EMERALD, width=1)
+            draw.text((98, y + 23), "✓", font=load_font(20, bold=True), fill=EMERALD)
+            draw.text((146, y + 23), item, font=load_font(21), fill=TEXT_LIGHT)
+            y += 84
+
+        cta = slide.get("cta", "Ready! Click Run Code in Mavrista, check the output, and submit for Trainer Review.")
+        draw.rounded_rectangle([64, HEIGHT - 134, WIDTH - 64, HEIGHT - 72], radius=12, fill=(19, 48, 63), outline=TEAL, width=2)
+        draw.text((92, HEIGHT - 115), cta, font=load_font(20, bold=True), fill=TEAL)
+
+    img.save(out_path, "PNG")
+
+
+async def generate_tts(text: str, out_mp3: Path, retries: int = 8):
+    last_err = None
+    for attempt in range(1, retries + 1):
+        try:
+            communicate = edge_tts.Communicate(text=text, voice=VOICE, rate=RATE)
+            await communicate.save(str(out_mp3))
+            if out_mp3.exists() and out_mp3.stat().st_size > 1000:
+                return
+        except Exception as exc:
+            last_err = exc
+            wait = min(5.0, 1.5 * attempt)
+            print(f"    [TTS retry {attempt}/{retries}] retrying in {wait:.1f}s...")
+            await asyncio.sleep(wait)
+    raise RuntimeError(f"TTS failed after {retries} attempts: {last_err}")
+
+
+def probe_duration(ffmpeg_exe: str, media_path: Path) -> float:
+    proc = subprocess.run(
+        [ffmpeg_exe, "-i", str(media_path)],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+    )
+    m = re.search(r"Duration:\s*(\d+):(\d+):(\d+\.\d+)", proc.stderr)
+    if not m:
+        return 6.0
+    hours, minutes, secs = int(m.group(1)), int(m.group(2)), float(m.group(3))
+    return hours * 3600 + minutes * 60 + secs
+
+
+def build_task_video(course_slug: str, domain: str, course_title: str, task_spec: dict, skip_existing: bool = True):
+    task_num = task_spec["task_num"]
+    out_dir = OUT_ROOT / course_slug
+    out_dir.mkdir(parents=True, exist_ok=True)
+    final_mp4 = out_dir / f"task-{task_num}.mp4"
+    if skip_existing and final_mp4.exists() and final_mp4.stat().st_size > 50_000:
+        print(f"SKIP: {final_mp4} already exists ({final_mp4.stat().st_size / (1024 * 1024):.2f} MB)")
+        return
+    ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
+
+    slides = task_spec["slides"]
+    total = len(slides)
+
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_path = Path(tmp)
+        segment_files = []
+
+        for idx, slide in enumerate(slides, 1):
+            png_path = tmp_path / f"slide-{idx}.png"
+            mp3_path = tmp_path / f"slide-{idx}.mp3"
+            seg_path = tmp_path / f"seg-{idx}.mp4"
+
+            render_slide(slide, domain, course_title, task_num, idx, total, png_path)
+            asyncio.run(generate_tts(slide["narration"], mp3_path))
+            dur = probe_duration(ffmpeg_exe, mp3_path) + 0.6  # gentle pause after narration
+
+            cmd = [
+                ffmpeg_exe, "-y",
+                "-loop", "1", "-framerate", "2", "-i", str(png_path),
+                "-i", str(mp3_path),
+                "-c:v", "libx264", "-tune", "stillimage",
+                "-preset", "medium", "-crf", "24",
+                "-pix_fmt", "yuv420p",
+                "-c:a", "aac", "-b:a", "128k", "-ar", "44100",
+                "-t", f"{dur:.2f}",
+                "-shortest",
+                str(seg_path),
+            ]
+            subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            segment_files.append(seg_path)
+            print(f"  [Task {task_num}] Slide {idx}/{total} rendered ({dur:.1f}s)")
+
+        concat_txt = tmp_path / "concat.txt"
+        concat_txt.write_text("\n".join(f"file '{p.as_posix()}'" for p in segment_files), encoding="utf-8")
+
+        cmd_concat = [
+            ffmpeg_exe, "-y",
+            "-f", "concat", "-safe", "0", "-i", str(concat_txt),
+            "-c", "copy",
+            "-movflags", "+faststart",
+            str(final_mp4),
+        ]
+        subprocess.run(cmd_concat, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    size_mb = final_mp4.stat().st_size / (1024 * 1024)
+    total_dur = probe_duration(ffmpeg_exe, final_mp4)
+    print(f"DONE: {final_mp4} ({total_dur:.1f}s, {size_mb:.2f} MB)")
+
+
+# ---------------------------------------------------------------------------
+# Course Content Scripts (100% matched to CourseRoadmapCatalog.java)
+# ---------------------------------------------------------------------------
+
+def get_web_dev_tasks(course_title: str):
+    return [
+        {
+            "task_num": 1,
+            "slides": [
+                {
+                    "kind": "title",
+                    "eyebrow": "WEB DEVELOPMENT ROADMAP • STEP 1 OF 5",
+                    "title": "Semantic HTML & Responsive UI Foundations",
+                    "subtitle": f"Master clean page structure, accessibility, and card generation for {course_title}.",
+                    "bullets": [
+                        "Replace generic <div> wrappers with meaningful semantic HTML5 landmarks",
+                        "Apply essential accessibility practices for images, labels, and buttons",
+                        "Choose between CSS Flexbox and CSS Grid for responsive layouts",
+                        "Complete and run renderCourseCard() in JavaScript",
+                    ],
+                    "narration": (
+                        f"Welcome to Task 1 of {course_title}: Semantic HTML and Responsive UI Foundations. "
+                        "In this lecture, we will cover why semantic HTML5 matters, essential accessibility habits, "
+                        "how to choose between Flexbox and CSS Grid, and how to complete the starter JavaScript exercise "
+                        "so your first task passes verification cleanly."
+                    ),
+                },
+                {
+                    "kind": "compare",
+                    "title": "Semantic HTML vs Generic Div Soup",
+                    "subtitle": "Semantic tags tell browsers, screen readers, and search engines what each section means.",
+                    "mono": True,
+                    "left": (
+                        "Avoid: Generic <div>",
+                        [
+                            "<div class=\"top\">",
+                            "  <div class=\"links\">...</div>",
+                            "</div>",
+                            "<div class=\"content\">",
+                            "  <div class=\"box\">Course</div>",
+                            "</div>",
+                            "<div class=\"bottom\">...</div>",
+                        ],
+                    ),
+                    "right": (
+                        "Prefer: Semantic HTML5",
+                        [
+                            "<header>",
+                            "  <nav>...</nav>",
+                            "</header>",
+                            "<main>",
+                            "  <article>Course</article>",
+                            "</main>",
+                            "<footer>...</footer>",
+                        ],
+                    ),
+                    "narration": (
+                        "Compare these two layouts. On the left, everything is a generic div, which gives zero meaning "
+                        "to screen readers or search engines. On the right, semantic tags like header, nav, main, article, "
+                        "and footer clearly describe the structure of the page. Visually they can look identical, "
+                        "but semantic HTML is dramatically better for accessibility, SEO, and maintainability."
+                    ),
+                },
+                {
+                    "kind": "bullets",
+                    "title": "Accessibility & Responsive Layout Essentials",
+                    "subtitle": "Key concepts needed for your Task 1 written answers",
+                    "bullets": [
+                        ("Accessible Images & Forms", "Always add descriptive alt text on images, pair every input with a <label>, and use real <button> elements for click actions."),
+                        ("CSS Flexbox (1D Layout)", "Best for aligning items along a single row or column — for example, a navigation bar with a logo on the left and links on the right."),
+                        ("CSS Grid (2D Layout)", "Best for rows AND columns together — for example, a responsive 3-column course card grid that stacks on mobile."),
+                    ],
+                    "narration": (
+                        "For accessibility, always provide descriptive alt text for images, connect every form input "
+                        "to a label element, and use real button tags instead of clickable divs. "
+                        "When styling layouts, think in dimensions. Use CSS Flexbox for one-dimensional layouts like a navigation bar. "
+                        "Use CSS Grid for two-dimensional layouts like a responsive grid of course cards."
+                    ),
+                },
+                {
+                    "kind": "code",
+                    "title": "Starter Exercise: renderCourseCard()",
+                    "subtitle": "Replace the // TODO: comment with a real badge or action button inside the HTML string",
+                    "code_title": "task1_exercise.js",
+                    "code": (
+                        "// Web Task 1: Build a reusable HTML card string generator\n"
+                        "function renderCourseCard(courseTitle, level) {\n"
+                        "  // TODO: Enhance the returned HTML card string with a badge or button\n"
+                        "  return `<article class=\"card\"><h3>${courseTitle}</h3><p>Level: ${level}</p></article>`;\n"
+                        "}\n\n"
+                        "console.log(renderCourseCard('" + course_title + "', 'Beginner'));\n"
+                        "console.log(renderCourseCard('Responsive CSS Grid', 'Intermediate'));"
+                    ),
+                    "note_title": "WHAT TO WATCH OUT FOR",
+                    "note": "Make sure you remove the // TODO: comment after enhancing the card! Automated verification checks that all TODO placeholders are cleared.",
+                    "narration": (
+                        "Now look at the starter exercise inside your workspace. "
+                        "The renderCourseCard function uses a template literal to return an HTML article card. "
+                        "Your job is to enhance it by adding a level badge span or a button element, "
+                        "and then remove the TODO comment. Keeping the code clean ensures automated verification passes."
+                    ),
+                },
+                {
+                    "kind": "output",
+                    "title": "Completed Solution & Expected Output",
+                    "code_title": "solution.js",
+                    "code": (
+                        "function renderCourseCard(courseTitle, level) {\n"
+                        "  return `<article class=\"card\">\n"
+                        "    <span class=\"badge\">${level}</span>\n"
+                        "    <h3>${courseTitle}</h3>\n"
+                        "    <button type=\"button\">Explore Course</button>\n"
+                        "  </article>`;\n"
+                        "}"
+                    ),
+                    "output": (
+                        "<article class=\"card\">\n"
+                        "  <span class=\"badge\">Beginner</span>\n"
+                        "  <h3>" + course_title + "</h3>\n"
+                        "  <button type=\"button\">Explore Course</button>\n"
+                        "</article>"
+                    ),
+                    "narration": (
+                        "Here is a clean solution. We added a span badge for the level and a semantic button element "
+                        "inside the article tag. When you click Run Code in the Mavrista workspace, "
+                        "the Output Console will display clean, reusable HTML markup ready for any browser."
+                    ),
+                },
+                {
+                    "kind": "checklist",
+                    "title": "Task 1 Submission Checklist",
+                    "bullets": [
+                        "Answer at least 2 of the 3 web fundamentals questions clearly",
+                        "Enhance renderCourseCard() with a badge or button element",
+                        "Remove the // TODO: placeholder comment from the editor",
+                        "Click Run Code and verify the HTML output prints without errors",
+                    ],
+                    "narration": (
+                        "Before you submit Task 1, double-check all four items. "
+                        "Answer at least two fundamentals questions, enhance renderCourseCard, remove the TODO comment, "
+                        "and run the code to verify clean output. Once everything looks good, submit for trainer review!"
+                    ),
+                },
+            ],
+        },
+        {
+            "task_num": 2,
+            "slides": [
+                {
+                    "kind": "title",
+                    "eyebrow": "WEB DEVELOPMENT ROADMAP • STEP 2 OF 5",
+                    "title": "JavaScript DOM State & Interactive Logic",
+                    "subtitle": "Manage dynamic UI data cleanly using immutable array methods and search optimization.",
+                    "bullets": [
+                        "Understand why modern UIs avoid mutating arrays directly",
+                        "Use .filter() and .map() to derive clean state from a single source of truth",
+                        "Learn how debouncing protects your API during live search typing",
+                        "Complete and run getPendingModules(modules) in JavaScript",
+                    ],
+                    "narration": (
+                        f"Welcome to Task 2 of {course_title}: JavaScript DOM State and Interactive Logic. "
+                        "In this lesson, you will learn how modern frontend applications keep UI state predictable "
+                        "using immutability, array filtering, and debouncing — and we will walk through the exact "
+                        "getPendingModules starter exercise."
+                    ),
+                },
+                {
+                    "kind": "compare",
+                    "title": "Mutating State vs Immutable State",
+                    "subtitle": "Frameworks like React detect UI updates by comparing references, not scanning deep changes.",
+                    "mono": True,
+                    "left": (
+                        "Avoid: Direct Mutation",
+                        [
+                            "modules.push(newItem);",
+                            "modules.splice(0, 1);",
+                            "",
+                            "// Hard to debug bugs",
+                            "// React may skip re-render",
+                            "// Loses previous state",
+                        ],
+                    ),
+                    "right": (
+                        "Prefer: Immutable Updates",
+                        [
+                            "const next = [...modules, newItem];",
+                            "const pending = modules",
+                            "  .filter(m => !m.done);",
+                            "const names = modules",
+                            "  .map(m => m.name);",
+                            "// Predictable & easy to test",
+                        ],
+                    ),
+                    "narration": (
+                        "On the left, methods like push and splice mutate the original array in place. "
+                        "That makes bugs hard to trace and can stop frameworks like React from re-rendering. "
+                        "On the right, spread syntax, filter, and map return brand-new arrays without touching the original. "
+                        "That is the foundation of reliable UI state management."
+                    ),
+                },
+                {
+                    "kind": "bullets",
+                    "title": "Smart Search Inputs: Why We Debounce",
+                    "subtitle": "Key concept for Question 2 of your Task 2 exercise",
+                    "bullets": [
+                        ("The Problem", "Typing 'javascript' fires 10 keystroke events. Sending 10 API requests wastes bandwidth and can display stale results out of order."),
+                        ("The Solution: Debounce", "Wait until the user pauses typing for 250 to 400 milliseconds using setTimeout and clearTimeout before calling the API."),
+                        ("Bonus Benefit", "Your UI feels faster, your backend handles far less traffic, and search results stay accurate."),
+                    ],
+                    "narration": (
+                        "When a user types a ten-letter word into a search box, firing an API request on every keystroke "
+                        "wastes server resources and can cause flicker. Debouncing solves this by resetting a short timer "
+                        "on every keypress, and only sending the API request once the user pauses for about three hundred milliseconds."
+                    ),
+                },
+                {
+                    "kind": "code",
+                    "title": "Starter Exercise: getPendingModules()",
+                    "subtitle": "Filter the module list to return only unfinished items without mutating the source array",
+                    "code_title": "task2_exercise.js",
+                    "code": (
+                        "const modules = [\n"
+                        "  { name: 'HTML5 Forms', done: true },\n"
+                        "  { name: 'CSS Flexbox & Grid', done: true },\n"
+                        "  { name: 'Async Fetch API', done: false },\n"
+                        "  { name: 'JWT Auth Flows', done: false }\n"
+                        "];\n\n"
+                        "function getPendingModules(list) {\n"
+                        "  // TODO: Return only modules where done is false\n"
+                        "  return list.filter((m) => !m.done);\n"
+                        "}\n\n"
+                        "console.log('Pending modules:', getPendingModules(modules));"
+                    ),
+                    "note_title": "BONUS PRACTICE",
+                    "note": "Try chaining .map((m) => m.name) to display only the titles, and remove the // TODO: comment before submitting.",
+                    "narration": (
+                        "In this starter exercise, we have four course modules, two completed and two pending. "
+                        "Inside getPendingModules, list dot filter checks each module and keeps only items where done is false. "
+                        "You can also experiment with chaining dot map to return just the module names. "
+                        "Remember to remove the TODO comment before submitting."
+                    ),
+                },
+                {
+                    "kind": "output",
+                    "title": "Completed Solution & Expected Output",
+                    "code_title": "solution.js",
+                    "code": (
+                        "function getPendingModules(list) {\n"
+                        "  return list.filter((m) => !m.done);\n"
+                        "}\n"
+                        "const pending = getPendingModules(modules);\n"
+                        "console.log('Pending modules:', pending);"
+                    ),
+                    "output": (
+                        "Pending modules: [\n"
+                        "  { name: 'Async Fetch API', done: false },\n"
+                        "  { name: 'JWT Auth Flows', done: false }\n"
+                        "]"
+                    ),
+                    "narration": (
+                        "When you run the code in Node, the Output Console displays the two unfinished modules: "
+                        "Async Fetch API and JWT Auth Flows. The original modules array remains completely untouched."
+                    ),
+                },
+                {
+                    "kind": "checklist",
+                    "title": "Task 2 Submission Checklist",
+                    "bullets": [
+                        "Explain immutability (map/filter) in modern web UIs",
+                        "Explain how debouncing avoids excessive search API calls",
+                        "Complete getPendingModules() and remove the // TODO: comment",
+                        "Click Run Code and verify the 2 pending modules print cleanly",
+                    ],
+                    "narration": (
+                        "To pass Task 2, answer both state management questions, keep getPendingModules immutable, "
+                        "remove the TODO comment, and run the code to verify the two pending modules appear. "
+                        "Great work — submit when ready!"
+                    ),
+                },
+            ],
+        },
+        {
+            "task_num": 3,
+            "slides": [
+                {
+                    "kind": "title",
+                    "eyebrow": "WEB DEVELOPMENT ROADMAP • STEP 3 OF 5",
+                    "title": "REST API Integration & Form Validation",
+                    "subtitle": "Master HTTP methods, status codes, CORS, and safe client-side payload validation.",
+                    "bullets": [
+                        "Know the core HTTP methods: GET, POST, PUT/PATCH, DELETE",
+                        "Understand the critical difference between 401 and 403 status codes",
+                        "Explain why validation is mandatory on BOTH frontend and backend",
+                        "Complete validateSignup() with password length checking",
+                    ],
+                    "narration": (
+                        f"Welcome to Task 3 of {course_title}: REST API Integration and Form Validation. "
+                        "This is where frontend UI meets backend APIs. We will review HTTP methods, "
+                        "key status codes like 401 versus 403, why CORS exists, and complete the validateSignup exercise."
+                    ),
+                },
+                {
+                    "kind": "bullets",
+                    "title": "HTTP Methods & Critical Status Codes",
+                    "subtitle": "Every web engineer should know these cold",
+                    "bullets": [
+                        ("CRUD Methods", "GET reads data, POST creates a record, PUT/PATCH updates a record, and DELETE removes a record."),
+                        ("401 Unauthorized vs 403 Forbidden", "401 means you are NOT logged in (missing or invalid token). 403 means you ARE logged in, but lack permission for that action."),
+                        ("CORS Protection", "Cross-Origin Resource Sharing lets a backend declare which browser origins are allowed to read its API responses safely."),
+                    ],
+                    "narration": (
+                        "Remember the core HTTP methods: GET reads, POST creates, PUT or PATCH updates, and DELETE removes. "
+                        "For status codes, never mix up 401 and 403. Four-oh-one means unauthenticated — please log in first. "
+                        "Four-oh-three means you are logged in, but forbidden from accessing that resource. "
+                        "And CORS lets a server explicitly control which browser domains are allowed to call it."
+                    ),
+                },
+                {
+                    "kind": "compare",
+                    "title": "Frontend vs Backend Validation",
+                    "subtitle": "Why you MUST validate user input on both sides",
+                    "mono": False,
+                    "left": (
+                        "Frontend Only = Unsafe",
+                        [
+                            "• Gives instant UX feedback",
+                            "• Easy to bypass using curl, Postman, or DevTools",
+                            "• Never protects your database alone",
+                            "• Users could submit weak passwords or invalid payloads directly",
+                        ],
+                    ),
+                    "right": (
+                        "Frontend + Backend = Safe",
+                        [
+                            "• Frontend helps honest users fix typos immediately",
+                            "• Backend rejects tampered or invalid requests with 400",
+                            "• Protects database integrity and business rules",
+                            "• Handles loading, empty, and error states cleanly",
+                        ],
+                    ),
+                    "narration": (
+                        "Why can't we validate forms only in JavaScript? Because anyone can bypass your browser UI "
+                        "using Postman or curl and send raw HTTP requests straight to your server. "
+                        "Frontend validation gives users fast, friendly feedback, while backend validation is the real security boundary."
+                    ),
+                },
+                {
+                    "kind": "code",
+                    "title": "Starter Exercise: validateSignup(data)",
+                    "subtitle": "Add a rule requiring passwords to be at least 8 characters long",
+                    "code_title": "task3_exercise.js",
+                    "code": (
+                        "function validateSignup(data) {\n"
+                        "  const errors = [];\n"
+                        "  if (!data.name || data.name.trim().length < 2) errors.push('Name is required');\n"
+                        "  if (!data.email || !data.email.includes('@')) errors.push('Valid email required');\n"
+                        "  // TODO: Add password length check (>= 8 characters)\n"
+                        "  return { valid: errors.length === 0, errors };\n"
+                        "}\n\n"
+                        "console.log(validateSignup({ name: 'Aarav', email: 'aarav@example.com', password: 'secret' }));\n"
+                        "console.log(validateSignup({ name: '', email: 'bad-email', password: '123' }));"
+                    ),
+                    "note_title": "WATCH THE TEST DATA",
+                    "note": "'secret' is only 6 characters — so after your check, the first test call should return valid: false!",
+                    "narration": (
+                        "Look closely at the test data at the bottom. Aarav's password is 'secret', which is only six characters. "
+                        "Once you add the eight-character check and push an error message when password length is under eight, "
+                        "both sample calls will catch the invalid password and return valid: false."
+                    ),
+                },
+                {
+                    "kind": "output",
+                    "title": "Completed Solution & Expected Output",
+                    "code_title": "solution.js",
+                    "code": (
+                        "function validateSignup(data) {\n"
+                        "  const errors = [];\n"
+                        "  if (!data.name || data.name.trim().length < 2) errors.push('Name is required');\n"
+                        "  if (!data.email || !data.email.includes('@')) errors.push('Valid email required');\n"
+                        "  if (!data.password || data.password.length < 8) errors.push('Password must be 8+ chars');\n"
+                        "  return { valid: errors.length === 0, errors };\n"
+                        "}"
+                    ),
+                    "output": (
+                        "{ valid: false, errors: [ 'Password must be 8+ chars' ] }\n"
+                        "{ valid: false, errors: [ 'Name is required', 'Valid email required', 'Password must be 8+ chars' ] }"
+                    ),
+                    "narration": (
+                        "With our guard clause in place, Aarav's signup flags the short password, "
+                        "and the second call reports all three validation issues clearly. "
+                        "This is the exact pattern you will use before calling fetch in real apps."
+                    ),
+                },
+                {
+                    "kind": "checklist",
+                    "title": "Task 3 Submission Checklist",
+                    "bullets": [
+                        "Explain HTTP 401 vs 403, dual validation, and CORS",
+                        "Add the >= 8 character password check inside validateSignup()",
+                        "Remove the // TODO: comment from your code",
+                        "Click Run Code and verify both test cases return expected errors",
+                    ],
+                    "narration": (
+                        "Verify all four items before submitting Task 3: answer the three REST questions, "
+                        "add the password length check, remove the TODO comment, and run the code to confirm the output. "
+                        "Once verified, submit for trainer review!"
+                    ),
+                },
+            ],
+        },
+        {
+            "task_num": 4,
+            "slides": [
+                {
+                    "kind": "title",
+                    "eyebrow": "WEB DEVELOPMENT ROADMAP • STEP 4 OF 5",
+                    "title": "Responsive Landing Page Mini-App",
+                    "subtitle": "Build and preview a multi-file web mini-app directly inside the Mavrista Codespace.",
+                    "bullets": [
+                        "Structure src/index.html, src/app.js, and README.md cleanly",
+                        "Add responsive CSS styling and interactive JavaScript behavior",
+                        "Use the live Preview button inside the Codespace toolbar",
+                        "Document features and run steps clearly for trainer review",
+                    ],
+                    "narration": (
+                        f"Welcome to Task 4 of {course_title}: building your Responsive Landing Page Mini-App "
+                        "right inside the Mavrista Codespace. You are now moving from single exercises "
+                        "to a real multi-file project with HTML, CSS, JavaScript, and documentation."
+                    ),
+                },
+                {
+                    "kind": "bullets",
+                    "title": "Clean Mini-App File Structure",
+                    "subtitle": "Separation of concerns makes projects easy to read and extend",
+                    "bullets": [
+                        ("src/index.html", "Your semantic page layout, responsive card styling, and interactive DOM elements."),
+                        ("src/app.js", "Clean JavaScript logic that handles interactions or runs test output via Node."),
+                        ("README.md", "Explains what the app does, its features, and exact instructions to preview it."),
+                    ],
+                    "narration": (
+                        "Inside your starter Codespace, you will see three core files. "
+                        "src slash index dot html holds your layout and styling. "
+                        "src slash app dot js contains your JavaScript logic. "
+                        "And README dot md tells reviewers what you built and how to run it."
+                    ),
+                },
+                {
+                    "kind": "code",
+                    "title": "Building Interactive UI in Codespace",
+                    "subtitle": "Keep your HTML semantic and attach clear event handlers",
+                    "code_title": "src/index.html",
+                    "code": (
+                        "<main class=\"card\">\n"
+                        "  <h1>" + course_title + "</h1>\n"
+                        "  <p id=\"status\">Click the button to test interactivity.</p>\n"
+                        "  <button id=\"ctaBtn\">Test Interaction</button>\n"
+                        "</main>\n"
+                        "<script>\n"
+                        "  document.getElementById('ctaBtn').addEventListener('click', () => {\n"
+                        "    document.getElementById('status').textContent = 'Web App Running Successfully!';\n"
+                        "  });\n"
+                        "</script>"
+                    ),
+                    "note_title": "TRY EXPANDING IT",
+                    "note": "Add a dark/light toggle, a course filter list, or a working task counter to make your mini-app stand out.",
+                    "narration": (
+                        "Here is a clean pattern for interactivity. Select elements by ID, listen for click events, "
+                        "and update the DOM cleanly. Try expanding your mini-app with a task counter, a filter box, "
+                        "or a responsive grid of feature cards."
+                    ),
+                },
+                {
+                    "kind": "checklist",
+                    "title": "Task 4 Mini-App Checklist",
+                    "bullets": [
+                        "Keep HTML, JS, and README.md cleanly organized inside src/",
+                        "Click Preview in Codespace to inspect src/index.html live",
+                        "Click Run Project to verify src/app.js executes with zero errors",
+                        "Update README.md with your app features and preview instructions",
+                    ],
+                    "narration": (
+                        "Before submitting Task 4, test both the live Preview for index dot html and Run Project for app dot js. "
+                        "Make sure your README accurately describes the features you built. Then submit your mini-app for trainer review!"
+                    ),
+                },
+            ],
+        },
+        {
+            "task_num": 5,
+            "slides": [
+                {
+                    "kind": "title",
+                    "eyebrow": "WEB DEVELOPMENT ROADMAP • STEP 5 OF 5",
+                    "title": "Full Web Application Capstone",
+                    "subtitle": f"Bring everything together in a portfolio-ready multi-folder project for {course_title}.",
+                    "bullets": [
+                        "Organize folders cleanly: src/components/, src/index.html, README.md",
+                        "Combine semantic HTML, responsive CSS, state management, and validation",
+                        "Verify edge cases (empty inputs, invalid email, responsive mobile view)",
+                        "Prepare a clear README.md for trainer evaluation and your portfolio",
+                    ],
+                    "narration": (
+                        f"Congratulations on reaching Task 5, the capstone project for {course_title}. "
+                        "Here you combine every skill from Tasks 1 through 4 into one cohesive, multi-folder "
+                        "web application that you can proudly showcase in your portfolio."
+                    ),
+                },
+                {
+                    "kind": "bullets",
+                    "title": "Capstone Architecture & Folder Plan",
+                    "subtitle": "Trainers evaluate structure, working flows, and documentation",
+                    "bullets": [
+                        ("src/index.html (35% Architecture)", "Clean semantic layout with header, main workspace, responsive styling, and footer."),
+                        ("src/components/ (40% Functionality)", "Modular JavaScript files handling state, filtering, validation, and user interactions."),
+                        ("README.md (25% Documentation)", "Clear overview of features, folder layout, how to run, and optional GitHub/Live links."),
+                    ],
+                    "narration": (
+                        "Trainers review your capstone across three areas. "
+                        "Thirty-five percent is architecture and responsive layout. "
+                        "Forty percent is working functionality — state updates, validation, and clean error handling. "
+                        "And twenty-five percent is documentation inside your README file."
+                    ),
+                },
+                {
+                    "kind": "code",
+                    "title": "Sample Capstone Structure",
+                    "subtitle": "Keep files focused and clearly named",
+                    "code_title": "project-tree.txt",
+                    "code": (
+                        "my-web-capstone/\n"
+                        "├── src/\n"
+                        "│   ├── index.html          # Main semantic UI & responsive styles\n"
+                        "│   └── components/\n"
+                        "│       ├── state.js        # Immutable data & filter helpers\n"
+                        "│       ├── validate.js     # Form & input validation\n"
+                        "│       └── app.js          # App entry point & event wiring\n"
+                        "└── README.md               # Architecture, features & run guide"
+                    ),
+                    "note_title": "PRO TIP",
+                    "note": "If you also push your capstone to GitHub or deploy it to Vercel/Netlify, paste those URLs in the submission form!",
+                    "narration": (
+                        "Here is a clean capstone folder layout. Separating state, validation, and UI wiring into "
+                        "small focused files makes your project look like real production code. "
+                        "And if you deploy it or push it to GitHub, include those links when you submit."
+                    ),
+                },
+                {
+                    "kind": "checklist",
+                    "title": "Final Capstone Checklist",
+                    "bullets": [
+                        "Multi-folder structure with src/components/ and README.md complete",
+                        "Working interactive flow with input validation and clean UI feedback",
+                        "Zero console or runtime errors when previewing / running",
+                        "Optional GitHub repo & live demo URLs attached to submission",
+                    ],
+                    "cta": "Submit your Capstone — once approved by a Trainer, you reach 100% completion!",
+                    "narration": (
+                        "Check every item on this final list: multi-folder structure, working interactive flows with validation, "
+                        "zero errors, and a clear README. Once your trainer approves Task 5, your course progress hits one hundred percent. "
+                        "Happy coding!"
+                    ),
+                },
+            ],
+        },
+    ]
+
+
+def get_java_tasks(course_title: str):
+    return [
+        {
+            "task_num": 1,
+            "slides": [
+                {
+                    "kind": "title",
+                    "eyebrow": "JAVA ROADMAP • STEP 1 OF 5",
+                    "title": "Core Java OOP & Class Design",
+                    "subtitle": f"Master encapsulation, constructors, overloading vs overriding, and clean classes for {course_title}.",
+                    "bullets": [
+                        "Apply the 4 OOP pillars: Encapsulation, Inheritance, Polymorphism, Abstraction",
+                        "Protect object state with private fields and controlled methods",
+                        "Distinguish method overloading from method overriding",
+                        "Complete and run ExerciseSolution.java using javac/java",
+                    ],
+                    "narration": (
+                        f"Welcome to Task 1 of {course_title}: Core Java OOP and Class Design. "
+                        "In this lecture, we cover the four pillars of object-oriented programming, "
+                        "why encapsulation uses private fields, the difference between overloading and overriding, "
+                        "why String is immutable in Java, and how to complete ExerciseSolution dot java."
+                    ),
+                },
+                {
+                    "kind": "bullets",
+                    "title": "Key OOP Concepts for Task 1",
+                    "subtitle": "Everything needed to answer your written fundamentals questions clearly",
+                    "bullets": [
+                        ("Encapsulation & Private Fields", "Declaring fields private hides internal state and forces callers to use constructors or methods where you can validate inputs."),
+                        ("Overloading vs Overriding", "Overloading means same method name with different parameters in the same class. Overriding means a subclass redefines a parent method with the same signature."),
+                        ("Why String is Immutable", "Immutability keeps Strings thread-safe, enables the String pool for memory reuse, and protects security-sensitive values like URLs and passwords."),
+                    ],
+                    "narration": (
+                        "First, encapsulation protects your object's internal data by marking fields private "
+                        "and exposing clean methods. Second, method overloading uses different parameter lists in the same class, "
+                        "while overriding lets a subclass replace a parent class method. "
+                        "Third, Java Strings are immutable so they are thread-safe, safe to cache in the String pool, "
+                        "and safe to pass around without unexpected modification."
+                    ),
+                },
+                {
+                    "kind": "code",
+                    "title": "Starter Exercise: ExerciseSolution.java",
+                    "subtitle": "Customize the greet() method and remove the // TODO: comment",
+                    "code_title": "ExerciseSolution.java",
+                    "code": (
+                        "public class ExerciseSolution {\n"
+                        "    private final String courseName;\n\n"
+                        "    public ExerciseSolution(String courseName) {\n"
+                        "        this.courseName = courseName;\n"
+                        "    }\n\n"
+                        "    public String greet(String student) {\n"
+                        "        // TODO: Customize your greeting output\n"
+                        "        return \"Welcome to \" + courseName + \", \" + student + \"!\";\n"
+                        "    }\n\n"
+                        "    public static void main(String[] args) {\n"
+                        "        ExerciseSolution ex = new ExerciseSolution(\"" + course_title + "\");\n"
+                        "        System.out.println(ex.greet(\"Developer\"));\n"
+                        "    }\n"
+                        "}"
+                    ),
+                    "note_title": "ENCAPSULATION IN ACTION",
+                    "note": "Notice courseName is private final — it can only be set once inside the constructor, keeping the object state safe.",
+                    "narration": (
+                        "Look at ExerciseSolution dot java. Notice courseName is declared private final "
+                        "and assigned inside the constructor. That is encapsulation in action. "
+                        "Your job is to customize the greeting message inside greet, remove the TODO comment, "
+                        "and run the class in your Mavrista workspace."
+                    ),
+                },
+                {
+                    "kind": "output",
+                    "title": "Completed Solution & Expected Output",
+                    "code_title": "ExerciseSolution.java",
+                    "code": (
+                        "    public String greet(String student) {\n"
+                        "        return \"Welcome to \" + courseName + \", \" + student + \"! Happy Java coding!\";\n"
+                        "    }\n\n"
+                        "    public static void main(String[] args) {\n"
+                        "        ExerciseSolution ex = new ExerciseSolution(\"" + course_title + "\");\n"
+                        "        System.out.println(ex.greet(\"Aarav\"));\n"
+                        "    }"
+                    ),
+                    "output": (
+                        "Welcome to " + course_title + ", Aarav! Happy Java coding!"
+                    ),
+                    "narration": (
+                        "Once you customize greet and click Run Code, Mavrista compiles with javac and runs java behind the scenes. "
+                        "You will see your personalized greeting printed cleanly in the Output Console."
+                    ),
+                },
+                {
+                    "kind": "checklist",
+                    "title": "Task 1 Submission Checklist",
+                    "bullets": [
+                        "Answer the OOP questions (encapsulation, overloading vs overriding, String)",
+                        "Customize greet() inside ExerciseSolution.java",
+                        "Remove the // TODO: placeholder comment",
+                        "Click Run Code and verify clean javac/java output",
+                    ],
+                    "narration": (
+                        "Check all four items before submitting Task 1: answer the OOP questions, "
+                        "customize greet, remove the TODO comment, and run the code to verify zero compiler errors. "
+                        "Then submit for trainer review!"
+                    ),
+                },
+            ],
+        },
+        {
+            "task_num": 2,
+            "slides": [
+                {
+                    "kind": "title",
+                    "eyebrow": "JAVA ROADMAP • STEP 2 OF 5",
+                    "title": "Collections, Streams & Filtering",
+                    "subtitle": "Process dynamic data declaratively using List, Set, Map, and the Java Stream API.",
+                    "bullets": [
+                        "Choose between List, Set, and Map based on data access needs",
+                        "Explain why HashMap gives fast O(1) key-based lookups",
+                        "Chain filter(), sorted(), and toList() cleanly with Java Streams",
+                        "Complete and run StreamExercise.java",
+                    ],
+                    "narration": (
+                        f"Welcome to Task 2 of {course_title}: Collections, Streams, and Filtering. "
+                        "We will compare List, Set, and Map, explain when to pick a HashMap over an ArrayList, "
+                        "and walk through StreamExercise dot java."
+                    ),
+                },
+                {
+                    "kind": "compare",
+                    "title": "ArrayList vs HashMap",
+                    "subtitle": "Pick the right collection for the job — performance matters!",
+                    "mono": False,
+                    "left": (
+                        "Use ArrayList When...",
+                        [
+                            "• Order matters and duplicates are allowed",
+                            "• You loop over all items in sequence",
+                            "• Searching by value takes O(n) linear time",
+                            "• Example: list of exam scores or task items",
+                        ],
+                    ),
+                    "right": (
+                        "Use HashMap When...",
+                        [
+                            "• You look up records by a unique key",
+                            "• Key lookup is fast O(1) average time",
+                            "• Keys must be unique (values can repeat)",
+                            "• Example: studentId → Student profile",
+                        ],
+                    ),
+                    "narration": (
+                        "Use an ArrayList when order matters and you iterate through items, like a list of scores. "
+                        "Use a HashMap when you need instant key-to-value lookup, like finding a student by their ID. "
+                        "HashMap lookup is constant time on average, whereas scanning an ArrayList gets slower as the list grows."
+                    ),
+                },
+                {
+                    "kind": "code",
+                    "title": "Starter Exercise: StreamExercise.java",
+                    "subtitle": "Use the Stream API to filter passing scores and sort them ascending",
+                    "code_title": "StreamExercise.java",
+                    "code": (
+                        "import java.util.List;\n\n"
+                        "public class StreamExercise {\n"
+                        "    public static void main(String[] args) {\n"
+                        "        List<Integer> scores = List.of(45, 78, 92, 61, 88, 30);\n"
+                        "        // TODO: Filter scores >= 60 and sort them ascending\n"
+                        "        List<Integer> passed = scores.stream()\n"
+                        "                .filter(s -> s >= 60)\n"
+                        "                .sorted()\n"
+                        "                .toList();\n"
+                        "        System.out.println(\"Passed scores: \" + passed);\n"
+                        "    }\n"
+                        "}"
+                    ),
+                    "note_title": "WHY STREAMS ARE GREAT",
+                    "note": "Streams are declarative and never mutate the original scores list — making code shorter, clearer, and safer.",
+                    "narration": (
+                        "In StreamExercise dot java, the stream pipeline reads almost like plain English: "
+                        "take scores, filter those greater than or equal to sixty, sort them ascending, and collect into a new list. "
+                        "The original immutable List dot of stays untouched. Remember to remove the TODO comment before submitting."
+                    ),
+                },
+                {
+                    "kind": "output",
+                    "title": "Expected Console Output",
+                    "code_title": "StreamExercise.java",
+                    "code": (
+                        "List<Integer> scores = List.of(45, 78, 92, 61, 88, 30);\n"
+                        "List<Integer> passed = scores.stream()\n"
+                        "        .filter(s -> s >= 60)\n"
+                        "        .sorted()\n"
+                        "        .toList();\n"
+                        "System.out.println(\"Passed scores: \" + passed);"
+                    ),
+                    "output": (
+                        "Passed scores: [61, 78, 88, 92]"
+                    ),
+                    "narration": (
+                        "When you click Run Code, scores forty-five and thirty are filtered out, "
+                        "and the remaining four passing scores appear neatly sorted in ascending order: sixty-one, seventy-eight, eighty-eight, ninety-two."
+                    ),
+                },
+                {
+                    "kind": "checklist",
+                    "title": "Task 2 Submission Checklist",
+                    "bullets": [
+                        "Explain HashMap vs ArrayList and Stream API benefits",
+                        "Run filter() + sorted() + toList() without modifying the source list",
+                        "Remove the // TODO: placeholder comment",
+                        "Click Run Code and verify [61, 78, 88, 92] prints cleanly",
+                    ],
+                    "narration": (
+                        "Verify all four items for Task 2: answer the two collection questions, "
+                        "keep the stream pipeline clean, remove the TODO comment, and confirm the sorted passing scores print cleanly."
+                    ),
+                },
+            ],
+        },
+        {
+            "task_num": 3,
+            "slides": [
+                {
+                    "kind": "title",
+                    "eyebrow": "JAVA ROADMAP • STEP 3 OF 5",
+                    "title": "Exception Handling & Validation Logic",
+                    "subtitle": "Write defensive Java code that rejects invalid inputs clearly instead of crashing.",
+                    "bullets": [
+                        "Understand checked vs unchecked exceptions in Java",
+                        "Use try-with-resources to prevent leaked files and DB connections",
+                        "Validate inputs early with clear guard clauses",
+                        "Test both valid and invalid emails in ValidationExercise.java",
+                    ],
+                    "narration": (
+                        f"Welcome to Task 3 of {course_title}: Exception Handling and Validation Logic. "
+                        "Defensive coding stops bad data before it corrupts your system. "
+                        "We will compare checked and unchecked exceptions, review try-with-resources, "
+                        "and walk through ValidationExercise dot java."
+                    ),
+                },
+                {
+                    "kind": "compare",
+                    "title": "Checked vs Unchecked Exceptions",
+                    "subtitle": "Know when the compiler forces you to handle an error",
+                    "mono": False,
+                    "left": (
+                        "Checked Exceptions",
+                        [
+                            "• Verified at compile time by javac",
+                            "• Must handle with try/catch or throws",
+                            "• Recoverable external conditions",
+                            "• Examples: IOException, SQLException",
+                        ],
+                    ),
+                    "right": (
+                        "Unchecked Exceptions",
+                        [
+                            "• Extend RuntimeException",
+                            "• Checked at runtime, not compile time",
+                            "• Programming bugs or bad arguments",
+                            "• Examples: IllegalArgumentException, NullPointerException",
+                        ],
+                    ),
+                    "narration": (
+                        "Checked exceptions like IOException are enforced by the Java compiler, so you must catch or declare them. "
+                        "Unchecked exceptions extend RuntimeException, such as IllegalArgumentException or NullPointerException, "
+                        "and typically signal bad arguments or programming mistakes."
+                    ),
+                },
+                {
+                    "kind": "bullets",
+                    "title": "Why try-with-resources Matters",
+                    "subtitle": "Never leak open files, streams, or database connections",
+                    "bullets": [
+                        ("Automatic Cleanup", "Any class implementing AutoCloseable placed inside try(...) is closed automatically — even when an exception occurs."),
+                        ("Cleaner Than finally", "Eliminates repetitive null checks and nested try/catch blocks inside finally clauses."),
+                        ("Production Safety", "Prevents exhausting your database connection pool under heavy traffic or repeated errors."),
+                    ],
+                    "narration": (
+                        "Always use try-with-resources for files and database connections. "
+                        "Java automatically calls close on every resource when the try block finishes, "
+                        "even if an exception is thrown. That keeps code cleaner and prevents connection leaks in production."
+                    ),
+                },
+                {
+                    "kind": "code",
+                    "title": "Starter Exercise: ValidationExercise.java",
+                    "subtitle": "Catch IllegalArgumentException when testing an invalid email so the program exits cleanly",
+                    "code_title": "ValidationExercise.java",
+                    "code": (
+                        "public class ValidationExercise {\n"
+                        "    public static void validateEmail(String email) {\n"
+                        "        if (email == null || !email.contains(\"@\")) {\n"
+                        "            throw new IllegalArgumentException(\"Invalid email format\");\n"
+                        "        }\n"
+                        "    }\n\n"
+                        "    public static void main(String[] args) {\n"
+                        "        // TODO: Test both a valid email and an invalid email\n"
+                        "        validateEmail(\"student@mavrista.com\");\n"
+                        "        System.out.println(\"Email validated cleanly!\");\n"
+                        "    }\n"
+                        "}"
+                    ),
+                    "note_title": "TIP",
+                    "note": "Wrap the invalid email call in try { ... } catch (IllegalArgumentException e) { ... } so you prove it is caught cleanly!",
+                    "narration": (
+                        "In ValidationExercise dot java, validateEmail throws an IllegalArgumentException "
+                        "when the email is null or missing an at symbol. "
+                        "Inside main, keep the valid email check, then wrap an invalid email call in a try-catch block "
+                        "so your program prints the error message cleanly without crashing."
+                    ),
+                },
+                {
+                    "kind": "output",
+                    "title": "Completed Solution & Expected Output",
+                    "code_title": "ValidationExercise.java",
+                    "code": (
+                        "        validateEmail(\"student@mavrista.com\");\n"
+                        "        System.out.println(\"Valid email accepted!\");\n"
+                        "        try {\n"
+                        "            validateEmail(\"not-an-email\");\n"
+                        "        } catch (IllegalArgumentException e) {\n"
+                        "            System.out.println(\"Caught expected error: \" + e.getMessage());\n"
+                        "        }"
+                    ),
+                    "output": (
+                        "Valid email accepted!\n"
+                        "Caught expected error: Invalid email format"
+                    ),
+                    "narration": (
+                        "Look at the console output: the valid email succeeds, and the invalid email is caught cleanly "
+                        "with a clear diagnostic message. That is safe, predictable Java validation."
+                    ),
+                },
+                {
+                    "kind": "checklist",
+                    "title": "Task 3 Submission Checklist",
+                    "bullets": [
+                        "Explain checked vs unchecked exceptions and try-with-resources",
+                        "Test BOTH a valid email and an invalid email safely",
+                        "Remove the // TODO: placeholder comment",
+                        "Click Run Code and verify both messages print with exit code 0",
+                    ],
+                    "narration": (
+                        "Before submitting Task 3, answer both theory questions, test both valid and invalid emails, "
+                        "remove the TODO comment, and run the code to confirm exit code zero. Then submit!"
+                    ),
+                },
+            ],
+        },
+        {
+            "task_num": 4,
+            "slides": [
+                {
+                    "kind": "title",
+                    "eyebrow": "JAVA ROADMAP • STEP 4 OF 5",
+                    "title": "Layered Java Service Mini-Project",
+                    "subtitle": "Organize a multi-class Java project inside the Mavrista Codespace and compile it live.",
+                    "bullets": [
+                        "Separate data model (src/TaskItem.java) from entry point (src/Main.java)",
+                        "Compile and run multiple Java files together with Run Project",
+                        "Add clean helper methods, validation, and sample records",
+                        "Document build and run instructions in README.md",
+                    ],
+                    "narration": (
+                        f"Welcome to Task 4 of {course_title}: building a Layered Java Service Mini-Project "
+                        "inside the Mavrista Codespace. Real Java backends split responsibilities into separate classes "
+                        "instead of cramming everything into Main."
+                    ),
+                },
+                {
+                    "kind": "code",
+                    "title": "Mini-Project Structure",
+                    "subtitle": "Clean separation makes multi-class Java easy to test and extend",
+                    "code_title": "project-tree.txt",
+                    "code": (
+                        "java-mini-project/\n"
+                        "├── src/\n"
+                        "│   ├── TaskItem.java       # Model class with private fields & getters\n"
+                        "│   └── Main.java           # Entry point that creates & prints items\n"
+                        "└── README.md               # Overview, features & run steps"
+                    ),
+                    "note_title": "TRY EXTENDING IT",
+                    "note": "Add a status filter using Java Streams or a TaskService.java class to store and validate items!",
+                    "narration": (
+                        "Your Codespace starts with src slash TaskItem dot java for your model class, "
+                        "src slash Main dot java as the entry point, and README dot md for documentation. "
+                        "Try adding a TaskService class to practice clean layered design."
+                    ),
+                },
+                {
+                    "kind": "checklist",
+                    "title": "Task 4 Mini-Project Checklist",
+                    "bullets": [
+                        "Keep model class (TaskItem.java) separate from Main.java",
+                        "Click Run Project in Codespace to verify multi-file compilation",
+                        "Handle invalid/empty inputs gracefully",
+                        "Document your classes and sample output in README.md",
+                    ],
+                    "narration": (
+                        "Before submitting Task 4, click Run Project in your Codespace to verify multi-file compilation succeeds cleanly, "
+                        "confirm your README explains the project, and then submit for trainer review."
+                    ),
+                },
+            ],
+        },
+        {
+            "task_num": 5,
+            "slides": [
+                {
+                    "kind": "title",
+                    "eyebrow": "JAVA ROADMAP • STEP 5 OF 5",
+                    "title": "Enterprise Java Capstone",
+                    "subtitle": f"Combine OOP, Collections, Streams, and validation into a portfolio-ready {course_title} system.",
+                    "bullets": [
+                        "Organize a layered structure (src/model/, src/service/, src/Main.java)",
+                        "Use Streams and Collections for filtering, sorting, and summaries",
+                        "Validate inputs with explicit IllegalArgumentException checks",
+                        "Complete README.md with architecture notes and sample output",
+                    ],
+                    "narration": (
+                        f"Congratulations on reaching Task 5, the capstone project for {course_title}. "
+                        "Here you combine OOP, collections, streams, and defensive exception handling "
+                        "into a clean, layered Java application ready for trainer approval."
+                    ),
+                },
+                {
+                    "kind": "code",
+                    "title": "Layered Capstone Architecture",
+                    "subtitle": "Model → Service → Main mirrors real Spring Boot / Enterprise Java apps",
+                    "code_title": "project-tree.txt",
+                    "code": (
+                        "java-capstone/\n"
+                        "├── src/\n"
+                        "│   ├── model/              # Entity classes (private fields + constructors)\n"
+                        "│   ├── service/            # Business logic, validation & Streams\n"
+                        "│   └── Main.java           # Demo runner & printed report\n"
+                        "└── README.md               # Architecture, test cases & sample output"
+                    ),
+                    "note_title": "EVALUATION FOCUS",
+                    "note": "Trainers check clean separation of concerns, exception-safe validation, stream usage, and thorough README docs.",
+                    "narration": (
+                        "Separating model, service, and Main mirrors how real enterprise Java and Spring Boot applications are organized. "
+                        "Include sample test runs in your README so trainers can verify your work quickly."
+                    ),
+                },
+                {
+                    "kind": "checklist",
+                    "title": "Final Java Capstone Checklist",
+                    "bullets": [
+                        "Layered folders (model/, service/, Main.java) and README.md ready",
+                        "Uses OOP encapsulation, Streams/Collections, and input validation",
+                        "Compiles and runs with zero errors in Codespace",
+                        "Optional GitHub repo URL attached for your portfolio",
+                    ],
+                    "cta": "Submit your Capstone — once approved by a Trainer, you reach 100% completion!",
+                    "narration": (
+                        "Check every item on the final list: layered folders, OOP and Streams, safe validation, "
+                        "zero compile errors, and a clear README. Once approved by your trainer, "
+                        "you reach one hundred percent completion. Congratulations!"
+                    ),
+                },
+            ],
+        },
+    ]
+
+
+COURSES_MAP = {
+    "fullstack-mern": ("Web & Full-Stack Development", "Full-Stack MERN Development", get_web_dev_tasks("Full-Stack MERN Development")),
+    "java": ("Java & Backend Engineering", "Java Programming", get_java_tasks("Java Programming")),
+}
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--course", required=True, help="Course slug (e.g. fullstack-mern)")
+    parser.add_argument("--task", type=int, default=0, help="Optional single task number (1-5)")
+    args = parser.parse_args()
+
+    if args.course not in COURSES_MAP:
+        raise SystemExit(f"Unknown course slug: {args.course}. Available: {', '.join(COURSES_MAP)}")
+
+    domain, title, tasks = COURSES_MAP[args.course]
+    if args.task:
+        tasks = [t for t in tasks if t["task_num"] == args.task]
+        if not tasks:
+            raise SystemExit(f"Task {args.task} not found for {args.course}")
+
+    print(f"Generating {len(tasks)} narrated lecture video(s) for '{args.course}'...")
+    for task in tasks:
+        build_task_video(args.course, domain, title, task)
+
+
+if __name__ == "__main__":
+    main()

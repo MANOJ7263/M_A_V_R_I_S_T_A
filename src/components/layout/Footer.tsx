@@ -2,22 +2,33 @@ import { Link } from 'react-router-dom'
 import { Building2, Rocket, Mail, ExternalLink } from 'lucide-react'
 
 const FOOTER_LINKS = {
-  Programs: [
-    { href: '/courses', label: 'All Courses' },
+  'Quick Links': [
+    { href: '/', label: 'Home' },
+    { href: '/about', label: 'About Mavrista' },
+    { href: '/projects', label: 'Projects' },
+    { href: '/career', label: 'Career' },
+    { href: '/contact', label: 'Contact' },
+    { href: '/faq', label: 'FAQ' },
+  ],
+  'IT Services': [
+    { href: '/services', label: 'All IT Services' },
+    { href: '/services/website-development', label: 'Website Development' },
+    { href: '/services/web-application-development', label: 'Web Application Development' },
+    { href: '/services/mobile-application-development', label: 'Mobile Application Development' },
+    { href: '/services/enterprise-software-development', label: 'Enterprise Software' },
+    { href: '/services/api-development', label: 'API Development' },
+    { href: '/services/cloud-solutions', label: 'Cloud Solutions' },
+  ],
+  'Training & Legal': [
+    { href: '/internships', label: 'Internship Program' },
+    { href: '/programs', label: 'Training Programs' },
+    { href: '/courses', label: 'Internship Courses' },
     { href: '/how-it-works', label: 'How It Works' },
     { href: '/certification', label: 'Certification Info' },
     { href: '/final-year-projects', label: 'Major or Minor Projects' },
-    { href: '/apply', label: 'Start Learning Free' },
-  ],
-  Company: [
-    { href: '/about', label: 'About Mavrista' },
-    { href: '/faq', label: 'FAQ' },
-  ],
-  Legal: [
-    { href: '/terms', label: 'Terms of service' },
-    { href: '/refund-policy', label: 'Refund policy' },
-    { href: '/terms#internship-terms', label: 'Internship terms' },
-    { href: '/privacy', label: 'Privacy policy' },
+    { href: '/privacy', label: 'Privacy Policy' },
+    { href: '/terms', label: 'Terms & Conditions' },
+    { href: '/refund-policy', label: 'Refund Policy' },
   ],
 }
 
@@ -27,15 +38,10 @@ export function Footer() {
   return (
     <footer className="bg-navy-950 text-white" aria-label="Site footer">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Main footer content */}
         <div className="py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Brand column */}
           <div className="lg:col-span-1">
-            <Link
-              to="/"
-              className="flex items-center mb-5"
-              aria-label="Mavrista Technologies — Home"
-            >
+            <Link to="/" className="flex items-center mb-5" aria-label="Mavrista Technologies — Home">
               <img
                 src="/logo-mavrista-light.png"
                 alt="Mavrista Technologies"
@@ -45,50 +51,28 @@ export function Footer() {
               />
             </Link>
             <p className="text-slate-400 text-sm leading-relaxed mb-6">
-              Flexible 1, 2, and 3-month internship programs for undergraduate students across all streams. Real tasks, real mentors, verifiable certificates.
+              Software engineering studio and structured 1, 2, and 3-month technical internship platform. Real projects, practical mentorship, and verifiable credentials.
             </p>
 
-            {/* Trust badges */}
             <div className="flex flex-col gap-2.5">
-              <div
-                className="seal-badge w-fit"
-                role="img"
-                aria-label="MSME Registered Organization seal"
-              >
+              <div className="seal-badge w-fit" role="img" aria-label="MSME Registered Organization seal">
                 <Building2 className="w-3.5 h-3.5 text-teal-400" aria-hidden="true" />
                 <span>MSME Registered Organization</span>
-                {/* TODO: Insert MSME Udyam Registration Number (format: UDYAM-XX-XX-XXXXXXX) */}
               </div>
-              <div
-                className="seal-badge w-fit"
-                role="img"
-                aria-label="Startup India DPIIT Recognized seal"
-              >
+              <div className="seal-badge w-fit" role="img" aria-label="Startup India DPIIT Recognized seal">
                 <Rocket className="w-3.5 h-3.5 text-teal-400" aria-hidden="true" />
                 <span>Startup India (DPIIT) Recognized</span>
-                {/* TODO: Insert DPIIT Recognition Number once issued */}
               </div>
             </div>
-
-            <p className="mt-4 text-xs text-slate-500 leading-relaxed">
-              Certificates are issued by an MSME Registered &amp; Startup India
-              (DPIIT) Recognized Organization.
-            </p>
           </div>
 
-          {/* Links columns */}
           {Object.entries(FOOTER_LINKS).map(([heading, links]) => (
             <div key={heading}>
-              <h2 className="text-xs font-semibold text-white mb-4 uppercase tracking-wider">
-                {heading}
-              </h2>
+              <h2 className="text-xs font-semibold text-white mb-4 uppercase tracking-wider">{heading}</h2>
               <ul className="space-y-2.5">
                 {links.map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      to={link.href}
-                      className="text-slate-400 hover:text-teal-400 text-sm transition-colors"
-                    >
+                  <li key={`${heading}-${link.href}`}>
+                    <Link to={link.href} className="text-slate-400 hover:text-teal-400 text-sm transition-colors">
                       {link.label}
                     </Link>
                   </li>
@@ -102,26 +86,20 @@ export function Footer() {
         <div className="py-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-slate-500 text-xs text-center sm:text-left">
             © {currentYear} Mavrista Technologies. All rights reserved.
-            {' '}
-            {/* TODO: Insert MSME Reg: UDYAM-XX-XX-XXXXXXX · DPIIT: [number] */}
           </p>
           <div className="flex items-center gap-4 flex-wrap justify-center">
-            <div className="flex items-center gap-1 text-xs text-slate-500">
+            <div className="flex items-center gap-1.5 text-xs text-slate-400">
               <Mail className="w-3.5 h-3.5" aria-hidden="true" />
-              <a
-                href="mailto:mavristatechnologies@gmail.com"
-                className="hover:text-teal-400 transition-colors"
-              >
+              <a href="mailto:mavristatechnologies@gmail.com" className="hover:text-teal-400 transition-colors">
                 mavristatechnologies@gmail.com
               </a>
             </div>
-            <div className="flex items-center gap-3 text-xs text-slate-500">
+            <div className="flex items-center gap-4 text-xs text-slate-400">
               <a
                 href="https://www.linkedin.com/company/mavrista-technologies"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-teal-400 transition-colors flex items-center gap-1"
-                aria-label="Mavrista Technologies on LinkedIn (opens in new tab)"
+                className="hover:text-teal-400 transition-colors inline-flex items-center gap-1"
               >
                 LinkedIn
                 <ExternalLink className="w-3 h-3" aria-hidden="true" />

@@ -1,8 +1,10 @@
 import { useState, useId } from 'react';
+import { ArrowRight, Compass } from 'lucide-react';
 import { CourseCard } from "@/components/ui/CourseCard";
 import { Badge } from "@/components/ui/Badge";
 import { cn } from "@/lib/utils";
 import { Course, FILTER_TABS, FilterTab } from "@/data/courses";
+import { DOMAIN_ROADMAPS, type DomainRoadmap } from "@/data/domainRoadmaps";
 
 interface CoursesClientProps {
   courses: Course[];
@@ -11,10 +13,20 @@ interface CoursesClientProps {
 
 export function CoursesClient({ courses, filterTabs }: CoursesClientProps) {
   const [activeTab, setActiveTab] = useState<FilterTab>("All");
+  const [selectedDomainId, setSelectedDomainId] = useState<string | null>(null);
   const statusId = useId();
 
-  const filtered =
-    activeTab === "All"
+  const selectedDomain: DomainRoadmap | null = selectedDomainId
+    ? DOMAIN_ROADMAPS.find((d) => d.id === selectedDomainId) ?? null
+    : null;
+
+  const filtered = selectedDomain
+    ? courses.filter((c) =>
+        selectedDomain.slugFilter
+          ? selectedDomain.slugFilter(c.slug)
+          : selectedDomain.categories.includes(c.category)
+      )
+    : activeTab === "All"
       ? courses
       : courses.filter((c) => c.category === activeTab);
 
@@ -50,6 +62,76 @@ export function CoursesClient({ courses, filterTabs }: CoursesClientProps) {
 
       <div className="bg-slate-50 min-h-screen">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          {/* Step 1: Choose Learning Domain Roadmap First */}
+          <div className="mb-10 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-teal-600 flex items-center gap-1.5">
+                  <Compass className="w-4 h-4" /> Step 1 — Choose Your Domain Roadmap First
+                </p>
+                <h2 className="text-xl font-bold text-navy-900 mt-1">
+                  Pick your target field to follow its structured 5-task learning path
+                </h2>
+              </div>
+              {selectedDomain && (
+                <button
+                  type="button"
+                  onClick={() => setSelectedDomainId(null)}
+                  className="text-xs font-semibold text-teal-600 hover:underline cursor-pointer"
+                >
+                  Show all domains
+                </button>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {DOMAIN_ROADMAPS.map((domain) => {
+                const isSelected = selectedDomainId === domain.id;
+                return (
+                  <button
+                    key={domain.id}
+                    type="button"
+                    onClick={() => {
+                      setSelectedDomainId(isSelected ? null : domain.id);
+                      setActiveTab("All");
+                    }}
+                    className={cn(
+                      "text-left p-4 rounded-xl border transition-all cursor-pointer",
+                      isSelected
+                        ? "border-teal-600 bg-teal-50/70 shadow-sm ring-1 ring-teal-500"
+                        : "border-slate-200 bg-slate-50/50 hover:border-teal-400 hover:bg-white"
+                    )}
+                  >
+                    <p className="text-sm font-bold text-navy-900">{domain.title}</p>
+                    <p className="text-xs text-slate-500 mt-1">{domain.subtitle}</p>
+                  </button>
+                );
+              })}
+            </div>
+
+            {selectedDomain && (
+              <div className="pt-4 border-t border-slate-100 space-y-3">
+                <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                  {selectedDomain.title} — 5-Task Roadmap Sequence
+                </p>
+                <div className="grid grid-cols-1 md:grid-cols-5 gap-2.5">
+                  {selectedDomain.steps.map((s, idx) => (
+                    <div key={s.step} className="p-3 rounded-xl bg-navy-900 text-white space-y-1 relative">
+                      <span className="text-[10px] font-mono uppercase text-teal-300 font-bold">
+                        {s.step}
+                      </span>
+                      <p className="text-xs font-bold leading-snug">{s.title}</p>
+                      <p className="text-[11px] text-slate-300 leading-snug">{s.detail}</p>
+                      {idx < 4 && (
+                        <ArrowRight className="hidden md:block w-3.5 h-3.5 text-teal-400 absolute -right-2 top-1/2 -translate-y-1/2 z-10" />
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
           {/* Filter bar */}
           <div
             className="flex flex-wrap gap-2 mb-6"

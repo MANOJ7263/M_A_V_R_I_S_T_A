@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
   /* Colors */
   --color-navy-950: #040814;
@@ -36,10 +38,25 @@
   --font-mono: "IBM Plex Mono", "Fira Code", monospace;
 }
 
-/* Base resets */
+/* Semantic Surface & Text Tokens (Light & Dark Mode) */
 :root {
   --background: #f8fafc;
-  --foreground: #1e293b;
+  --foreground: #0f172a;
+  --surface-card: #ffffff;
+  --surface-muted: #f1f5f9;
+  --border-subtle: #e2e8f0;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+}
+
+.dark {
+  --background: #040814;
+  --foreground: #f8fafc;
+  --surface-card: #0a0f24;
+  --surface-muted: #12183a;
+  --border-subtle: #1e293b;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
 }
 
 body {
@@ -48,9 +65,8 @@ body {
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  /* Clip any element wider than viewport — applied only to body, NOT html.
-     Setting overflow-x on html (the scroll root) breaks vertical scroll containment. */
   overflow-x: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 h1,
@@ -63,26 +79,19 @@ h6 {
   letter-spacing: -0.02em;
 }
 
-/* Smooth scrolling + overscroll boundary control */
 html {
   scroll-behavior: smooth;
-  /* Prevent content from visually exiting the page boundary during fast scroll.
-     Without this, the browser shows its own background color behind the page on overscroll. */
   overscroll-behavior: none;
 }
 
-/* Focus visible outline */
 :focus-visible {
   outline: 2px solid #06b6d4;
   outline-offset: 2px;
 }
 
-/* Custom prose link color */
 a {
   transition: color 0.15s ease;
 }
-
-/* Marquee animation (retained for reference, ticker removed from UI) */
 
 /* Animations */
 @keyframes fadeInUp {
@@ -116,15 +125,6 @@ a {
   }
 }
 
-@keyframes pulse-soft {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.7;
-  }
-}
-
 .animate-fade-in-up {
   animation: fadeInUp 0.5s ease forwards;
 }
@@ -139,7 +139,7 @@ a {
 
 /* Section divider */
 .section-divider {
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--border-subtle);
 }
 
 /* Gradient text */
@@ -191,7 +191,6 @@ a {
   display: none;
 }
 
-/* Pricing card highlight ring */
 .pricing-highlight {
   box-shadow: 0 0 0 2px #2563eb, 0 20px 48px -8px rgba(37, 99, 235, 0.2);
 }
@@ -201,12 +200,12 @@ a {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: var(--surface-muted);
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #94a3b8;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #64748b;
 }

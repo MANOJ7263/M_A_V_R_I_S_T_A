@@ -1,0 +1,22 @@
+package com.mavrista.controller;
+
+import com.mavrista.dto.InternshipInfoPayloadDto;
+import com.mavrista.service.InternshipInfoService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/api/public/internship-info")
+public class PublicInternshipInfoController {
+
+    @Autowired
+    private InternshipInfoService internshipInfoService;
+
+    @GetMapping
+    public ResponseEntity<InternshipInfoPayloadDto> getPublicInternshipInfo() {
+        return ResponseEntity.ok(internshipInfoService.getPublicInternshipInfo());
+    }
+}

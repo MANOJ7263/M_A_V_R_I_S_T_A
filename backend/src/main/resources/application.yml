@@ -1,0 +1,57 @@
+server:
+  port: ${PORT:8081}
+
+spring:
+  config:
+    import:
+      - optional:file:.env[.properties]
+      - optional:file:backend/.env[.properties]
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:mavrista_db}?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${DB_USER:root}
+    password: ${DB_PASS:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 55MB
+  mail:
+    host: ${SPRING_MAIL_HOST:smtp.gmail.com}
+    port: ${SPRING_MAIL_PORT:587}
+    username: ${SPRING_MAIL_USERNAME:}
+    password: ${SPRING_MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:dev-only-change-me-32-bytes-minimum-secret-key-mavrista-2026}
+    expiration-ms: ${JWT_EXPIRATION_MS:900000} # 15 minutes
+    refresh-expiration-ms: ${JWT_REFRESH_EXPIRATION_MS:604800000} # 7 days
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://10.0.2.2:5173}
+  upload:
+    dir: ${UPLOAD_DIR:./uploads}
+  google-sheets:
+    webhook-url: ${GOOGLE_SHEET_WEBHOOK_URL:}
+  staff:
+    otp-recipient: ${STAFF_OTP_EMAIL:manojraj7263@gmail.com}
+  mail:
+    resend-api-key: ${RESEND_API_KEY:}
+    from-email: ${MAIL_FROM_EMAIL:Mavrista Technologies <no-reply@mavrista.com>}
+    gas-webhook-url: ${GOOGLE_MAIL_WEBHOOK_URL:}
+    gas-webhook-secret: ${GOOGLE_MAIL_WEBHOOK_SECRET:}
+  seed:
+    dev-users: ${SEED_DEV_USERS:false}
+    super-admin-password: ${SEED_SUPER_ADMIN_PASSWORD:}
