@@ -32,6 +32,17 @@ public/videos/courses/
     └── task-5.mp4
 ```
 
+## Video Generation Tracker
+
+All **25 courses** are mapped in `src/data/courseVideoLectures.ts` to the 4 canonical domain lecture folders below (zero duplicate MP4 bloat, 100% matched to `CourseRoadmapCatalog.java`):
+
+| Canonical Folder | Courses Covered | Status | Videos |
+|---|---|---|---|
+| `fullstack-mern` | `fullstack-mern`, `fullstack-mean`, `vibe-coding`, `ui-ux` | **DONE** | `task-1.mp4` .. `task-5.mp4` |
+| `java` | `java`, `backend-java`, `fullstack-java`, `automation-testing-java`, `c-programming` | **DONE** | `task-1.mp4` .. `task-5.mp4` |
+| `data-science` | `data-science`, `machine-learning`, `data-analytics`, `generative-ai`, `agentic-ai`, `prompt-engineering`, `sql`, `power-bi`, `tableau` | **DONE** | `task-1.mp4` .. `task-5.mp4` |
+| `python` | `python`, `backend-python`, `fullstack-python`, `automation-testing-python`, `cybersecurity`, `cloud-computing`, `manual-testing` | **DONE** | `task-1.mp4` .. `task-5.mp4` |
+
 ## Notes for Production
 - For **local development / small demos**, `public/videos/courses/<slug>/task-<1-5>.mp4` works with zero extra plugins or backend code (`<video controls src="/videos/courses/<slug>/task-1.mp4" />`).
 - For **production**, move `.mp4` files to **Cloudinary / AWS S3 / YouTube Unlisted** to keep your frontend repo and deployment bundle small, and store each video URL per task in MySQL.

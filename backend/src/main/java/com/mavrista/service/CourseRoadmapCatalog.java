@@ -60,7 +60,7 @@ public final class CourseRoadmapCatalog {
 
     public static List<RoadmapTaskSpec> buildRoadmapTasks(String slug, String title, String category, int months) {
         String domain = resolveDomainKey(slug, category);
-        return switch (domain) {
+        List<RoadmapTaskSpec> base = switch (domain) {
             case "WEB_DEV" -> webDevRoadmap(title, months);
             case "DATA_AI" -> dataScienceRoadmap(title, months);
             case "JAVA_BACKEND" -> javaRoadmap(title, months);
@@ -70,6 +70,66 @@ public final class CourseRoadmapCatalog {
             case "QA_TESTING" -> qaTestingRoadmap(title, months);
             default -> javaRoadmap(title, months);
         };
+        return assignRandomProjectTopics(base, domain);
+    }
+
+    private static List<RoadmapTaskSpec> assignRandomProjectTopics(List<RoadmapTaskSpec> tasks, String domain) {
+        List<RoadmapTaskSpec> result = new java.util.ArrayList<>(tasks.size());
+        for (int i = 0; i < tasks.size(); i++) {
+            RoadmapTaskSpec spec = tasks.get(i);
+            int taskNum = i + 1;
+            if ((taskNum == 4 || taskNum == 5) && "CODESPACE_PROJECT".equals(spec.taskType())) {
+                String assignedTopic = ProjectTopicCatalog.pickTopic(domain, taskNum);
+                String label = (taskNum == 5) ? "Capstone Topic" : "Mini-Project Topic";
+
+                String updatedTitle = spec.title().replace(" (Codespace)", "")
+                        + " — " + assignedTopic;
+                String updatedInstructions = "Assigned " + label + ": " + assignedTopic + "\n\n"
+                        + spec.instructions()
+                        + "\n\nNote: Each enrolled student receives a randomly assigned project topic from the "
+                        + domain.replace('_', ' ') + " pool so every submission is unique.";
+                String updatedNotes = "# Assigned " + label + ": " + assignedTopic + "\n\n"
+                        + (spec.studyNotes() != null ? spec.studyNotes() : "")
+                        + "\n\n## Topic Implementation Guide\n"
+                        + "- Model the core entities and workflows for **" + assignedTopic + "**.\n"
+                        + "- Include input validation, clear sample output, and edge-case checks.\n"
+                        + "- Document your design decisions and run instructions in `README.md`.";
+
+                List<Map<String, String>> updatedNodes = null;
+                if (spec.starterCodespace() != null) {
+                    updatedNodes = new java.util.ArrayList<>(spec.starterCodespace().size());
+                    for (Map<String, String> n : spec.starterCodespace()) {
+                        if ("README.md".equalsIgnoreCase(n.get("path"))) {
+                            String updatedReadme = "# Assigned " + label + ": " + assignedTopic + "\n\n"
+                                    + n.get("content")
+                                    + "\n## Selected Domain Topic\n**" + assignedTopic + "**\n"
+                                    + "Implement the core features, validation rules, and sample execution for this topic.\n";
+                            updatedNodes.add(node(n.get("path"), n.get("type"), updatedReadme));
+                        } else {
+                            updatedNodes.add(n);
+                        }
+                    }
+                }
+
+                result.add(new RoadmapTaskSpec(
+                        updatedTitle,
+                        spec.category(),
+                        spec.taskType(),
+                        spec.priority(),
+                        updatedInstructions,
+                        spec.requirements(),
+                        spec.expectedOutput(),
+                        spec.evaluationCriteria(),
+                        updatedNotes,
+                        spec.questions(),
+                        spec.starterCode(),
+                        updatedNodes
+                ));
+            } else {
+                result.add(spec);
+            }
+        }
+        return result;
     }
 
     private static List<RoadmapTaskSpec> webDevRoadmap(String title, int months) {

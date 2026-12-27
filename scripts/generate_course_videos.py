@@ -1385,9 +1385,798 @@ def get_java_tasks(course_title: str):
     ]
 
 
+def get_data_science_tasks(course_title: str):
+    return [
+        {
+            "task_num": 1,
+            "slides": [
+                {
+                    "kind": "title",
+                    "eyebrow": "DATA SCIENCE & AI ROADMAP • STEP 1 OF 5",
+                    "title": "Data Cleaning & Exploratory Analysis (EDA)",
+                    "subtitle": f"Inspect raw datasets, handle missing values, and compute summary KPIs in Python for {course_title}.",
+                    "bullets": [
+                        "Why raw data must be cleaned before training any ML model",
+                        "Choose median vs mean imputation based on outliers",
+                        "Compute count, min, max, and average safely in Python",
+                        "Complete and run clean_and_summarize(raw_scores)",
+                    ],
+                    "narration": (
+                        f"Welcome to Task 1 of {course_title}: Data Cleaning and Exploratory Data Analysis. "
+                        "Real-world datasets always contain missing values, duplicates, and outliers. "
+                        "In this lecture, we explain why cleaning comes first, when to pick median over mean imputation, "
+                        "and how to complete clean and summarize in Python."
+                    ),
+                },
+                {
+                    "kind": "bullets",
+                    "title": "EDA Concepts for Task 1",
+                    "subtitle": "Core theory needed for your written answers",
+                    "bullets": [
+                        ("Why Clean Before Modeling?", "Dirty or missing values bias averages, break algorithms, and cause models to learn noise instead of real patterns — garbage in, garbage out."),
+                        ("Median vs Mean Imputation", "Use the median when data is skewed or contains extreme outliers (like one huge salary). Use the mean only for roughly symmetric distributions."),
+                        ("What Is an Outlier?", "An unusually high or low data point that can pull the mean sharply away from typical values and distort summary statistics."),
+                    ],
+                    "narration": (
+                        "Remember: garbage in means garbage out. Always inspect your dataset before training a model. "
+                        "If a dataset has extreme outliers — like one billionaire inside a list of normal salaries — "
+                        "the mean gets pulled way up, so the median gives a much fairer replacement value."
+                    ),
+                },
+                {
+                    "kind": "code",
+                    "title": "Starter Exercise: clean_and_summarize()",
+                    "subtitle": "Filter out None values and compute count, min, max, and rounded average",
+                    "code_title": "task1_eda.py",
+                    "code": (
+                        "raw_scores = [78, None, 92, 65, None, 88, 100]\n\n"
+                        "def clean_and_summarize(values):\n"
+                        "    clean = [v for v in values if v is not None]\n"
+                        "    # TODO: Compute average score rounded to 2 decimals\n"
+                        "    avg = round(sum(clean) / len(clean), 2)\n"
+                        "    return {'count': len(clean), 'min': min(clean), 'max': max(clean), 'avg': avg}\n\n"
+                        "print('EDA Summary:', clean_and_summarize(raw_scores))"
+                    ),
+                    "note_title": "WATCH OUT",
+                    "note": "Check your code works when None values are removed and remember to delete the # TODO: comment before submitting.",
+                    "narration": (
+                        "Look at clean and summarize in Python. The list comprehension strips out every None value first, "
+                        "so sum, min, max, and len all operate strictly on valid numbers. "
+                        "Round the average to two decimal places, remove the TODO comment, and run the script."
+                    ),
+                },
+                {
+                    "kind": "output",
+                    "title": "Expected Python Output",
+                    "code_title": "task1_eda.py",
+                    "code": (
+                        "raw_scores = [78, None, 92, 65, None, 88, 100]\n"
+                        "print('EDA Summary:', clean_and_summarize(raw_scores))"
+                    ),
+                    "output": (
+                        "EDA Summary: {'count': 5, 'min': 65, 'max': 100, 'avg': 84.6}"
+                    ),
+                    "narration": (
+                        "With the two None entries removed, five valid scores remain: min sixty-five, max one hundred, "
+                        "and an average of eighty-four point six."
+                    ),
+                },
+                {
+                    "kind": "checklist",
+                    "title": "Task 1 Submission Checklist",
+                    "bullets": [
+                        "Answer at least 2 EDA questions (cleaning, median vs mean, outliers)",
+                        "Complete clean_and_summarize() with rounded average",
+                        "Remove the # TODO: placeholder comment",
+                        "Click Run Code and verify count=5, min=65, max=100, avg=84.6",
+                    ],
+                    "narration": (
+                        "Double-check all four items before submitting Task 1: answer the EDA questions, "
+                        "verify your rounded average, remove the TODO comment, and run the code to confirm the exact summary dictionary."
+                    ),
+                },
+            ],
+        },
+        {
+            "task_num": 2,
+            "slides": [
+                {
+                    "kind": "title",
+                    "eyebrow": "DATA SCIENCE & AI ROADMAP • STEP 2 OF 5",
+                    "title": "Feature Scaling & Normalization",
+                    "subtitle": "Normalize numeric features with Min-Max scaling so ML models train fairly and converge faster.",
+                    "bullets": [
+                        "Why large-range features (salary) dominate small features (age)",
+                        "Apply the Min-Max formula: (x - min_x) / (max_x - min_x)",
+                        "Guard against zero-division when max_x equals min_x",
+                        "Complete and run min_max_scale(sample) in Python",
+                    ],
+                    "narration": (
+                        f"Welcome to Task 2 of {course_title}: Feature Scaling and Normalization. "
+                        "If one column ranges from twenty to sixty and another ranges from ten thousand to one hundred thousand, "
+                        "distance-based models get dominated by the bigger number. Scaling puts every feature on equal footing."
+                    ),
+                },
+                {
+                    "kind": "compare",
+                    "title": "Raw Features vs Min-Max Scaled",
+                    "subtitle": "Every normalized value maps cleanly into the [0.0, 1.0] range",
+                    "mono": True,
+                    "left": (
+                        "Raw Scale (Unbalanced)",
+                        [
+                            "age    = [22, 30, 45]",
+                            "salary = [25000, 60000, 120000]",
+                            "",
+                            "Salary dominates Euclidean",
+                            "distance in KNN & SVM!",
+                        ],
+                    ),
+                    "right": (
+                        "Min-Max Scaled [0.0 - 1.0]",
+                        [
+                            "age    = [0.0, 0.348, 1.0]",
+                            "salary = [0.0, 0.368, 1.0]",
+                            "",
+                            "Both features contribute",
+                            "equally to the model!",
+                        ],
+                    ),
+                    "narration": (
+                        "Look at how age and salary compare before and after Min-Max scaling. "
+                        "Before scaling, salary is thousands of times larger than age. "
+                        "After scaling, both sit cleanly between zero and one, so distance-based algorithms like KNN and SVM treat them fairly."
+                    ),
+                },
+                {
+                    "kind": "code",
+                    "title": "Starter Exercise: min_max_scale()",
+                    "subtitle": "Return normalized values rounded to 3 decimals and guard against hi == lo",
+                    "code_title": "task2_scaling.py",
+                    "code": (
+                        "def min_max_scale(values):\n"
+                        "    lo, hi = min(values), max(values)\n"
+                        "    if hi == lo:\n"
+                        "        return [0.0 for _ in values]\n"
+                        "    # TODO: Return normalized values between 0.0 and 1.0\n"
+                        "    return [round((x - lo) / (hi - lo), 3) for x in values]\n\n"
+                        "sample = [20, 40, 60, 80, 100]\n"
+                        "print('Scaled:', min_max_scale(sample))"
+                    ),
+                    "note_title": "EDGE CASE CHECK",
+                    "note": "If all numbers are equal (hi == lo), dividing by (hi - lo) would throw ZeroDivisionError — returning [0.0, ...] keeps it safe!",
+                    "narration": (
+                        "Notice the guard clause checking if hi equals lo. Without it, a constant feature column would cause a ZeroDivisionError. "
+                        "Remove the TODO comment and run the script to confirm the normalized output."
+                    ),
+                },
+                {
+                    "kind": "output",
+                    "title": "Expected Python Output",
+                    "code_title": "task2_scaling.py",
+                    "code": (
+                        "sample = [20, 40, 60, 80, 100]\n"
+                        "print('Scaled:', min_max_scale(sample))"
+                    ),
+                    "output": (
+                        "Scaled: [0.0, 0.25, 0.5, 0.75, 1.0]"
+                    ),
+                    "narration": (
+                        "Evenly spaced values from twenty to one hundred map cleanly to zero, zero point two five, zero point five, zero point seven five, and one."
+                    ),
+                },
+                {
+                    "kind": "checklist",
+                    "title": "Task 2 Submission Checklist",
+                    "bullets": [
+                        "Explain why KNN/SVM need scaling and what happens when max == min",
+                        "Implement Min-Max scaling with zero-division protection",
+                        "Remove the # TODO: placeholder comment",
+                        "Click Run Code and verify [0.0, 0.25, 0.5, 0.75, 1.0]",
+                    ],
+                    "narration": (
+                        "Verify all four items for Task 2 before submitting: answer both questions, "
+                        "keep zero-division protection, remove the TODO comment, and confirm the scaled output prints cleanly."
+                    ),
+                },
+            ],
+        },
+        {
+            "task_num": 3,
+            "slides": [
+                {
+                    "kind": "title",
+                    "eyebrow": "DATA SCIENCE & AI ROADMAP • STEP 3 OF 5",
+                    "title": "Model Evaluation & Confusion Matrix Metrics",
+                    "subtitle": "Evaluate classification models properly with Accuracy, Precision, Recall, and F1 Score.",
+                    "bullets": [
+                        "Why Accuracy misleads on imbalanced datasets (e.g. 95% non-fraud)",
+                        "Calculate TP, FP, FN, TN, Precision, Recall, and F1 Score",
+                        "Distinguish overfitting from underfitting",
+                        "Complete and run evaluate(y_true, y_pred) in Python",
+                    ],
+                    "narration": (
+                        f"Welcome to Task 3 of {course_title}: Model Evaluation and Confusion Matrix Metrics. "
+                        "Accuracy alone can hide terrible model behavior on imbalanced data. "
+                        "In this lesson, you will learn Precision, Recall, F1 score, overfitting vs underfitting, and train-test splits."
+                    ),
+                },
+                {
+                    "kind": "bullets",
+                    "title": "Key Evaluation Concepts",
+                    "subtitle": "Essential metrics every Data Scientist must master",
+                    "bullets": [
+                        ("Why Accuracy Lies", "If 95% of transactions are legitimate, a lazy model predicting 'not fraud' every time gets 95% accuracy while catching ZERO fraud."),
+                        ("Precision vs Recall & F1", "Precision = TP / (TP + FP). Recall = TP / (TP + FN). F1 is their harmonic mean: 2 * P * R / (P + R)."),
+                        ("Overfitting vs Underfitting", "Overfitting memorizes training noise and fails on new data. Underfitting is too simple to learn even the training pattern."),
+                    ],
+                    "narration": (
+                        "Suppose only five percent of transactions are fraudulent. A dumb model that always predicts legitimate "
+                        "scores ninety-five percent accuracy — yet catches zero fraud! "
+                        "That is why we track Precision, Recall, and their harmonic mean, the F1 score. "
+                        "And we always split data into training and testing sets to detect overfitting early."
+                    ),
+                },
+                {
+                    "kind": "code",
+                    "title": "Starter Exercise: Add F1 Score",
+                    "subtitle": "Extend evaluate(actual, pred) to compute and return the F1 score",
+                    "code_title": "task3_metrics.py",
+                    "code": (
+                        "def evaluate(actual, pred):\n"
+                        "    tp = sum(1 for a, p in zip(actual, pred) if a == 1 and p == 1)\n"
+                        "    fp = sum(1 for a, p in zip(actual, pred) if a == 0 and p == 1)\n"
+                        "    fn = sum(1 for a, p in zip(actual, pred) if a == 1 and p == 0)\n"
+                        "    tn = sum(1 for a, p in zip(actual, pred) if a == 0 and p == 0)\n"
+                        "    accuracy = round((tp + tn) / len(actual), 3)\n"
+                        "    precision = round(tp / (tp + fp), 3) if (tp + fp) else 0\n"
+                        "    recall = round(tp / (tp + fn), 3) if (tp + fn) else 0\n"
+                        "    # TODO: Add F1 score calculation\n"
+                        "    return {'accuracy': accuracy, 'precision': precision, 'recall': recall}"
+                    ),
+                    "note_title": "F1 FORMULA",
+                    "note": "f1 = round(2 * precision * recall / (precision + recall), 3) if (precision + recall) else 0",
+                    "narration": (
+                        "Add the F1 calculation right below recall, guarding against division by zero when both precision and recall are zero. "
+                        "Include 'f1': f1 in the returned dictionary and remove the TODO comment."
+                    ),
+                },
+                {
+                    "kind": "output",
+                    "title": "Expected Python Output",
+                    "code_title": "task3_metrics.py",
+                    "code": (
+                        "f1 = round(2 * precision * recall / (precision + recall), 3) if (precision + recall) else 0\n"
+                        "return {'accuracy': accuracy, 'precision': precision, 'recall': recall, 'f1': f1}"
+                    ),
+                    "output": (
+                        "Metrics: {'accuracy': 0.75, 'precision': 0.75, 'recall': 0.75, 'f1': 0.75}"
+                    ),
+                    "narration": (
+                        "On this balanced sample, TP equals three, FP equals one, FN equals one, and TN equals three, "
+                        "giving zero point seven five for accuracy, precision, recall, and F1 score."
+                    ),
+                },
+                {
+                    "kind": "checklist",
+                    "title": "Task 3 Submission Checklist",
+                    "bullets": [
+                        "Answer all 3 evaluation questions (imbalance, overfitting, train/test split)",
+                        "Add the F1 score calculation safely inside evaluate()",
+                        "Remove the # TODO: placeholder comment",
+                        "Click Run Code and verify accuracy, precision, recall, and f1 print",
+                    ],
+                    "narration": (
+                        "Double-check all four items for Task 3: answer the three evaluation questions, "
+                        "add F1 score with zero-division safety, remove the TODO comment, and verify the output dictionary."
+                    ),
+                },
+            ],
+        },
+        {
+            "task_num": 4,
+            "slides": [
+                {
+                    "kind": "title",
+                    "eyebrow": "DATA SCIENCE & AI ROADMAP • STEP 4 OF 5",
+                    "title": "Data Pipeline & Analytics Script",
+                    "subtitle": "Build your assigned random topic pipeline inside the Mavrista Codespace using Python CSV tools.",
+                    "bullets": [
+                        "Check your task header for your unique Assigned Mini-Project Topic",
+                        "Organize data/sales.csv, src/pipeline.py, and README.md cleanly",
+                        "Use csv.DictReader and defaultdict to aggregate grouped KPIs",
+                        "Document key insights and data quality checks in README.md",
+                    ],
+                    "narration": (
+                        f"Welcome to Task 4 of {course_title}. Check your task header for your uniquely assigned mini-project topic. "
+                        "You will organize data files separately from your Python pipeline script, compute grouped KPIs, "
+                        "and summarize your findings cleanly in README dot md."
+                    ),
+                },
+                {
+                    "kind": "code",
+                    "title": "Starter Pipeline Pattern",
+                    "subtitle": "Adapt data/ and src/pipeline.py to match your assigned domain topic",
+                    "code_title": "src/pipeline.py",
+                    "code": (
+                        "import csv\n"
+                        "from collections import defaultdict\n\n"
+                        "totals = defaultdict(int)\n"
+                        "with open('data/sales.csv', newline='') as f:\n"
+                        "    for row in csv.DictReader(f):\n"
+                        "        totals[row['region']] += int(row['revenue'])\n\n"
+                        "print('Revenue by Region:', dict(totals))"
+                    ),
+                    "note_title": "MAKE IT UNIQUE",
+                    "note": "Handle missing/bad rows safely (try/except ValueError) and print at least 2 meaningful KPIs for your assigned topic!",
+                    "narration": (
+                        "Here is the starter CSV pipeline pattern using DictReader and defaultdict. "
+                        "Adapt the columns and data rows to match your assigned topic, handle bad or missing rows gracefully, "
+                        "and click Run Project to test."
+                    ),
+                },
+                {
+                    "kind": "checklist",
+                    "title": "Task 4 Pipeline Checklist",
+                    "bullets": [
+                        "Implement dataset & KPIs matching your assigned Mini-Project topic",
+                        "Keep data CSV under data/ and script under src/pipeline.py",
+                        "Click Run Project and verify zero errors with clean KPI output",
+                        "Summarize findings and limitations in README.md",
+                    ],
+                    "narration": (
+                        "Verify your assigned topic is reflected in the data, script, and README, "
+                        "run the project cleanly in your Codespace, and submit for trainer review!"
+                    ),
+                },
+            ],
+        },
+        {
+            "task_num": 5,
+            "slides": [
+                {
+                    "kind": "title",
+                    "eyebrow": "DATA SCIENCE & AI ROADMAP • STEP 5 OF 5",
+                    "title": "End-to-End ML / Analytics Capstone",
+                    "subtitle": f"Build a modular, reproducible {course_title} capstone on your assigned random topic.",
+                    "bullets": [
+                        "Check your task header for your unique Assigned Capstone Topic",
+                        "Separate preprocessing (src/preprocess.py) from modeling (src/model.py)",
+                        "Print clear evaluation metrics and baseline comparisons",
+                        "Write a clear methodology & conclusions report in README.md",
+                    ],
+                    "narration": (
+                        f"Congratulations on reaching Task 5, the capstone project for {course_title}. "
+                        "You will build a clean, multi-module analytics or machine learning pipeline for your assigned capstone topic, "
+                        "separating preprocessing from modeling and reporting reproducible evaluation metrics."
+                    ),
+                },
+                {
+                    "kind": "code",
+                    "title": "Capstone Module Structure",
+                    "subtitle": "Clean separation makes experiments reproducible and easy to review",
+                    "code_title": "project-tree.txt",
+                    "code": (
+                        "data-science-capstone/\n"
+                        "├── src/\n"
+                        "│   ├── preprocess.py       # Cleaning, imputation & feature scaling\n"
+                        "│   └── model.py            # Baseline/prediction & evaluation metrics\n"
+                        "└── README.md               # Problem, methodology, metrics & conclusions"
+                    ),
+                    "note_title": "EVALUATION FOCUS",
+                    "note": "Trainers review modular structure (30%), metrics & accuracy (40%), and clarity of your README report (30%).",
+                    "narration": (
+                        "Keeping preprocessing separate from model training and evaluation mirrors real-world data science teams. "
+                        "Document your dataset assumptions, metric results, and conclusions clearly in README dot md."
+                    ),
+                },
+                {
+                    "kind": "checklist",
+                    "title": "Final Data Science Capstone Checklist",
+                    "bullets": [
+                        "Addresses your assigned unique Capstone topic thoroughly",
+                        "Clean separation of src/preprocess.py and src/model.py",
+                        "Runs cleanly in Codespace and prints clear evaluation metrics",
+                        "README.md documents methodology, results, and limitations",
+                    ],
+                    "cta": "Submit your Capstone — once approved by a Trainer, you reach 100% completion!",
+                    "narration": (
+                        "Verify all four items on the final checklist. Once your trainer approves Task 5, "
+                        "your Data Science course hits one hundred percent completion. Congratulations!"
+                    ),
+                },
+            ],
+        },
+    ]
+
+
+def get_python_tasks(course_title: str):
+    return [
+        {
+            "task_num": 1,
+            "slides": [
+                {
+                    "kind": "title",
+                    "eyebrow": "PYTHON ROADMAP • STEP 1 OF 5",
+                    "title": "Python Functions & Data Structures",
+                    "subtitle": f"Master lists, tuples, dictionaries, sets, and clean functions for {course_title}.",
+                    "bullets": [
+                        "Choose between list, tuple, dict, and set based on the problem",
+                        "Write readable single-purpose functions using f-strings",
+                        "Use enumerate() cleanly inside list comprehensions",
+                        "Complete and run summarize_topics() in Python",
+                    ],
+                    "narration": (
+                        f"Welcome to Task 1 of {course_title}: Python Functions and Data Structures. "
+                        "In this lesson, we compare lists, tuples, and dictionaries, review clean Python functions "
+                        "with enumerate and f-strings, and walk through summarize topics."
+                    ),
+                },
+                {
+                    "kind": "compare",
+                    "title": "List vs Tuple (and When to Use Dict)",
+                    "subtitle": "Core theory needed for your Task 1 answers",
+                    "mono": False,
+                    "left": (
+                        "list [ ]  (Mutable)",
+                        [
+                            "• Ordered collection you can modify",
+                            "• Use append(), pop(), sort() freely",
+                            "• Best for dynamic sequences like tasks or scores",
+                            "• Example: ['Syntax', 'OOP', 'APIs']",
+                        ],
+                    ),
+                    "right": (
+                        "tuple ( )  (Immutable)",
+                        [
+                            "• Ordered collection you CANNOT modify",
+                            "• Safer for fixed records (RGB colors, coordinates)",
+                            "• Slightly faster & usable as dict keys",
+                            "• Use dict {k: v} for O(1) key-based lookup!",
+                        ],
+                    ),
+                    "narration": (
+                        "A list is mutable, so you can add, remove, or reorder elements anytime. "
+                        "A tuple is immutable — once created, it cannot change, making it safer for fixed data like coordinates. "
+                        "And when you need fast lookup by a named key instead of an index number, reach for a dictionary."
+                    ),
+                },
+                {
+                    "kind": "code",
+                    "title": "Starter Exercise: summarize_topics()",
+                    "subtitle": "Use enumerate() and f-strings to format a numbered course outline",
+                    "code_title": "task1_python.py",
+                    "code": (
+                        "def summarize_topics(topics):\n"
+                        "    # TODO: Customize the formatted summary output\n"
+                        "    return [f'{i + 1}. {t}' for i, t in enumerate(topics)]\n\n"
+                        "for line in summarize_topics(['Syntax', 'Functions', 'OOP', 'APIs']):\n"
+                        "    print(line)"
+                    ),
+                    "note_title": "PYTHONIC TIP",
+                    "note": "enumerate(topics) gives you both the index (i) and the item (t) without needing a manual counter variable.",
+                    "narration": (
+                        "Notice how clean this list comprehension is. Enumerate returns the index and topic together, "
+                        "and the f-string formats each numbered line cleanly. Customize the format, remove the TODO comment, and run it!"
+                    ),
+                },
+                {
+                    "kind": "output",
+                    "title": "Expected Python Output",
+                    "code_title": "task1_python.py",
+                    "code": (
+                        "for line in summarize_topics(['Syntax', 'Functions', 'OOP', 'APIs']):\n"
+                        "    print(line)"
+                    ),
+                    "output": (
+                        "1. Syntax\n"
+                        "2. Functions\n"
+                        "3. OOP\n"
+                        "4. APIs"
+                    ),
+                    "narration": (
+                        "Running the script prints a clean numbered outline from one to four."
+                    ),
+                },
+                {
+                    "kind": "checklist",
+                    "title": "Task 1 Submission Checklist",
+                    "bullets": [
+                        "Explain list vs tuple and when to use a dictionary",
+                        "Customize summarize_topics() cleanly",
+                        "Remove the # TODO: placeholder comment",
+                        "Click Run Code and verify numbered output prints cleanly",
+                    ],
+                    "narration": (
+                        "Double-check all four items for Task 1: answer both data structure questions, "
+                        "customize summarize topics, remove the TODO comment, and verify the printed output."
+                    ),
+                },
+            ],
+        },
+        {
+            "task_num": 2,
+            "slides": [
+                {
+                    "kind": "title",
+                    "eyebrow": "PYTHON ROADMAP • STEP 2 OF 5",
+                    "title": "Python OOP & Error Handling",
+                    "subtitle": "Design clean classes with __init__ and handle runtime errors explicitly with try/except.",
+                    "bullets": [
+                        "Understand the role of __init__ and self in Python classes",
+                        "Why bare except: blocks hide real bugs",
+                        "Catch specific errors like ValueError or FileNotFoundError",
+                        "Complete and run the TaskTracker class demo",
+                    ],
+                    "narration": (
+                        f"Welcome to Task 2 of {course_title}: Python OOP and Error Handling. "
+                        "We will cover how __init__ initializes objects, why you should never write a bare except block, "
+                        "and how to complete the TaskTracker exercise."
+                    ),
+                },
+                {
+                    "kind": "bullets",
+                    "title": "OOP & Safe Exception Rules",
+                    "subtitle": "Key concepts for your written Task 2 answers",
+                    "bullets": [
+                        ("What Does __init__ Do?", "It is the constructor method called automatically when creating a new object — it sets up initial instance attributes using self."),
+                        ("Why Avoid Bare except: ?", "A bare except: catches everything including KeyboardInterrupt and syntax-level typos, hiding real bugs and making debugging painful."),
+                        ("Be Specific", "Catch only expected exceptions like ValueError or KeyError so unexpected errors still surface loudly during testing."),
+                    ],
+                    "narration": (
+                        "Whenever you instantiate a Python class, __init__ runs automatically to attach initial data to self. "
+                        "When handling errors, never write a bare except colon — it swallows real bugs and even blocks Control-C. "
+                        "Always catch specific exception types like ValueError."
+                    ),
+                },
+                {
+                    "kind": "code",
+                    "title": "Starter Exercise: TaskTracker",
+                    "subtitle": "Track completed tasks safely inside mark_done() and remove the # TODO: comment",
+                    "code_title": "task2_oop.py",
+                    "code": (
+                        "class TaskTracker:\n"
+                        "    def __init__(self, title):\n"
+                        "        self.title = title\n"
+                        "        self.completed = 0\n\n"
+                        "    def mark_done(self):\n"
+                        "        # TODO: Track completed tasks safely\n"
+                        "        self.completed += 1\n\n"
+                        "tracker = TaskTracker('" + course_title + "')\n"
+                        "tracker.mark_done()\n"
+                        "print(tracker.title, 'completed:', tracker.completed)"
+                    ),
+                    "note_title": "TRY EXTENDING IT",
+                    "note": "Add a mark_done(count=1) check that raises ValueError if count < 1!",
+                    "narration": (
+                        "Inside TaskTracker, mark_done increments self dot completed. "
+                        "You can strengthen it by accepting an optional count parameter and raising a ValueError if someone passes zero or a negative number. "
+                        "Remove the TODO comment and run it!"
+                    ),
+                },
+                {
+                    "kind": "output",
+                    "title": "Expected Python Output",
+                    "code_title": "task2_oop.py",
+                    "code": (
+                        "tracker = TaskTracker('" + course_title + "')\n"
+                        "tracker.mark_done()\n"
+                        "print(tracker.title, 'completed:', tracker.completed)"
+                    ),
+                    "output": (
+                        course_title + " completed: 1"
+                    ),
+                    "narration": (
+                        "The Output Console displays your tracker title and completed count of one."
+                    ),
+                },
+                {
+                    "kind": "checklist",
+                    "title": "Task 2 Submission Checklist",
+                    "bullets": [
+                        "Explain __init__ and why to avoid bare except: blocks",
+                        "Complete mark_done() cleanly inside TaskTracker",
+                        "Remove the # TODO: placeholder comment",
+                        "Click Run Code and verify clean OOP output",
+                    ],
+                    "narration": (
+                        "Verify all four checklist items for Task 2 before submitting for trainer review."
+                    ),
+                },
+            ],
+        },
+        {
+            "task_num": 3,
+            "slides": [
+                {
+                    "kind": "title",
+                    "eyebrow": "PYTHON ROADMAP • STEP 3 OF 5",
+                    "title": "Automation Logic & Unit Assertions",
+                    "subtitle": "Write defensive Python helpers verified automatically with assert statements.",
+                    "bullets": [
+                        "Why automated assertions catch regressions when refactoring",
+                        "Identify real edge cases (leading/trailing/extra spaces, empty strings)",
+                        "Cleanly implement slugify(text) for URL-safe identifiers",
+                        "Verify every assert passes with zero AssertionError",
+                    ],
+                    "narration": (
+                        f"Welcome to Task 3 of {course_title}: Automation Logic and Unit Assertions. "
+                        "Testing with assertions guarantees that changing your code later never silently breaks existing behavior."
+                    ),
+                },
+                {
+                    "kind": "code",
+                    "title": "Starter Exercise: slugify(text)",
+                    "subtitle": "Normalize extra spaces and verify edge cases using assert statements",
+                    "code_title": "task3_asserts.py",
+                    "code": (
+                        "def slugify(text):\n"
+                        "    # TODO: Handle extra spaces safely\n"
+                        "    return text.strip().lower().replace(' ', '-')\n\n"
+                        "assert slugify('Python Course') == 'python-course'\n"
+                        "assert slugify('  Data Pipeline  ') == 'data-pipeline'\n"
+                        "print('All assertions passed!')"
+                    ),
+                    "note_title": "EDGE CASE PRO TIP",
+                    "note": "'-'.join(text.strip().lower().split()) handles multiple spaces between words like 'Python   Course' -> 'python-course'!",
+                    "narration": (
+                        "Watch out for double spaces inside a string. Replace alone would produce two hyphens in a row. "
+                        "Using dash dot join with dot split automatically collapses any extra whitespace cleanly. "
+                        "Remove the TODO comment and run the assertions!"
+                    ),
+                },
+                {
+                    "kind": "output",
+                    "title": "Expected Python Output",
+                    "code_title": "task3_asserts.py",
+                    "code": (
+                        "def slugify(text):\n"
+                        "    return '-'.join(text.strip().lower().split())\n\n"
+                        "assert slugify('Python   Course') == 'python-course'\n"
+                        "print('All assertions passed!')"
+                    ),
+                    "output": (
+                        "All assertions passed!"
+                    ),
+                    "narration": (
+                        "When every assertion succeeds, Python exits cleanly and prints: All assertions passed!"
+                    ),
+                },
+                {
+                    "kind": "checklist",
+                    "title": "Task 3 Submission Checklist",
+                    "bullets": [
+                        "Explain why assertions help during refactoring + one edge case",
+                        "Handle extra spaces safely inside slugify()",
+                        "Remove the # TODO: placeholder comment",
+                        "Click Run Code and verify 'All assertions passed!'",
+                    ],
+                    "narration": (
+                        "Check all four items before submitting Task 3: answer both questions, handle whitespace cleanly, "
+                        "remove the TODO comment, and confirm all assertions pass."
+                    ),
+                },
+            ],
+        },
+        {
+            "task_num": 4,
+            "slides": [
+                {
+                    "kind": "title",
+                    "eyebrow": "PYTHON ROADMAP • STEP 4 OF 5",
+                    "title": "CLI Automation Mini-Project",
+                    "subtitle": "Build your assigned random topic tool inside the Mavrista Codespace with modular imports.",
+                    "bullets": [
+                        "Check your task header for your unique Assigned Mini-Project Topic",
+                        "Split reusable helpers (src/utils.py) from entry script (src/main.py)",
+                        "Handle invalid inputs safely with clear messages",
+                        "Document usage and sample output in README.md",
+                    ],
+                    "narration": (
+                        f"Welcome to Task 4 of {course_title}. Check your task header for your unique assigned mini-project topic. "
+                        "Split reusable helpers into src slash utils dot py, import them into src slash main dot py, "
+                        "and document how to run your utility in README dot md."
+                    ),
+                },
+                {
+                    "kind": "code",
+                    "title": "Modular Python Tool Layout",
+                    "subtitle": "Keep helpers reusable and entry scripts concise",
+                    "code_title": "project-tree.txt",
+                    "code": (
+                        "python-mini-project/\n"
+                        "├── src/\n"
+                        "│   ├── utils.py            # Reusable helper functions & validation\n"
+                        "│   └── main.py             # Entry point importing from utils\n"
+                        "└── README.md               # Usage guide & sample run output"
+                    ),
+                    "note_title": "RUN IT LIVE",
+                    "note": "Click Run Project in your Codespace to verify local imports and output execute cleanly.",
+                    "narration": (
+                        "Separating helpers from your main entry script keeps code easy to test and reuse. "
+                        "Click Run Project to verify your imports work cleanly before submitting."
+                    ),
+                },
+                {
+                    "kind": "checklist",
+                    "title": "Task 4 Mini-Project Checklist",
+                    "bullets": [
+                        "Implement features matching your assigned Mini-Project topic",
+                        "Keep reusable helpers inside src/utils.py and entry in src/main.py",
+                        "Click Run Project and confirm zero runtime errors",
+                        "Update README.md with usage instructions and sample output",
+                    ],
+                    "narration": (
+                        "Confirm all four items before submitting Task 4 for trainer review!"
+                    ),
+                },
+            ],
+        },
+        {
+            "task_num": 5,
+            "slides": [
+                {
+                    "kind": "title",
+                    "eyebrow": "PYTHON ROADMAP • STEP 5 OF 5",
+                    "title": "Python Backend / Automation Capstone",
+                    "subtitle": f"Deliver a clean, tested multi-folder {course_title} application on your assigned capstone topic.",
+                    "bullets": [
+                        "Check your task header for your unique Assigned Capstone Topic",
+                        "Organize src/app.py, tests/test_app.py, and README.md",
+                        "Verify core workflows and edge cases with automated assertions",
+                        "Document architecture, design choices, and test results",
+                    ],
+                    "narration": (
+                        f"Congratulations on reaching Task 5, the capstone project for {course_title}. "
+                        "Deliver a complete, modular Python application for your assigned capstone topic "
+                        "with automated assertions inside tests and a clear README."
+                    ),
+                },
+                {
+                    "kind": "code",
+                    "title": "Capstone Folder Layout",
+                    "subtitle": "Mirrors production Python services and automation packages",
+                    "code_title": "project-tree.txt",
+                    "code": (
+                        "python-capstone/\n"
+                        "├── src/\n"
+                        "│   └── app.py              # Core business logic & validation\n"
+                        "├── tests/\n"
+                        "│   └── test_app.py         # Automated assert test checks\n"
+                        "└── README.md               # Architecture, features & run steps"
+                    ),
+                    "note_title": "EVALUATION FOCUS",
+                    "note": "Trainers check architecture (35%), correctness & test coverage (40%), and README clarity (25%).",
+                    "narration": (
+                        "Keeping application code under src and assertions under tests is the gold standard for Python projects. "
+                        "Document how to run both your app and your tests inside README dot md."
+                    ),
+                },
+                {
+                    "kind": "checklist",
+                    "title": "Final Python Capstone Checklist",
+                    "bullets": [
+                        "Addresses your assigned unique Capstone topic completely",
+                        "Clean multi-folder layout (src/, tests/, README.md)",
+                        "All assertions and sample runs pass with zero errors",
+                        "README.md explains modules, usage, and test results",
+                    ],
+                    "cta": "Submit your Capstone — once approved by a Trainer, you reach 100% completion!",
+                    "narration": (
+                        "Verify every item on this final checklist. Once your trainer approves Task 5, "
+                        "your Python course hits one hundred percent completion. Congratulations!"
+                    ),
+                },
+            ],
+        },
+    ]
+
+
 COURSES_MAP = {
     "fullstack-mern": ("Web & Full-Stack Development", "Full-Stack MERN Development", get_web_dev_tasks("Full-Stack MERN Development")),
     "java": ("Java & Backend Engineering", "Java Programming", get_java_tasks("Java Programming")),
+    "data-science": ("Data Science & AI", "Data Science", get_data_science_tasks("Data Science")),
+    "python": ("Python & Backend Engineering", "Python Programming", get_python_tasks("Python Programming")),
 }
 
 
